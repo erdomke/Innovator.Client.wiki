@@ -19,13 +19,20 @@ All Aras objects (items, results, exception, etc.) are created through an `Eleme
 
 ```cs
 var aml = conn.AmlContext;
-// --- OR ---
-var aml = ElementFactory.Local;
-
 IItem myItem = aml.Item(aml.Type(myType), aml.Action(myAction));
 IResult myResult = aml.Result(resultText);
 ServerException = aml.ServerException(errorMessage); 
 ```
+
+OR
+
+```cs
+var aml = ElementFactory.Local;
+IItem myItem = aml.Item(aml.Type(myType), aml.Action(myAction));
+IResult myResult = aml.Result(resultText);
+ServerException = aml.ServerException(errorMessage); 
+```
+
 
 # Query for an Item
 
@@ -35,11 +42,23 @@ There are a few ways to get an `IReadOnlyItem` when you know its id and type, th
 
 ```cs
 var results = conn.Apply(@"<Item type='@0' action='@1' id='@2' />", myType, myAction, myId);
-// --- OR ---
+var item = results.AssertItem();
+// NOTE: An exception will be thrown if there is not a single item in the result
+```
+
+OR
+
+```cs
 var aml = conn.AmlContext;
 IItem qryItem = aml.Item(aml.Type(myType), aml.Action(myAction), aml.Id(myId));
 var results = qryItem.Apply(conn);
+var item = results.AssertItem();
+// NOTE: An exception will be thrown if there is not a single item in the result
+```
 
+OR 
+
+```cs
 var item = conn.ItemById(myType, myId); 
 // NOTE: An exception will be thrown if there is not a single item in the result
 ```
@@ -55,12 +74,6 @@ There is no difference in setting up a query for a single Item or for many. Only
 var results = conn.Apply(@"<Item type='Part' action='get' select='item_number,description,cost'>
                               <cost condition='gt'>100</cost>
                            </Item>");
-// --- OR ---
-var aml = conn.AmlContext;
-IItem qryItem = aml.Item(aml.Type("Part"), aml.Action("get"), aml.Select("item_number,description,cost"),
-                  aml.Property("cost", aml.Condition(Condition.GreaterThan), 100)
-                );
-var results = qryItem.Apply(conn);
 
 // Build the table
 var content = new System.Text.StringBuilder("<table>");
@@ -92,14 +105,6 @@ var results = conn.Apply(@"<Item type='Part' action='get' select='item_number,de
     <Item type='Part BOM' action='get' select='quantity,related_id(item_number,description,cost)' />
   </Relationships>
 </Item>", myId);
-// --- OR ---
-var aml = conn.AmlContext;
-IItem qryItem = aml.Item(aml.Type("Part"), aml.Action("get"), aml.Select("item_number,description,cost"), aml.Id(myId),
-        aml.Relationships(
-          aml.Item(aml.Type("Part BOM"), aml.Action("get"), aml.Select("quantity,related_id(item_number,description,cost)"))
-        )
-      );
-var results = qryItem.Apply(conn);
 
 // NOTE: No need to check for an error.  If there is not a single item in the result, an useful 
 // exception will be thrown which will tell you the error returned by the server (if there was 
@@ -334,7 +339,12 @@ var results = conn.Apply(@"<Item type='Method' action='get' select='name'>
 var methodList = new System.Text.StringBuilder();
 foreach (var method in results.Items())
 {
-  methodList.Append(method.Property("name").Value).Append(", ");
+  // Yes, this if statement isn't necessary, but it does demonstrate
+  // use of the code
+  if (method.ModifiedOn().AsDateTime(DateTime.MinValue) > myDate)
+  {
+     methodList.Append(method.Property("name").Value).Append(", ");
+  }
 }
 ```
 
@@ -351,7 +361,7 @@ var promise = conn.ApplyAsync("MY_QUERY", true, false)
   .Fail(ex => {});
 
 // .Net 4
-var result = await conn.ApplyAsync("MY_QUERY", true, false).ToTask();
+var result = await conn.ApplyAsync("MY_QUERY", true, false);
 ```
 
 # Avoiding NullReferenceExceptions
