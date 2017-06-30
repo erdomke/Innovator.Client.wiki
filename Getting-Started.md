@@ -19,11 +19,12 @@ private void ReleaseByType(string classification)
   conn.Login(new ExplicitCredentials("DATABASE", "USER_NAME", "PASSWORD"));
 
   // Get preliminary parts which have existed for a little bit of time
-  var components = conn.Apply(@"<Item type='Part' action='get'>
-                                  <classification>@0</classification>
-                                  <created_on condition='lt'>@1</created_on>
-                                  <state>Preliminary</state>
-                                </Item>", classification, DateTime.Now.AddMinutes(-20)).Items();
+  var components = conn.Apply(
+    @"<Item type='Part' action='get'>
+        <classification>@0</classification>
+        <created_on condition='lt'>@1</created_on>
+        <state>Preliminary</state>
+      </Item>", classification, DateTime.Now.AddMinutes(-20)).Items();
 
   var aml = conn.AmlContext;
   // Iterate through the components
