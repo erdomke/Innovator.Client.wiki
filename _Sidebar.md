@@ -1,3 +1,3 @@
-[Home](Innovator.Client)
+# [Home](Innovator.Client)
 * [[Getting Started]]
 * [[Cookbook]]
