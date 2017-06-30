@@ -11,3 +11,7 @@ Standard builds are largely untested while the full .Net builds are currently us
 deployments.
 * **Aras**: The IOM is not backwards-compatible.  For example, v11.0 of the IOM cannot be used with a v9.3
 Aras Innovator vault.  Innovator.Client strives to be compatible with all versions >= 9.3.
+
+# Documentation
+
+For documentation, check out the various pages within the wiki
