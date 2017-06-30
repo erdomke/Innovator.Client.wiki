@@ -1,4 +1,5 @@
 # [[Home]]
 * [[Getting Started]]
 * [[Cookbook]]
+* [[Creating AML]]
 * [[Custom Authentication / Mapped Connections]]
