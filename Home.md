@@ -14,4 +14,5 @@ Aras Innovator vault.  Innovator.Client strives to be compatible with all versio
 
 # Documentation
 
-For documentation, check out the various pages within the wiki
+* [API Documentation](https://erdomke.github.io/Innovator.Client/api/index.html) is hosted at https://erdomke.github.io/Innovator.Client/api/index.html
+* For additional documentation, check out the various pages within the wiki
