@@ -6,6 +6,8 @@
   <!-- Criteria -->
 </Item>
 ```
+[All AML Attributes](/erdomke/Innovator.Client/wiki/Item-Attributes#used-with-actionget)
+
 # Examples
 
 Get multiple items by ID
