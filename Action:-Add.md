@@ -6,7 +6,7 @@
   <property>value</property>
 </Item>
 ```
-[All AML Attributes](/erdomke/Innovator.Client/wiki/Action:-Add)
+[All AML Attributes](/erdomke/Innovator.Client/wiki/Item-Attributes#used-with-actionadd)
 
 # Examples
 
