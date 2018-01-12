@@ -24,7 +24,7 @@
 |`getItemLastVersion`||
 |`getItemNextStates`|Returns a list of Life Cycle Transition items representing the transitions that the authenticated user has permissions to perform. Example: Get Valid Promotion States|
 |`getItemRelationships`||
-|[`GetItemRepeatConfig` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-GetItemRepeatConfig)|This will allow deep recursive queries and is useful in multi-Part BOM's with repeating relationships. Example: Get Recursive Tree (e.g. BOM)|
+|[`GetItemRepeatConfig` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-GetItemRepeatConfig)|This will allow deep recursive queries and is useful in multi-Part BOM's with repeating relationships.|
 |`getItemWhereUsed`|Example: Get Where Used Data|
 |`GetMappedPath`|Returns the base directory on the server combined with the path specified in the path attribute Example (Input): `<Item action="GetMappedPath" path="Solutions/PLM/images/Icons/16x16/16x16_Part.gif" />`|
 |`getPermissions`|Example: Get Whether the Current User has Certain Permissions|
@@ -48,3 +48,10 @@
 |[`update` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-Update)|Updates the Item.  It is important to note, that the Item must be locked.  Also, if the Item is versionable and is being updated for the first time since being locked, the update versions the Item and applies the update to the new version, unless the version="0" attribute is specified, which disables the versioning.|
 |`ValidateWorkflowMap`|
 |[`version` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-Version)|Creates a new version of an item. The new item remains locked.|
+
+# Core Aras Methods
+
+|Action|Description|
+|--|--|
+|[`GetItemsForStructureBrowser` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-GetItemsForStructureBrowser)|Gets the structure browser data|
+|[`Run Report` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-Run-Report)|Run a report|
