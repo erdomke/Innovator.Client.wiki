@@ -12,15 +12,16 @@
 |`copyAsIs`, `copyAsNew`||
 |`create`|This will act as a `get` if the Item exists, otherwise acts as an `add`.|
 |`delete`|Delete all versions of the Item. The `purge` and `delete` are the same for non-versioned items.|
-|`edit`|This will `lock`, `update`, and `unlock` the Item.|
+|[`edit` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-edit)|This will `lock`, `update`, and `unlock` the Item.|
 |`EmailItem`||
 |[`EvaluateActivity` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-EvaluateActivity)||
-|`exportItemType`||
-|[`get` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-Get)|Gets the Item(s) and its configuration based on the AML Item configuration used to query the database.|
+|:no_entry: `exportItemType`|*Removed in Aras v11*|
+|[`get`, `recache` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-Get)|Gets the Item(s) and its configuration based on the AML Item configuration used to query the database.|
 |`getAffectedItems`|Returns a flat list of all items that reference a particular item.  Similar to the `getItemWhereUsed`; however, this method will return the relationship item associated with an item while the where used action does not `<Item type="Part" id="..." action="getAffectedItems" />`|
 |`getItemAllVersions`|Get all versions (i.e. generations) of an item.  It requires an `id` attribute and does not respect the `select` attribute.  Another way to do this is to search for generations > 0.|
 |`getItemConfig`|This will return the Item configuration as described by the standard AML query. The AML in and out are no different than the standard `action="get"`. The `getItemConfig` is optimized by limiting the logic done between the SQL call and the AML result. The performance improvement is gained by limiting the features typically available in Innovator GetItem (no server events or access checking on the sub level Items).|
 |:no_entry: `getHistoryItems`|*Obsolete in 9.3*|
+|`GetInheritedServerEvents`|(:heavy_plus_sign: Added in Aras v11)|
 |[`getItemLastVersion` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-getItemLastVersion)||
 |[`getItemNextStates` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-getItemNextStates)|Returns a list of Life Cycle Transition items representing the transitions that the authenticated user has permissions to perform.|
 |`getItemRelationships`||
@@ -36,10 +37,8 @@
 |`New Workflow Map`||
 |[`promoteItem` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-promoteItem)|Promotes the item to the new state specified by the state property.|
 |`purge`|Delete the version of the Item.|
-|`recache`||
 |`replicate`||
-|`resetAllItemsAccess`||
-|`resetItemAccess`||
+|`resetAllItemsAccess`, `resetItemAccess`||
 |`resetLifecycle`||
 |`setDefaultLifecycle`||
 |`skip`||
