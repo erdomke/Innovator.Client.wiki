@@ -34,7 +34,7 @@
 |`GenerateRelationshipsTable`||
 |`GetAffectedItems`||
 |`GetAssignedActivities`||
-|`GetAssignedTasks`||
+|[`GetAssignedTasks` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-GetAssignedTasks)||
 |`GetConfigurableGridMetadata`||
 |`GetCurrentUserID`||
 |`GetFormForDisplay`||
