@@ -1,6 +1,7 @@
 # AML Query
 
 ```xml
+<!-- SOAP_ACTION = AddItem, ApplyAML, or ApplyItem -->
 <Item action='add'>
   <property>value</property>
 </Item>
