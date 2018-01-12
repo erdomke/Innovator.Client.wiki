@@ -1,0 +1,38 @@
+Every AML statement must contain one of each of the following
+- `type` OR `typeId`
+- `id` OR `idlist` OR `where` (unless `action="get"` and the body of the query is the criteria)
+- `action`
+
+|Attribute|Type|Usage|
+|--|--|--|
+|`type`|String|The ItemType name for which the Item is an instance.|
+|`typeId`|String|The ItemType id for which the Item is an instance.|
+|`id`|String|The unique ID value for the Item instance.|
+|`idlist`|String|Comma-delimited list of unique IDs representing the items to act on.|
+|`where`|String|Used instead of the id attribute to specify the `WHERE` clause for the search criteria. Include the table name with the column name using the dot notation: `where="[user].first_name like 'Tom%'"`|
+|`action`|String|The name of the Method (or Built in Action Method) to apply to the Item.|
+|`doGetItem`|Boolean|If `0` then do not perform a final get action on the Item after the server performed that action as defined by the action attribute. Default is `1`.|
+
+# Used with action="get"
+
+|Attribute|Type|Usage|
+|--|--|--|
+|`select`|String|A comma delimited list of property names (column names) to return which is the `SELECT` clause in the SQL statement. Nested properties can be included as well, e.g. `item_number,created_by_id(first_name,last_name)`|
+|`orderBy`|String|A comma delimited list of property names (column names) to order the results and is the `ORDER BY` clause in the SQL statement, e.g. `sort_order, created_on DESC`.|
+|`page`|Integer|The page number for the results set.|
+|`pagesize`|Integer|The page size for the results set.|
+|`maxRecords`|Integer|This defines the absolute maximum Items to be searched in the database.|
+|`levels`|Integer|The Item configuration depth to be returned. This should be used with caution because of the performance hit due to its lack of granularity in the data fetched. Use the nested Relationships style of defining your queries to do the same thing but with far greater performance.|
+|`serverEvents`|Boolean|If `0` then disable the server events improving performance. Default is `1`.|
+|`isCriteria`|Boolean|If `0` then include the nested structure for the Item configuration in the response but don't use it as search criteria. Default is `1`, which uses the nested structure in the request as search criteria.|
+|`related_expand`|Boolean|If `0` then do not expand the `related_id` Property for the relationship Items to include the related Item. Otherwise, only return its ID.|
+|`language`|String|A comma-delimited list of language codes, or `*` to return all languages. Multilingual property values is returned (if present) for all specified languages.|
+|`queryType`|String|Defines which version of a versionable item to return based on the `queryDate`.  Valid values include `Current` (default), `Effective`, `Latest`, `Released`.  With `Current`, the `is_current=1` revision will be returned only if it matches the criteria.  With `Latest`, the most recent revision which matches the criteria will be returned.  With `Effective` and `Released`, only revisions which are current effective or released are returned respectively.|
+|`queryDate`|DateTime|Date to use when the `queryType` attribute is `Effective` or `Released`.|
+
+# Used with action="update" | "edit"
+
+|Attribute|Type|Usage|
+|--|--|--|
+|`version`|Boolean|If `0` then don't version an Item on update. Default is `1`, which is version the Item (if it's a versionable Item) on update.|
+|`serverEvents`|Boolean|If `0` then disable the server events improving performance. Default is `1`. Only `Update` events are disabled, `Lock` events can be executed if using `Edit`.|
