@@ -1,7 +1,7 @@
 |Action|Description|
 |--|--|
 |`ActivateActivity`||
-|`add`, `AddItem`|Add the Item as an instance of an ItemType.|
+|[`add`, `AddItem` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-Add)|Add the Item as an instance of an ItemType.|
 |`AddHistory`|Example: Add History Item|
 |`ApplyUpdate`||
 |`BuildProcessReport`|Builds an HTML-formatted report for a workflow process|
@@ -16,7 +16,7 @@
 |`EmailItem`||
 |`EvaluateActivity`|Example: Update an Activity|
 |`exportItemType`||
-|`get`|Gets the Item(s) and its configuration based on the AML Item configuration used to query the database.|
+|[`get` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-Get)|Gets the Item(s) and its configuration based on the AML Item configuration used to query the database.|
 |`getAffectedItems`|Returns a flat list of all items that reference a particular item.  Similar to the `getItemWhereUsed`; however, this method will return the relationship item associated with an item while the where used action does not `<Item type="Part" id="..." action="getAffectedItems" />`|
 |`getItemAllVersions`|Get all versions (i.e. generations) of an item.  It requires an `id` attribute and does not respect the `select` attribute.  Another way to do this is to search for generations > 0.|
 |`getItemConfig`|This will return the Item configuration as described by the standard AML query. The AML in and out are no different than the standard `action="get"`. The `getItemConfig` is optimized by limiting the logic done between the SQL call and the AML result. The performance improvement is gained by limiting the features typically available in Innovator GetItem (no server events or access checking on the sub level Items).|
