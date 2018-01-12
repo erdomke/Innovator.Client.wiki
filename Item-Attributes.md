@@ -30,9 +30,17 @@ Every AML statement must contain one of each of the following
 |`queryType`|String|Defines which version of a versionable item to return based on the `queryDate`.  Valid values include `Current` (default), `Effective`, `Latest`, `Released`.  With `Current`, the `is_current=1` revision will be returned only if it matches the criteria.  With `Latest`, the most recent revision which matches the criteria will be returned.  With `Effective` and `Released`, only revisions which are current effective or released are returned respectively.|
 |`queryDate`|DateTime|Date to use when the `queryType` attribute is `Effective` or `Released`.|
 
+# Used with action="add"
+
+|Attribute|Type|Usage|
+|--|--|--|
+|`do_skipOnAfterAdd`|Boolean|If `0` then don't run `onAfterAdd` server events. Default is `1`|
+|`serverEvents`|Boolean|If `0` then disable server events when running the `doGetItem` only.  `onBefore/AfterAdd` events are not disabled. Default is `1`. |
+
 # Used with action="update" | "edit"
 
 |Attribute|Type|Usage|
 |--|--|--|
 |`version`|Boolean|If `0` then don't version an Item on update. Default is `1`, which is version the Item (if it's a versionable Item) on update.|
 |`serverEvents`|Boolean|If `0` then disable the server events improving performance. Default is `1`. Only `Update` events are disabled, `Lock` events can be executed if using `Edit`.|
+|`unlock`|Boolean|If `1`, then unlock the item after the update.|
