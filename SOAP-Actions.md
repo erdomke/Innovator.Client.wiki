@@ -41,7 +41,7 @@
 |[`GetIdentityList` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-GetIdentityList)||
 |[`GetItem` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-Get)||
 |`GetItemAllVersions`||
-|`GetItemLastVersion`||
+|[`GetItemLastVersion` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-getItemLastVersion)||
 |[`GetItemNextStates` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-getItemNextStates)||
 |`GetItemRelationships`||
 |`GetItemTypeByFormID`||
