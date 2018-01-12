@@ -10,7 +10,7 @@ Every AML statement must contain one of each of the following
 |`id`|String|The unique ID value for the Item instance.|
 |`idlist`|String|Comma-delimited list of unique IDs representing the items to act on.|
 |`where`|String|Used instead of the id attribute to specify the `WHERE` clause for the search criteria. Include the table name with the column name using the dot notation: `where="[user].first_name like 'Tom%'"`|
-|`action`|String|The name of the Method (or Built in Action Method) to apply to the Item.|
+|`action`|String|The name of the Method (or [Built in Action Method](/erdomke/Innovator.Client/wiki/AML-Actions)) to apply to the Item.|
 |`doGetItem`|Boolean|If `0` then do not perform a final get action on the Item after the server performed that action as defined by the action attribute. Default is `1`.|
 
 # Used with action="get"
