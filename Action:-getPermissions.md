@@ -3,7 +3,7 @@ Get whether the current user has certain permissions
 # AML Query
 
 ```xml
-<!-- SOAP_ACTION = ApplyItem -->
+<!-- SOAP_ACTION = GetPermissionsForClient or ApplyItem -->
 <AML>
   <Item access_type="{Permission to check for 
        (e.g. 'can_add', 'can_update', 'can_get', 'can_delete', etc.)}"
@@ -17,6 +17,7 @@ Get whether the current user has certain permissions
 
 - The value returned is a simple `0` or `1` indicating if the user has the permission.
 - In order to check for the `can_add` permission, the ID and type must refer to an ItemType item.
+- A pipe-delimited list can be specified (e.g. `can_update|can_delete`).  In this case, a value of `1` indicates that all of the permissions are available.  Else, a value of `0` is returned.
 
 # Example (Input):
 
