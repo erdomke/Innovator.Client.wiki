@@ -3,6 +3,7 @@
 * [[Cookbook]]
   * [[Creating AML]]
 * [[Anatomy of an Aras SOAP Request]]
+  * [[AML How To]]
   * [[SOAP Actions]]
   * [[AML Actions]]
   * [[Item Attributes]]
