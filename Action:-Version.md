@@ -21,7 +21,7 @@ For automatically-versioning items, merely edit the item to trigger a version
 - When a non-versionable item in a released state is edited, its life cycle state is set back to the original start state.
 
 ## Floating Relationship Behavior
-- Versioning the child item causes the relationship item to be modified in the database so that the related_id property points to the current generation of the child item. The modified metadata (e.g. `modified_on`) of the relationship item is not altered.
+- Versioning the child item causes the relationship item to be modified in the database so that the `related_id` property points to the current generation of the child item. The modified metadata (e.g. `modified_on`) of the relationship item is not altered.
 - Versioning the parent item causes all of the relationship items to be copied.
 
 ## Fixed Relationship Behavior
