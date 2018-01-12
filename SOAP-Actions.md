@@ -53,7 +53,7 @@
 |[`GetPermissionsForClient` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-getPermissions)||
 |`GetUsersList`||
 |`GetUserWorkingDirectory`||
-|`InstantiateWorkflow`||
+|[`InstantiateWorkflow` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-instantiateWorkflow)||
 |`LoadProcessInstance`||
 |`LoadVersionFile`||
 |`LockItem`||
