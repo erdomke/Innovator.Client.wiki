@@ -20,7 +20,7 @@
 |`getAffectedItems`|Returns a flat list of all items that reference a particular item.  Similar to the `getItemWhereUsed`; however, this method will return the relationship item associated with an item while the where used action does not `<Item type="Part" id="..." action="getAffectedItems" />`|
 |`getItemAllVersions`|Get all versions (i.e. generations) of an item.  It requires an `id` attribute and does not respect the `select` attribute.  Another way to do this is to search for generations > 0.|
 |`getItemConfig`|This will return the Item configuration as described by the standard AML query. The AML in and out are no different than the standard `action="get"`. The `getItemConfig` is optimized by limiting the logic done between the SQL call and the AML result. The performance improvement is gained by limiting the features typically available in Innovator GetItem (no server events or access checking on the sub level Items).|
-|`getHistoryItems`|**Obsolete**|
+|:no_entry: `getHistoryItems`|*Obsolete in 9.3*|
 |[`getItemLastVersion` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-getItemLastVersion)||
 |[`getItemNextStates` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-getItemNextStates)|Returns a list of Life Cycle Transition items representing the transitions that the authenticated user has permissions to perform.|
 |`getItemRelationships`||
