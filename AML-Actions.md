@@ -48,4 +48,4 @@ Example (Input): `<Item action="GetMappedPath" path="Solutions/PLM/images/Icons/
 |`unlock`|This will lock the Item and is the same as the `Item.unlockItem()` method.|
 |[`update` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-Update)|Updates the Item.  It is important to note, that the Item must be locked.  Also, if the Item is versionable and is being updated for the first time since being locked, the update versions the Item and applies the update to the new version, unless the version="0" attribute is specified, which disables the versioning.|
 |`ValidateWorkflowMap`|
-|`version`|Creates a new version of an item. The new item remains locked.|
+|[`version` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-Version)|Creates a new version of an item. The new item remains locked.|
