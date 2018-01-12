@@ -9,8 +9,10 @@
 |`ApplySQL`|Administrators and `root` can run SQL queries passed in a `<sql/>` or `<SQL/>` tag. Data will only be returned if the first word of the query is `SELECT`|
 |`ApplyUpdate`||
 |`BuildProcessReport`||
+|:no_entry: `CacheDiag`|*Removed in Aras v10*|
 |`CancelWorkflow`||
 |`ChangeUserPassword`||
+|:no_entry: `CheckImportedItemType`|*Removed in Aras v10*|
 |`ClearCache`||
 |`ClearHistory`||
 |`CloneForm`||
@@ -18,6 +20,7 @@
 |`CompileMethod`||
 |`CopyItem`||
 |`CopyItem2`||
+|`CreateFileExchangeTxn`|(:heavy_plus_sign: Added in Aras v10)|
 |`CreateItem`||
 |`DeleteItem`||
 |`DeleteUsers`||
@@ -26,6 +29,7 @@
 |[`EvaluateActivity` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-EvaluateActivity)||
 |`ExecuteEscalations`||
 |`ExecuteReminders`||
+|:no_entry: `ExportItemType`|*Removed in Aras v11*|
 |[`GenerateNewGUID` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-GenerateNewGUID)||
 |[`GenerateNewGUIDEx` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-GenerateNewGUID)||
 |`GenerateParametersGrid`||
@@ -34,6 +38,7 @@
 |`GetAffectedItems`||
 |`GetAssignedActivities`||
 |[`GetAssignedTasks` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-GetAssignedTasks)||
+|`GetCheckUpdateInfo`|(:heavy_plus_sign: Added in Aras v11)|
 |`GetConfigurableGridMetadata`||
 |`GetCurrentUserID`||
 |`GetFormForDisplay`||
@@ -53,6 +58,7 @@
 |`GetUsersList`||
 |`GetUserWorkingDirectory`||
 |[`InstantiateWorkflow` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-instantiateWorkflow)||
+|:no_entry: `LoadCache`|*Removed in Aras v11*|
 |`LoadProcessInstance`||
 |`LoadVersionFile`||
 |`LockItem`||
@@ -63,6 +69,7 @@
 |`NewRelationship`||
 |`PopulateRelationshipsGrid`||
 |`PopulateRelationshipsTables`||
+|`ProcessFileTransferResul`t|(:heavy_plus_sign: Added in Aras v10)|
 |`ProcessReplicationQueue`||
 |[`PromoteItem` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-promoteItem)||
 |`PurgeItem`||
@@ -73,12 +80,15 @@
 |`ResetAllItemsAccess`||
 |`ResetItemAccess`||
 |`ResetLifeCycle`||
+|:no_entry: `ResetServerCache`|*Removed in Aras v11*  Resets the server's cache of metadata regarding item types, properties, etc.  Useful if you make a metadata change through app server A and then try to access the same database from app server B.|
+|:no_entry: `SaveCache`|*Removed in Aras v11*|
 |`ServerErrorTest`||
 |`SetDefaultLifeCycle`||
 |`SetNullBooleanTo0`||
 |`SetUserWorkingDirectory`||
 |`SkipItem`||
 |`StartDefaultWorkflow`||
+|`StartFileExchangeTxn`|(:heavy_plus_sign: Added in Aras v10)|
 |`StartNamedWorkflow`||
 |[`StartWorkflow` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-startWorkflow)||
 |`StoreVersionFile`||
@@ -89,23 +99,5 @@
 |`ValidateUser`||
 |`ValidateVote`||
 |`ValidateWorkflowMap`||
-
-# Version <= 9.x
-- CacheDiag
-- CheckImportedItemType
-
-# Version <= 10.x
-- ExportItemType
-- LoadCache
-- ResetServerCache
-- SaveCache
-
-# Version >= 10.x
-- CreateFileExchangeTxn
-- ProcessFileTransferResult
-- StartFileExchangeTxn
-
-# Version >= 11.x
-- GetCheckUpdateInfo
-- VaultApplyAml
-- VaultApplyItem
+|`VaultApplyAml`|(:heavy_plus_sign: Added in Aras v11)|
+|`VaultApplyItem`|(:heavy_plus_sign: Added in Aras v11)|
