@@ -25,7 +25,7 @@
 |`DeleteItem`||
 |`DeleteUsers`||
 |`DeleteVersionFile`||
-|`EditItem`||
+|[`EditItem` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-edit)||
 |[`EvaluateActivity` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-EvaluateActivity)||
 |`ExecuteEscalations`||
 |`ExecuteReminders`||
