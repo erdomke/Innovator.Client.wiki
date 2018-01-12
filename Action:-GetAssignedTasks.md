@@ -1,4 +1,4 @@
-To get the Inbox data in Aras v11, use the query:
+To get the InBasket items in Aras v11, use the query:
 
 ```xml
 <!-- SOAP_ACTION = ApplyAML or ApplyItem -->
