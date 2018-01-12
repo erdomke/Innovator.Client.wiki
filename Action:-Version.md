@@ -1,3 +1,13 @@
+# AML Query
+
+```xml
+<!-- SOAP_ACTION = ApplyAML or ApplyItem -->
+<Item action='version'>
+</Item>
+```
+
+For automatically-versioning items, merely edit the item to trigger a version
+
 # Notes
 
 ## Versioning Discipline
