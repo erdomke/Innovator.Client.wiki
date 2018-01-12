@@ -34,7 +34,7 @@
 |`lock`|This will lock the Item and is the same as the `Item.lockItem()` IOM method.|
 |`merge`|This will act as an `edit` if the Item exists, otherwise acts as an `add`.|
 |`New Workflow Map`||
-|`promoteItem`|Promotes the item to the new state specified by the state property. Example: Promote an Item|
+|[`promoteItem` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-promoteItem)|Promotes the item to the new state specified by the state property.|
 |`purge`|Delete the version of the Item.|
 |`recache`||
 |`replicate`||
