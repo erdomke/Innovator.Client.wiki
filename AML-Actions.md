@@ -22,7 +22,7 @@
 |`getItemConfig`|This will return the Item configuration as described by the standard AML query. The AML in and out are no different than the standard `action="get"`. The `getItemConfig` is optimized by limiting the logic done between the SQL call and the AML result. The performance improvement is gained by limiting the features typically available in Innovator GetItem (no server events or access checking on the sub level Items).|
 |`getHistoryItems`|**Obsolete**|
 |`getItemLastVersion`||
-|`getItemNextStates`|Returns a list of Life Cycle Transition items representing the transitions that the authenticated user has permissions to perform. Example: Get Valid Promotion States|
+|[`getItemNextStates` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-getItemNextStates)|Returns a list of Life Cycle Transition items representing the transitions that the authenticated user has permissions to perform.|
 |`getItemRelationships`||
 |[`GetItemRepeatConfig` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-GetItemRepeatConfig)|This will allow deep recursive queries and is useful in multi-Part BOM's with repeating relationships.|
 |`getItemWhereUsed`|Example: Get Where Used Data|
