@@ -5,10 +5,12 @@
 <Item type="Method" action="Run Report">
   <report_name>{Report Name}</report_name>
   <AML>
-    {AML to Retreive Item.  Note that a typeId attribute is often required or errors can occur.}
+    <Item typeId='' id='' />
   </AML>
 </Item>
 ```
+
+> :warning: Note that a `typeId` attribute is required on the AML used to retrieve the item, or errors can occur.
 
 # Example (Input):
 
