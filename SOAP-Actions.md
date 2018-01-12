@@ -81,7 +81,7 @@
 |`ResetLifeCycle`||
 |:no_entry: `ResetServerCache`|*Removed in Aras v11*  Resets the server's cache of metadata regarding item types, properties, etc.  Useful if you make a metadata change through app server A and then try to access the same database from app server B.|
 |:no_entry: `SaveCache`|*Removed in Aras v11*|
-|`ServerErrorTest`||
+|`ServerErrorTest`|Can only be run by the `root` account|
 |`SetDefaultLifeCycle`||
 |`SetNullBooleanTo0`||
 |`SetUserWorkingDirectory`||
@@ -98,5 +98,4 @@
 |`ValidateUser`|Used to log in|
 |`ValidateVote`||
 |`ValidateWorkflowMap`||
-|`VaultApplyAml`|(:heavy_plus_sign: Added in Aras v11)|
-|`VaultApplyItem`|(:heavy_plus_sign: Added in Aras v11)|
+|`VaultApplyAml`, `VaultApplyItem`|(:heavy_plus_sign: Added in Aras v11)|
