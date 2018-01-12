@@ -50,7 +50,7 @@
 |[`GetItemWhereUsed` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-getItemWhereUsed)||
 |`GetMainTreeItems`||
 |`GetNextSequence`||
-|`GetPermissionsForClient`||
+|[`GetPermissionsForClient` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-getPermissions)||
 |`GetUsersList`||
 |`GetUserWorkingDirectory`||
 |`InstantiateWorkflow`||
