@@ -2,7 +2,7 @@
 |--|--|
 |`ActivateActivity`||
 |[`add`, `AddItem` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-Add)|Add the Item as an instance of an ItemType.|
-|`AddHistory`|Example: Add History Item|
+|`AddHistory`||
 |`ApplyUpdate`||
 |`BuildProcessReport`|Builds an HTML-formatted report for a workflow process|
 |`CancelWorkflow`||
@@ -14,7 +14,7 @@
 |`delete`|Delete all versions of the Item. The `purge` and `delete` are the same for non-versioned items.|
 |`edit`|This will `lock`, `update`, and `unlock` the Item.|
 |`EmailItem`||
-|`EvaluateActivity`|Example: Update an Activity|
+|[`EvaluateActivity` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-EvaluateActivity)||
 |`exportItemType`||
 |[`get` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-Get)|Gets the Item(s) and its configuration based on the AML Item configuration used to query the database.|
 |`getAffectedItems`|Returns a flat list of all items that reference a particular item.  Similar to the `getItemWhereUsed`; however, this method will return the relationship item associated with an item while the where used action does not `<Item type="Part" id="..." action="getAffectedItems" />`|
