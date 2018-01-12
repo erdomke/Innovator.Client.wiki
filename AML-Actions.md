@@ -24,10 +24,9 @@
 |`getItemLastVersion`||
 |`getItemNextStates`|Returns a list of Life Cycle Transition items representing the transitions that the authenticated user has permissions to perform. Example: Get Valid Promotion States|
 |`getItemRelationships`||
-|`GetItemRepeatConfig`|This will allow deep recursive queries and is useful in multi-Part BOM's with repeating relationships. Example: Get Recursive Tree (e.g. BOM)|
+|[`GetItemRepeatConfig` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-GetItemRepeatConfig)|This will allow deep recursive queries and is useful in multi-Part BOM's with repeating relationships. Example: Get Recursive Tree (e.g. BOM)|
 |`getItemWhereUsed`|Example: Get Where Used Data|
-|`GetMappedPath`|Returns the base directory on the server combined with the path specified in the path attribute
-Example (Input): `<Item action="GetMappedPath" path="Solutions/PLM/images/Icons/16x16/16x16_Part.gif" />`|
+|`GetMappedPath`|Returns the base directory on the server combined with the path specified in the path attribute Example (Input): `<Item action="GetMappedPath" path="Solutions/PLM/images/Icons/16x16/16x16_Part.gif" />`|
 |`getPermissions`|Example: Get Whether the Current User has Certain Permissions|
 |`getRelatedItem`||
 |`GetUpdateInfo`||
