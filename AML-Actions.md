@@ -30,7 +30,7 @@
 |[`getPermissions` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-getPermissions)||
 |`getRelatedItem`||
 |`GetUpdateInfo`||
-|`instantiateWorkflow`||
+|[`instantiateWorkflow` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-instantiateWorkflow)||
 |`lock`|This will lock the Item and is the same as the `Item.lockItem()` IOM method.|
 |`merge`|This will act as an `edit` if the Item exists, otherwise acts as an `add`.|
 |`New Workflow Map`||
@@ -43,7 +43,7 @@
 |`resetLifecycle`||
 |`setDefaultLifecycle`||
 |`skip`||
-|`startWorkflow`||
+|[`startWorkflow` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-startWorkflow)||
 |`unlock`|This will lock the Item and is the same as the `Item.unlockItem()` method.|
 |[`update` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-Update)|Updates the Item.  It is important to note, that the Item must be locked.  Also, if the Item is versionable and is being updated for the first time since being locked, the update versions the Item and applies the update to the new version, unless the version="0" attribute is specified, which disables the versioning.|
 |`ValidateWorkflowMap`|
