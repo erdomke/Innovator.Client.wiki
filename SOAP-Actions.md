@@ -43,11 +43,11 @@
 |[`GetItem` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-Get)||
 |`GetItemAllVersions`||
 |`GetItemLastVersion`||
-|`GetItemNextStates`||
+|[`GetItemNextStates` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-getItemNextStates)||
 |`GetItemRelationships`||
 |`GetItemTypeByFormID`||
 |`GetItemTypeForClient`||
-|`GetItemWhereUsed`||
+|[`GetItemWhereUsed` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-getItemWhereUsed)||
 |`GetMainTreeItems`||
 |`GetNextSequence`||
 |`GetPermissionsForClient`||
