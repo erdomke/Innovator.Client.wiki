@@ -1,6 +1,6 @@
 # All Versions
 - ActivateActivity
-- AddItem
+- [AddItem :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-Add)
 - ApplyAML
 - ApplyItem
 - ApplyMethod
@@ -38,7 +38,7 @@
 - GetFormForDisplay
 - GetHistoryItems
 - GetIdentityList
-- GetItem
+- [GetItem :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-Get)
 - GetItemAllVersions
 - GetItemLastVersion
 - GetItemNextStates
