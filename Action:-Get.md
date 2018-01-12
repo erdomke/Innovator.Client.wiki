@@ -1,6 +1,7 @@
 # AML Query
 
 ```xml
+<!-- SOAP_ACTION = GetItem, ApplyAML, or ApplyItem -->
 <Item type='{ItemType}' action='get'>
   <!-- Criteria -->
 </Item>
