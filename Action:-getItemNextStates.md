@@ -3,7 +3,7 @@ Get valid promotion states
 # AML Query
 
 ```xml
-<!-- SOAP_ACTION = ApplyAML or ApplyItem -->
+<!-- SOAP_ACTION = GetItemNextStates, ApplyAML, or ApplyItem -->
 <AML>
   <Item type="{Your Type}" action="getItemNextStates" id="{Your ID}"></Item>
 </AML>
