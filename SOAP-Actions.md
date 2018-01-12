@@ -1,4 +1,3 @@
-# All Aras Versions
 |Action|Notes|
 |--|--|
 |`ActivateActivity`||
@@ -40,7 +39,7 @@
 |[`GetAssignedTasks` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-GetAssignedTasks)||
 |`GetCheckUpdateInfo`|(:heavy_plus_sign: Added in Aras v11)|
 |`GetConfigurableGridMetadata`||
-|`GetCurrentUserID`||
+|`GetCurrentUserID`|Get the user ID of the currently logged in user|
 |`GetFormForDisplay`||
 |`GetHistoryItems`||
 |[`GetIdentityList` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-GetIdentityList)||
@@ -55,7 +54,7 @@
 |`GetMainTreeItems`||
 |[`GetNextSequence` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-GetNextSequence)||
 |[`GetPermissionsForClient` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-getPermissions)||
-|`GetUsersList`||
+|[`GetUsersList` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-GetUsersList)||
 |`GetUserWorkingDirectory`||
 |[`InstantiateWorkflow` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-instantiateWorkflow)||
 |:no_entry: `LoadCache`|*Removed in Aras v11*|
