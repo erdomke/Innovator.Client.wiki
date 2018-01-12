@@ -22,7 +22,10 @@ Get whether the current user has certain permissions
 
 ```xml
 <AML>
-  <Item type="Grid" id="904737F51C7644B8B64C167B08B36BB5" action="getPermissions" access_type="can_get"></Item>
+  <Item access_type="can_get"
+    action="getPermissions"
+    id="904737F51C7644B8B64C167B08B36BB5"
+    type="Grid"></Item>
 </AML>
 ```
  
