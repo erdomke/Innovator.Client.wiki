@@ -73,7 +73,7 @@
 |[`PromoteItem` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-promoteItem)||
 |`PurgeItem`||
 |`ReassignActivity`||
-|`RebuildKeyedName`||
+|[`RebuildKeyedName` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-RebuildKeyedName)||
 |`RebuildView`||
 |`ReplicationExecutionResult`||
 |`ResetAllItemsAccess`||
