@@ -7,9 +7,7 @@ Rebuild the keyed names for all of the items in a given table, calling the `GetK
 <ItemTypes>{Item Type Name}</ItemTypes>
 ```
 
-# Note
-
-- Misspelling the item type name can take down the server.
+> :rotating_light: Be careful. Misspelling the item type name can take down the server.
 
 # Example
 
