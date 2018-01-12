@@ -39,7 +39,7 @@
 |`GetCurrentUserID`||
 |`GetFormForDisplay`||
 |`GetHistoryItems`||
-|`GetIdentityList`||
+|[`GetIdentityList` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-GetIdentityList)||
 |[`GetItem` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-Get)||
 |`GetItemAllVersions`||
 |`GetItemLastVersion`||
