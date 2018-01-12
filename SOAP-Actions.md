@@ -24,7 +24,7 @@
 |`DeleteVersionFile`||
 |`DownloadFile`||
 |`EditItem`||
-|`EvaluateActivity`||
+|[`EvaluateActivity` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-EvaluateActivity)||
 |`ExecuteEscalations`||
 |`ExecuteReminders`||
 |`GenerateNewGUID`||
