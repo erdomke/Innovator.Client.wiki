@@ -63,7 +63,7 @@
 |`LoadVersionFile`||
 |`LockItem`||
 |`LogMessage`||
-|`LogOff`||
+|`LogOff`|Log off the current user: `<logoff skip_unlock="1"/>`|
 |`MergeItem`||
 |`NewItem`||
 |`NewRelationship`||
