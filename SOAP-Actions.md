@@ -92,7 +92,7 @@
 |[`StartWorkflow` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-startWorkflow)||
 |`StoreVersionFile`||
 |`TransformVaultServerURL`|Replaces parameters in a vault URL: `<url>$[HTTP_PREFIX_SERVER]server-name$[HTTP_PATH_SERVER]/vault/vaultserver.aspx</url>`|
-|`UnlockAll`||
+|`UnlockAll`|Unlocks every item in the database|
 |`UnlockItem`||
 |[`UpdateItem` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-Update)||
 |`ValidateUser`|Used to log in|
