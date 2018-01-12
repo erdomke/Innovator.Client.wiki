@@ -22,13 +22,12 @@
 |`DeleteItem`||
 |`DeleteUsers`||
 |`DeleteVersionFile`||
-|`DownloadFile`||
 |`EditItem`||
 |[`EvaluateActivity` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-EvaluateActivity)||
 |`ExecuteEscalations`||
 |`ExecuteReminders`||
-|`GenerateNewGUID`||
-|`GenerateNewGUIDEx`||
+|[`GenerateNewGUID` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-GenerateNewGUID)||
+|[`GenerateNewGUIDEx` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-GenerateNewGUID)||
 |`GenerateParametersGrid`||
 |`GenerateRelationshipsTabbar`||
 |`GenerateRelationshipsTable`||
