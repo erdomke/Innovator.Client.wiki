@@ -5,7 +5,7 @@
 |[`AddItem` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-Add)||
 |`ApplyAML`|Run one or more `<Item/>` queries within a mandatory `<AML/>` tag. Methods returning a `<Result>string</Result>` will not display.|
 |`ApplyItem`|Run the query represented by a single `<Item/>` tag. Methods returning a `<Result>string</Result>` will work properly.|
-|`ApplyMethod`||
+|`ApplyMethod`|Executes the method specified by the `action` attribute (e.g. `<Item type="Method" action="{method name}" />`).  The same result can be achieved with the `ApplyItem` action|
 |`ApplySQL`|Administrators and `root` can run SQL queries passed in a `<sql/>` or `<SQL/>` tag. Data will only be returned if the first word of the query is `SELECT`|
 |`ApplyUpdate`||
 |`BuildProcessReport`||
@@ -53,7 +53,7 @@
 |`GetItemTypeForClient`||
 |[`GetItemWhereUsed` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-getItemWhereUsed)||
 |`GetMainTreeItems`||
-|`GetNextSequence`||
+|[`GetNextSequence` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-GetNextSequence)||
 |[`GetPermissionsForClient` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-getPermissions)||
 |`GetUsersList`||
 |`GetUserWorkingDirectory`||
@@ -92,7 +92,7 @@
 |`StartNamedWorkflow`||
 |[`StartWorkflow` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-startWorkflow)||
 |`StoreVersionFile`||
-|`TransformVaultServerURL`||
+|`TransformVaultServerURL`|Replaces parameters in a vault URL: `<url>$[HTTP_PREFIX_SERVER]server-name$[HTTP_PATH_SERVER]/vault/vaultserver.aspx</url>`|
 |`UnlockAll`||
 |`UnlockItem`||
 |[`UpdateItem` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-Update)||
