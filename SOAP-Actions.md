@@ -1,93 +1,95 @@
 # All Aras Versions
-- ActivateActivity
-- [AddItem :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-Add)
-- ApplyAML
-- ApplyItem
-- ApplyMethod
-- ApplySQL
-- ApplyUpdate
-- BuildProcessReport
-- CancelWorkflow
-- ChangeUserPassword
-- ClearCache
-- ClearHistory
-- CloneForm
-- CloseWorkflow
-- CompileMethod
-- CopyItem
-- CopyItem2
-- CreateItem
-- DeleteItem
-- DeleteUsers
-- DeleteVersionFile
-- DownloadFile
-- EditItem
-- EvaluateActivity
-- ExecuteEscalations
-- ExecuteReminders
-- GenerateNewGUID
-- GenerateNewGUIDEx
-- GenerateParametersGrid
-- GenerateRelationshipsTabbar
-- GenerateRelationshipsTable
-- GetAffectedItems
-- GetAssignedActivities
-- GetAssignedTasks
-- GetConfigurableGridMetadata
-- GetCurrentUserID
-- GetFormForDisplay
-- GetHistoryItems
-- GetIdentityList
-- [GetItem :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-Get)
-- GetItemAllVersions
-- GetItemLastVersion
-- GetItemNextStates
-- GetItemRelationships
-- GetItemTypeByFormID
-- GetItemTypeForClient
-- GetItemWhereUsed
-- GetMainTreeItems
-- GetNextSequence
-- GetPermissionsForClient
-- GetUsersList
-- GetUserWorkingDirectory
-- InstantiateWorkflow
-- LoadProcessInstance
-- LoadVersionFile
-- LockItem
-- LogMessage
-- LogOff
-- MergeItem
-- NewItem
-- NewRelationship
-- PopulateRelationshipsGrid
-- PopulateRelationshipsTables
-- ProcessReplicationQueue
-- PromoteItem
-- PurgeItem
-- ReassignActivity
-- RebuildKeyedName
-- RebuildView
-- ReplicationExecutionResult
-- ResetAllItemsAccess
-- ResetItemAccess
-- ResetLifeCycle
-- ServerErrorTest
-- SetDefaultLifeCycle
-- SetNullBooleanTo0
-- SetUserWorkingDirectory
-- SkipItem
-- StartDefaultWorkflow
-- StartNamedWorkflow
-- StartWorkflow
-- StoreVersionFile
-- TransformVaultServerURL
-- UnlockAll
-- UnlockItem
-- UpdateItem
-- ValidateUser
-- ValidateVote
-- ValidateWorkflowMap
+|Action|Notes|
+|--|--|
+|`ActivateActivity`||
+|[`AddItem` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-Add)||
+|`ApplyAML`|Run one or more `<Item/>` queries within a mandatory `<AML/>` tag. Methods returning a `<Result>string</Result>` will not display.|
+|`ApplyItem`|Run the query represented by a single `<Item/>` tag. Methods returning a `<Result>string</Result>` will work properly.|
+|`ApplyMethod`||
+|`ApplySQL`|Administrators and `root` can run SQL queries passed in a `<sql/>` or `<SQL/>` tag. Data will only be returned if the first word of the query is `SELECT`|
+|`ApplyUpdate`||
+|`BuildProcessReport`||
+|`CancelWorkflow`||
+|`ChangeUserPassword`||
+|`ClearCache`||
+|`ClearHistory`||
+|`CloneForm`||
+|`CloseWorkflow`||
+|`CompileMethod`||
+|`CopyItem`||
+|`CopyItem2`||
+|`CreateItem`||
+|`DeleteItem`||
+|`DeleteUsers`||
+|`DeleteVersionFile`||
+|`DownloadFile`||
+|`EditItem`||
+|`EvaluateActivity`||
+|`ExecuteEscalations`||
+|`ExecuteReminders`||
+|`GenerateNewGUID`||
+|`GenerateNewGUIDEx`||
+|`GenerateParametersGrid`||
+|`GenerateRelationshipsTabbar`||
+|`GenerateRelationshipsTable`||
+|`GetAffectedItems`||
+|`GetAssignedActivities`||
+|`GetAssignedTasks`||
+|`GetConfigurableGridMetadata`||
+|`GetCurrentUserID`||
+|`GetFormForDisplay`||
+|`GetHistoryItems`||
+|`GetIdentityList`||
+|[`GetItem` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-Get)||
+|`GetItemAllVersions`||
+|`GetItemLastVersion`||
+|`GetItemNextStates`||
+|`GetItemRelationships`||
+|`GetItemTypeByFormID`||
+|`GetItemTypeForClient`||
+|`GetItemWhereUsed`||
+|`GetMainTreeItems`||
+|`GetNextSequence`||
+|`GetPermissionsForClient`||
+|`GetUsersList`||
+|`GetUserWorkingDirectory`||
+|`InstantiateWorkflow`||
+|`LoadProcessInstance`||
+|`LoadVersionFile`||
+|`LockItem`||
+|`LogMessage`||
+|`LogOff`||
+|`MergeItem`||
+|`NewItem`||
+|`NewRelationship`||
+|`PopulateRelationshipsGrid`||
+|`PopulateRelationshipsTables`||
+|`ProcessReplicationQueue`||
+|`PromoteItem`||
+|`PurgeItem`||
+|`ReassignActivity`||
+|`RebuildKeyedName`||
+|`RebuildView`||
+|`ReplicationExecutionResult`||
+|`ResetAllItemsAccess`||
+|`ResetItemAccess`||
+|`ResetLifeCycle`||
+|`ServerErrorTest`||
+|`SetDefaultLifeCycle`||
+|`SetNullBooleanTo0`||
+|`SetUserWorkingDirectory`||
+|`SkipItem`||
+|`StartDefaultWorkflow`||
+|`StartNamedWorkflow`||
+|`StartWorkflow`||
+|`StoreVersionFile`||
+|`TransformVaultServerURL`||
+|`UnlockAll`||
+|`UnlockItem`||
+|[`UpdateItem` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-Update)||
+|`ValidateUser`||
+|`ValidateVote`||
+|`ValidateWorkflowMap`||
 
 # Version <= 9.x
 - CacheDiag
