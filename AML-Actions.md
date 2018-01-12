@@ -25,9 +25,9 @@
 |[`getItemNextStates` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-getItemNextStates)|Returns a list of Life Cycle Transition items representing the transitions that the authenticated user has permissions to perform.|
 |`getItemRelationships`||
 |[`GetItemRepeatConfig` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-GetItemRepeatConfig)|This will allow deep recursive queries and is useful in multi-Part BOM's with repeating relationships.|
-|`getItemWhereUsed`|Example: Get Where Used Data|
+|[`getItemWhereUsed` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-getItemWhereUsed)||
 |`GetMappedPath`|Returns the base directory on the server combined with the path specified in the path attribute Example (Input): `<Item action="GetMappedPath" path="Solutions/PLM/images/Icons/16x16/16x16_Part.gif" />`|
-|`getPermissions`|Example: Get Whether the Current User has Certain Permissions|
+|[`getPermissions` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-getPermissions)||
 |`getRelatedItem`||
 |`GetUpdateInfo`||
 |`instantiateWorkflow`||
