@@ -65,7 +65,7 @@
 |`PopulateRelationshipsGrid`||
 |`PopulateRelationshipsTables`||
 |`ProcessReplicationQueue`||
-|`PromoteItem`||
+|[`PromoteItem` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-promoteItem)||
 |`PurgeItem`||
 |`ReassignActivity`||
 |`RebuildKeyedName`||
