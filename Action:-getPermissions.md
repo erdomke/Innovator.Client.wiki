@@ -5,10 +5,11 @@ Get whether the current user has certain permissions
 ```xml
 <!-- SOAP_ACTION = ApplyItem -->
 <AML>
-  <Item access_type="{Permission to check for (e.g. 'can_add', 'can_update', 'can_get', 'can_delete', etc.)}"
-        action="getPermissions"
-        id="{ID of the item to check}"
-        type="{Type of the item to check}" />
+  <Item access_type="{Permission to check for 
+       (e.g. 'can_add', 'can_update', 'can_get', 'can_delete', etc.)}"
+    action="getPermissions"
+    id="{ID of the item to check}"
+    type="{Type of the item to check}" />
 </AML>
 ```
 
@@ -27,7 +28,7 @@ Get whether the current user has certain permissions
  
 # Example (Result):
 
-```
+```xml
 <SOAP-ENV:Envelope xmlns:SOAP-ENV="http://schemas.xmlsoap.org/soap/envelope/">
   <SOAP-ENV:Body>
     <ApplyItemResponse>
