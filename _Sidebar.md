@@ -4,6 +4,6 @@
   * [[Creating AML]]
 * [[Anatomy of an Aras SOAP Request]]
   * [[SOAP Actions]]
-  * [[Item Actions]]
+  * [[AML Actions]]
   * [[Item Attributes]]
 * [[Custom Authentication / Mapped Connections]]
