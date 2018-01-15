@@ -29,7 +29,7 @@
 |[`GetMappedPath` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-GetMappedPath)||
 |[`getPermissions` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-getPermissions)||
 |`getRelatedItem`|Given AML of the form `<Item><related_id type="relType">xxx</related_id></Item>`, performs a get of `<Item type="relType" id="xxx" />`|
-|`GetUpdateInfo`||
+|[`GetUpdateInfo` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-GetUpdateInfo)||
 |[`instantiateWorkflow` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-instantiateWorkflow)||
 |`lock`|This will lock the Item and is the same as the `Item.lockItem()` IOM method.|
 |`merge`|This will act as an `edit` if the Item exists, otherwise acts as an `add`.|
