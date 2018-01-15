@@ -16,20 +16,19 @@
 |`EmailItem`||
 |[`EvaluateActivity` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-EvaluateActivity)||
 |:no_entry: `exportItemType`|*Removed in Aras v11*|
-|[`get`, `recache` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-Get)|Gets the Item(s) and its configuration based on the AML Item configuration used to query the database.|
+|[`get`, `getItemConfig`, `recache` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-Get)|Gets the Item(s) and its configuration based on the AML Item configuration used to query the database.  Originally, `getItemConfig` was optimized by limiting the logic done between the SQL call and the AML result.  This is no longer true|
 |`getAffectedItems`|Returns a flat list of all items that reference a particular item.  Similar to the `getItemWhereUsed`; however, this method will return the relationship item associated with an item while the where used action does not `<Item type="Part" id="..." action="getAffectedItems" />`|
 |`getItemAllVersions`|Get all versions (i.e. generations) of an item.  It requires an `id` attribute and does not respect the `select` attribute.  Another way to do this is to search for generations > 0.|
-|`getItemConfig`|This will return the Item configuration as described by the standard AML query. The AML in and out are no different than the standard `action="get"`. The `getItemConfig` is optimized by limiting the logic done between the SQL call and the AML result. The performance improvement is gained by limiting the features typically available in Innovator GetItem (no server events or access checking on the sub level Items).|
 |:no_entry: `getHistoryItems`|*Obsolete in 9.3*|
 |`GetInheritedServerEvents`|(:heavy_plus_sign: Added in Aras v11)|
 |[`getItemLastVersion` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-getItemLastVersion)||
 |[`getItemNextStates` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-getItemNextStates)|Returns a list of Life Cycle Transition items representing the transitions that the authenticated user has permissions to perform.|
-|`getItemRelationships`||
+|`getItemRelationships`|`<Item type="Part" relName="Part BOM" id="xxx">` -> `<Item type="Part BOM" action="get"><source_id>xxx</source_id></Item>`|
 |[`GetItemRepeatConfig` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-GetItemRepeatConfig)|This will allow deep recursive queries and is useful in multi-Part BOM's with repeating relationships.|
 |[`getItemWhereUsed` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-getItemWhereUsed)||
-|`GetMappedPath`|Returns the base directory on the server combined with the path specified in the path attribute Example (Input): `<Item action="GetMappedPath" path="Solutions/PLM/images/Icons/16x16/16x16_Part.gif" />`|
+|[`GetMappedPath` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-GetMappedPath)||
 |[`getPermissions` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-getPermissions)||
-|`getRelatedItem`||
+|`getRelatedItem`|Given AML of the form `<Item><related_id type="relType">xxx</related_id></Item>`, performs a get of `<Item type="relType" id="xxx" />`|
 |`GetUpdateInfo`||
 |[`instantiateWorkflow` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-instantiateWorkflow)||
 |`lock`|This will lock the Item and is the same as the `Item.lockItem()` IOM method.|
@@ -38,8 +37,8 @@
 |[`promoteItem` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-promoteItem)|Promotes the item to the new state specified by the state property.|
 |`purge`|Delete the version of the Item.|
 |`replicate`||
-|`resetAllItemsAccess`, `resetItemAccess`||
-|`resetLifecycle`||
+|`resetAllItemsAccess`, `resetItemAccess`|Resets the `permission_id` of the item to the default for the item type.|
+|`resetLifecycle`|Resets the life cycle to the initial state. Only can be called by root or administrator|
 |`setDefaultLifecycle`||
 |`skip`||
 |[`startWorkflow` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-startWorkflow)||
