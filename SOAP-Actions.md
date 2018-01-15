@@ -12,7 +12,7 @@
 |`CancelWorkflow`||
 |`ChangeUserPassword`||
 |:no_entry: `CheckImportedItemType`|*Removed in Aras v10*|
-|`ClearCache`||
+|`ClearCache`|Clears all server caches|
 |`ClearHistory`||
 |`CloneForm`||
 |`CloseWorkflow`||
@@ -22,12 +22,12 @@
 |`CreateFileExchangeTxn`|(:heavy_plus_sign: Added in Aras v10)|
 |`CreateItem`||
 |`DeleteItem`||
-|`DeleteUsers`||
+|`DeleteUsers`|Removes a user session.  Input should be similar to the output of [`GetUsersList`](/erdomke/Innovator.Client/wiki/Action:-GetUsersList)|
 |`DeleteVersionFile`||
 |[`EditItem` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-edit)||
 |[`EvaluateActivity` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-EvaluateActivity)||
-|`ExecuteEscalations`||
-|`ExecuteReminders`||
+|`ExecuteEscalations`|Execute workflow escalations (generally called on a schedule)|
+|`ExecuteReminders`|Execute workflow reminders (generally called on a schedule)|
 |:no_entry: `ExportItemType`|*Removed in Aras v11*|
 |[`GenerateNewGUID` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-GenerateNewGUID)||
 |[`GenerateNewGUIDEx` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-GenerateNewGUID)||
@@ -41,13 +41,13 @@
 |`GetConfigurableGridMetadata`||
 |`GetCurrentUserID`|Get the user ID of the currently logged in user|
 |`GetFormForDisplay`||
-|`GetHistoryItems`||
+|:no_entry: `GetHistoryItems`|Obsolete in 9.3|
 |[`GetIdentityList` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-GetIdentityList)||
 |[`GetItem` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-Get)||
-|`GetItemAllVersions`||
+|`GetItemAllVersions`|Get all versions (i.e. generations) of an item. It requires an id attribute and does not respect the select attribute. Another way to do this is to search for generations > 0.|
 |[`GetItemLastVersion` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-getItemLastVersion)||
 |[`GetItemNextStates` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-getItemNextStates)||
-|`GetItemRelationships`||
+|`GetItemRelationships`|`<Item type="Part" relName="Part BOM" id="xxx">` -> `<Item type="Part BOM" action="get"><source_id>xxx</source_id></Item>`|
 |`GetItemTypeByFormID`||
 |`GetItemTypeForClient`||
 |[`GetItemWhereUsed` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-getItemWhereUsed)||
@@ -64,7 +64,7 @@
 |`LogMessage`||
 |`LogOff`|Log off the current user: `<logoff skip_unlock="1"/>`|
 |`MergeItem`||
-|`NewItem`||
+|`NewItem`|Returns the AML for adding a new item including specifying all of the default properties|
 |`NewRelationship`||
 |`PopulateRelationshipsGrid`||
 |`PopulateRelationshipsTables`||
