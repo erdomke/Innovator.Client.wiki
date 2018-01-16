@@ -13,7 +13,7 @@
 |`ChangeUserPassword`||
 |:no_entry: `CheckImportedItemType`|*Removed in Aras v10*|
 |`ClearCache`|Clears all server caches|
-|`ClearHistory`||
+|`ClearHistory`|Performs `DELETE FROM innovator.HISTORY;`|
 |`CloneForm`||
 |`CloseWorkflow`||
 |`CompileMethod`||
