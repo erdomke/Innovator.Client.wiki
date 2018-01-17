@@ -65,10 +65,10 @@
 |`LogOff`|Log off the current user: `<logoff skip_unlock="1"/>`|
 |`MergeItem`||
 |`NewItem`|Returns the AML for adding a new item including specifying all of the default properties|
-|`NewRelationship`||
+|:no_entry: `NewRelationship`|*Removed in Aras v11sp12*|
 |`PopulateRelationshipsGrid`||
 |`PopulateRelationshipsTables`||
-|`ProcessFileTransferResul`t|(:heavy_plus_sign: Added in Aras v10)|
+|`ProcessFileTransferResult`|(:heavy_plus_sign: Added in Aras v10)|
 |`ProcessReplicationQueue`||
 |[`PromoteItem` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-promoteItem)||
 |`PurgeItem`||
@@ -81,9 +81,9 @@
 |`ResetLifeCycle`||
 |:no_entry: `ResetServerCache`|*Removed in Aras v11*  Resets the server's cache of metadata regarding item types, properties, etc.  Useful if you make a metadata change through app server A and then try to access the same database from app server B.|
 |:no_entry: `SaveCache`|*Removed in Aras v11*|
-|`ServerErrorTest`|Can only be run by the `root` account|
+|:no_entry: `ServerErrorTest`|*Removed in Aras v11sp12* Can only be run by the `root` account|
 |`SetDefaultLifeCycle`||
-|`SetNullBooleanTo0`||
+|:no_entry: `SetNullBooleanTo0`|*Removed in Aras v11sp12*|
 |`SetUserWorkingDirectory`||
 |`SkipItem`||
 |`StartDefaultWorkflow`||
