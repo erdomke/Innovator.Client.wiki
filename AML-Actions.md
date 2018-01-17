@@ -18,15 +18,15 @@
 |:no_entry: `exportItemType`|*Removed in Aras v11*|
 |[`get`, `getItemConfig`, `recache` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-Get)|Gets the Item(s) and its configuration based on the AML Item configuration used to query the database.  Originally, `getItemConfig` was optimized by limiting the logic done between the SQL call and the AML result.  This is no longer true|
 |`getAffectedItems`|Returns a flat list of all items that reference a particular item.  Similar to the `getItemWhereUsed`; however, this method will return the relationship item associated with an item while the where used action does not `<Item type="Part" id="..." action="getAffectedItems" />`|
+|`GetInheritedServerEvents`|(:heavy_plus_sign: Added in Aras v11)|
 |`getItemAllVersions`|Get all versions (i.e. generations) of an item.  It requires an `id` attribute and does not respect the `select` attribute.  Another way to do this is to search for generations > 0.|
 |:no_entry: `getHistoryItems`|*Obsolete in 9.3*|
-|`GetInheritedServerEvents`|(:heavy_plus_sign: Added in Aras v11)|
 |[`getItemLastVersion` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-getItemLastVersion)||
 |[`getItemNextStates` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-getItemNextStates)|Returns a list of Life Cycle Transition items representing the transitions that the authenticated user has permissions to perform.|
 |`getItemRelationships`|`<Item type="Part" relName="Part BOM" id="xxx">` -> `<Item type="Part BOM" action="get"><source_id>xxx</source_id></Item>`|
 |[`GetItemRepeatConfig` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-GetItemRepeatConfig)|This will allow deep recursive queries and is useful in multi-Part BOM's with repeating relationships.|
 |[`getItemWhereUsed` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-getItemWhereUsed)||
-|[`GetMappedPath` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-GetMappedPath)||
+|:no_entry: [`GetMappedPath` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-GetMappedPath)|*Removed in Aras v11sp12*|
 |[`getPermissions` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-getPermissions)||
 |`getRelatedItem`|Given AML of the form `<Item><related_id type="relType">xxx</related_id></Item>`, performs a get of `<Item type="relType" id="xxx" />`|
 |[`GetUpdateInfo` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-GetUpdateInfo)||
@@ -45,6 +45,7 @@
 |`unlock`|This will lock the Item and is the same as the `Item.unlockItem()` method.|
 |[`update` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-Update)|Updates the Item.  It is important to note, that the Item must be locked.  Also, if the Item is versionable and is being updated for the first time since being locked, the update versions the Item and applies the update to the new version, unless the version="0" attribute is specified, which disables the versioning.|
 |`ValidateWorkflowMap`|
+|`VaultServerEvent`|(:heavy_plus_sign: Added in Aras v11)|
 |[`version` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-Version)|Creates a new version of an item. The new item remains locked.|
 
 # Core Aras Methods
