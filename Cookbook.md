@@ -137,6 +137,108 @@ content.Append("</table>");
 return aml.Result(content.ToString());
 ```
 
+# Query using AML to construct the query
+
+You want to perform a query using the AML to construct the query criteria.
+
+**C#**
+
+```cs
+IConnection conn;
+var partNumberStart = "1";
+var qtyLowerBound = 1;
+
+var items = conn.Apply(@"<Item type='Part' action='get' select='item_number,description,cost'>
+  <item_number condition='like'>@0</item_number>
+  <Relationships>
+    <Item type='Part BOM' action='get' select='quantity'>
+      <quantity condition='gt'>@1</quantity>
+    </Item>
+  </Relationships>
+</Item>", partNumberStart + "%", qtyLowerBound).Items();
+
+foreach (var item in items)
+{
+
+}
+```
+# Query for the Item next promotion states
+
+You want to get the next promotion states for an Item and use the states as the choices for a dropdown
+control.  Use the item action `getItemNextStates` to get the next state values.
+
+**C#**
+
+```cs
+IConnection conn;
+IReadOnlyItem item;
+var transitions = conn.Apply("<Item type='@0' id='@1' action='getItemNextStates'/>"
+  , item.TypeName(), item.Id()).Items();
+var stateNames = transitions
+  .Select(t => t.Property("to_state").AsItem().Property("name").Value)
+  .ToArray();
+```
+# Add an Item configuration in one transaction
+
+You want to add an Item configuration like a BOM as one transaction
+
+**C#**
+
+```cs
+var parentPart = "123-456";
+var description = "Blah blah";
+var qty = 10;
+var childPart = "555-555";
+
+IConnection conn;
+var resultItem = conn.Apply(@"<Item type='Part' action='add'>
+  <item_number>@0</item_number>
+  <description>@1</description>
+  <Relationships>
+    <Item type='Part BOM' action='add'>
+      <quantity>@2</quantity>
+      <related_id>
+        <Item type='Part' action='get'>
+          <item_number>@3</item_number>
+        </Item>
+      </related_id>
+    </Item>
+  </Relationships>
+</Item>", parentPart, description, qty, childPart).AssertItem();
+```
+
+# Add a Named Permission
+
+You want to add a new named Permission Item.
+
+**C#**
+```cs
+private void Main() 
+{
+  IConnection conn;
+  var aml = conn.AmlContext;
+  var permItem = aml.FromXml(@"<Item type='Permission' action='add'>
+  <name>AK Part Permissions</name>
+</Item>").AssertItem();
+  SetIdentityAccess(permItem, "All Employees", "get", true);
+  SetIdentityAccess(permItem, "CM", "get", true);
+  SetIdentityAccess(permItem, "CM", "update", true);
+  SetIdentityAccess(permItem, "CM", "delete", true);
+  permItem.Apply(conn).AssertNoError();
+}
+
+private void SetIdentityAccess(IItem item, string identityName, string permType, bool accessState)
+{
+  var access = item.AmlContext.FromXml(@"<Item type='Access' action='add'>
+  <related_id>
+    <Item type='Identity' action='get'><name>@0</name></Item>
+  </related_id>
+</Item>", identityName).AssertItem();
+  access.Property("can_" + permType).Set(accessState);
+  item.Relationships().Add(access);
+}
+```
+
 # Apply a Generic Method
 
 Generic methods can be applied by observing that all you need to do is set the `action` attribute to the name of your method.  In this example, assume a server-side method named "Reverse String" exists, and that it returns a result item containing the reversed contents of the `<string>` tag.
