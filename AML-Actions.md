@@ -55,6 +55,6 @@
 |[`GetCurrentUserIdentities` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-GetIdentityList)||
 |[`GetItemsForStructureBrowser` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-GetItemsForStructureBrowser)|Gets the structure browser data|
 |[`GetPermissionsClause` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-GetPermissionsClause)|(:heavy_plus_sign: Added in Aras v11sp12)|
-|`mp_RegenerateSecuredFunctions`|
+|`mp_RegenerateSecuredFunctions`||
 |`ODataRequestConvert`||
 |[`Run Report` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-Run-Report)|Run a report|
