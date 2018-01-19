@@ -29,6 +29,7 @@ Every AML statement must contain one of each of the following
 |`language`|String|A comma-delimited list of language codes, or `*` to return all languages. Multilingual property values is returned (if present) for all specified languages.|
 |`queryType`|String|Defines which version of a versionable item to return based on the `queryDate`.  Valid values include `Current` (default), `Effective`, `Latest`, `Released`.  With `Current`, the `is_current=1` revision will be returned only if it matches the criteria.  With `Latest`, the most recent revision which matches the criteria will be returned.  With `Effective` and `Released`, only revisions which are current effective or released are returned respectively.|
 |`queryDate`|DateTime|Date to use when the `queryType` attribute is `Effective` or `Released`.|
+|`relas_only`|Boolean|If `1`, only return the contents of the `<Relationships>` tag and not the parent item.  Default is `0`.|
 
 # Used with action="add"
 
