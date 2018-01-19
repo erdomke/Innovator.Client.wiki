@@ -52,5 +52,7 @@
 
 |Action|Description|
 |--|--|
+|[`GetCurrentUserIdentities` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-GetIdentityList)||
 |[`GetItemsForStructureBrowser` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-GetItemsForStructureBrowser)|Gets the structure browser data|
+|[`GetPermissionsClause` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-GetPermissionsClause)||
 |[`Run Report` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-Run-Report)|Run a report|
