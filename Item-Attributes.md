@@ -17,7 +17,7 @@ Every AML statement must contain one of each of the following
 
 |Attribute|Type|Usage|
 |--|--|--|
-|`select`|String|A comma delimited list of property names (column names) to return which is the `SELECT` clause in the SQL statement. Nested properties can be included as well, e.g. `item_number,created_by_id(first_name,last_name)`|
+|`select`|String|A comma delimited list of property names (column names) to return which is the `SELECT` clause in the SQL statement. Nested properties can be included as well, e.g. `item_number,created_by_id(first_name,last_name)`  In addition, you can choose to not return null values with syntax such as `(owned_by_id,managed_by_id)[is_not_null()],team_id,id`.  Extended properties can be retrieved with `xp-*` or by name.  In addition, you can request extra data such as `xp-*(@explicit,@defined_as,@permission_id,$value)`.|
 |`orderBy`|String|A comma delimited list of property names (column names) to order the results and is the `ORDER BY` clause in the SQL statement, e.g. `sort_order, created_on DESC`.|
 |`page`|Integer|The page number for the results set.|
 |`pagesize`|Integer|The page size for the results set.|
@@ -30,6 +30,10 @@ Every AML statement must contain one of each of the following
 |`queryType`|String|Defines which version of a versionable item to return based on the `queryDate`.  Valid values include `Current` (default), `Effective`, `Latest`, `Released`.  With `Current`, the `is_current=1` revision will be returned only if it matches the criteria.  With `Latest`, the most recent revision which matches the criteria will be returned.  With `Effective` and `Released`, only revisions which are current effective or released are returned respectively.|
 |`queryDate`|DateTime|Date to use when the `queryType` attribute is `Effective` or `Released`.|
 |`relas_only`|Boolean|If `1`, only return the contents of the `<Relationships>` tag and not the parent item.  Default is `0`.|
+|`stdProps`|Boolean|Whether to include standard system properties.  Default is `1`.  If `0`, properties such as `config_id`, `created_by_id`, `current_state`, `modified_by_id`, and `permission_id` are not returned.|
+|`expand`|Boolean||
+|`config_path`|String||
+|`returnMode`|String|Valid values are `itemsOnly` or `countOnly`.  With `itemsOnly`, page count data (e.g. `pagemax` and `itemmax` will not be returned).  With `countOnly`, item data will not be returned, but page count data will be returned.  With any other value, item data will be returned and page count data will be returned if the `page*` attributes are used.|
 
 # Used with action="add"
 
