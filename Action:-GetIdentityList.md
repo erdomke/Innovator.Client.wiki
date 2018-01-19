@@ -14,3 +14,19 @@
   </SOAP-ENV:Body>
 </SOAP-ENV:Envelope>
 ```
+
+# AML Query (Alternate)
+
+```xml
+<!-- SOAP_ACTION = ApplyItem or ApplyAML -->
+<Item type='Method' action='GetCurrentUserIdentities'>
+</Item>
+```
+
+# Example (Result):
+
+```xml
+<Result>
+  <Item type="Identity" id="..." />
+</Result>
+```
