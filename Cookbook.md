@@ -41,7 +41,8 @@ There are a few ways to get an `IReadOnlyItem` when you know its id and type, th
 **C#**
 
 ```cs
-var results = conn.Apply(@"<Item type='@0' action='@1' id='@2' />", myType, myAction, myId);
+var results = conn.Apply(@"<Item type='@0' action='@1' id='@2' />"
+  , myType, myAction, myId);
 var item = results.AssertItem();
 // NOTE: An exception will be thrown if there is not a single item in the result
 ```
@@ -178,6 +179,29 @@ var stateNames = transitions
   .Select(t => t.Property("to_state").AsItem().Property("name").Value)
   .ToArray();
 ```
+
+# Query using relationships as search criteria
+
+You want to search for an Item using the relationship and related Items as search criteria. In this recipe,
+we get the User Item that matches the Identity name as an Alias relationship to the User Item.
+
+**C#**
+
+```cs
+IConnection conn;
+var users = conn.Apply(@"<Item type='User' action='get' select='first_name,last_name,email'>
+  <Relationships>
+    <Item type='Alias' action='get' select='related_id'>
+      <related_id>
+        <Item type='Identity' action='get' select='keyed_name'>
+          <name>Larry Bird</name>
+        </Item>
+      </related_id>
+    </Item>
+  </Relationships>
+</Item>").Items();
+```
+
 # Add an Item configuration in one transaction
 
 You want to add an Item configuration like a BOM as one transaction
@@ -212,6 +236,7 @@ var resultItem = conn.Apply(@"<Item type='Part' action='add'>
 You want to add a new named Permission Item.
 
 **C#**
+
 ```cs
 private void Main() 
 {
@@ -225,6 +250,65 @@ private void Main()
   SetIdentityAccess(permItem, "CM", "update", true);
   SetIdentityAccess(permItem, "CM", "delete", true);
   permItem.Apply(conn).AssertNoError();
+}
+
+private void SetIdentityAccess(IItem item, string identityName, string permType, bool accessState)
+{
+  var access = item.AmlContext.FromXml(@"<Item type='Access' action='add'>
+  <related_id>
+    <Item type='Identity' action='get'><name>@0</name></Item>
+  </related_id>
+</Item>", identityName).AssertItem();
+  access.Property("can_" + permType).Set(accessState);
+  item.Relationships().Add(access);
+}
+```
+
+# Set a Private Permission for an Item
+
+You want to set a new private Permission for an Item.
+
+**C#**
+
+```cs
+private void Main()
+{
+  IConnection conn;
+  var aml = conn.AmlContext;
+  // Run the query.  If there are errors, an exception will be thrown
+  var items = conn.Apply(@"<Item type='Part' action='get' select='id,permission_id' 
+  expand='1' levels='1'>
+  <item_number condition='like'>123%</item_number>
+</Item>").Items();
+
+  // Iterate over the Items returned and add the private permissions for each.
+  // The assumption is that the items already have private permissions, and we are merely
+  // modifying the access list
+  foreach (var item in items)
+  {
+    var permItem = item.PermissionId().AsItem();
+
+    var editQuery = aml.Item(aml.Type("Permission"), aml.Action("edit")
+      , aml.Id(permItem.Id())
+      , aml.Property("name", permItem.Id()));
+
+    // remove existing permissions first
+    editQuery.Relationships()
+      .Add(permItem.Relationships("Access").Select(r => aml.Item(
+        aml.Type("Access"), aml.Id(r.Id()), aml.Action("delete")
+      )));
+
+    SetIdentityAccess(editQuery, "Component Engineering", "get", true);
+    SetIdentityAccess(editQuery, "CM", "get", true);
+    SetIdentityAccess(editQuery, "CM", "update", true);
+
+    var myAlias = conn.Apply(@"<Item type='Alias' action='get' select='related_id(id,name)'>
+  <source_id>@0</source_id>
+</Item>", conn.UserId).AssertItem().RelatedItem();
+    SetIdentityAccess(editQuery, myAlias.Property("name").Value, "get", true);
+
+    editQuery.Apply(conn).AssertNoError();
+  }
 }
 
 private void SetIdentityAccess(IItem item, string identityName, string permType, bool accessState)
@@ -327,6 +411,20 @@ content.Append("</table>");
 return conn.AmlContext.Result(content.ToString());
 ```
 
+# Want the Identities for the User
+
+You want to get the Identity ID's for the User.
+
+**C#**
+
+```cs
+IConnection conn;
+var idents = conn
+  .Apply(new Command("<Item/>").WithAction(CommandAction.GetIdentityList))
+  .Value
+  .Split(',');
+```
+
 # Want to Vault a File
 
 In order to have the AML submitted to the Vault server, you cannot use a simple `Command` object (which was implicitly created from strings in all of the previous examples).  Rather, you need to create an `UploadCommand` as shown in the code below.
@@ -373,7 +471,6 @@ var stream = conn.Process(new Command("<Item type='File' action='get' id='@0' />
     .WithAction(CommandAction.DownloadFile));
 ```
 
-
 # Want to get an existing Vaulted File and save it with a new Document
 
 This is similar to the last recipe, but uses the `ItemByKeyedName()` extension method to get an existing File
@@ -419,8 +516,6 @@ return item;
 ```
 
 # How to handle multilingual properties
-
-** Not fully supported yet: In progress **
 
 # How to handle date properties
 
