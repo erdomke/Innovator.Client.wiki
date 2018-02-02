@@ -57,4 +57,5 @@
 |[`GetPermissionsClause` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-GetPermissionsClause)|(:heavy_plus_sign: Added in Aras v11sp12)|
 |`mp_RegenerateSecuredFunctions`||
 |`ODataRequestConvert`||
+|[`qry_ExecuteQueryDefinition` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-qry_ExecuteQueryDefinition)|(:heavy_plus_sign: Added in Aras v11sp12) Execute a query-builder query|
 |[`Run Report` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-Run-Report)|Run a report|
