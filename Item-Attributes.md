@@ -17,7 +17,7 @@ Every AML statement must contain one of each of the following
 
 |Attribute|Type|Usage|
 |--|--|--|
-|`select`|String|A comma delimited list of property names (column names) to return which is the `SELECT` clause in the SQL statement. Nested properties can be included as well, e.g. `item_number,created_by_id(first_name,last_name)`  In addition, you can choose to not return null values with syntax such as `owned_by_id[is_not_null()],managed_by_id[is_not_null()],team_id,id`.  Extended properties can be retrieved with `xp-*` or by name.  In addition, you can request extra data such as `xp-*(@explicit,@defined_as,@permission_id,$value)`.|
+|`select`|String|A comma delimited list of property names (column names) to return which is the `SELECT` clause in the SQL statement. Nested properties can be included as well, e.g. `item_number,created_by_id(first_name,last_name)`  In addition, you can choose to not return null values with syntax such as `owned_by_id[is_not_null()],managed_by_id[is_not_null()],` `team_id,id`.  Extended properties can be retrieved with `xp-*` or by name.  In addition, you can request extra data such as `xp-*(@explicit,@defined_as,@permission_id,$value)`.|
 |`orderBy`|String|A comma delimited list of property names (column names) to order the results and is the `ORDER BY` clause in the SQL statement, e.g. `sort_order, created_on DESC`.|
 |`page`|Integer|The page number for the results set.|
 |`pagesize`|Integer|The page size for the results set.|
