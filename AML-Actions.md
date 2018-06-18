@@ -16,7 +16,7 @@
 |`EmailItem`||
 |[`EvaluateActivity` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-EvaluateActivity)||
 |:no_entry: `exportItemType`|*Removed in Aras v11*|
-|[`get`, `getItemConfig`, `recache` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-Get)|Gets the Item(s) and its configuration based on the AML Item configuration used to query the database.  Originally, `getItemConfig` was optimized by limiting the logic done between the SQL call and the AML result.  This is no longer true|
+|[`get`, `GetItemConfig`, `recache` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-Get)|Gets the Item(s) and its configuration based on the AML Item configuration used to query the database.  Originally, `getItemConfig` was optimized by limiting the logic done between the SQL call and the AML result.  This is no longer true|
 |`getAffectedItems`|Returns a flat list of all items that reference a particular item.  Similar to the `getItemWhereUsed`; however, this method will return the relationship item associated with an item while the where used action does not `<Item type="Part" id="..." action="getAffectedItems" />`|
 |`GetInheritedServerEvents`|(:heavy_plus_sign: Added in Aras v11)|
 |`getItemAllVersions`|Get all versions (i.e. generations) of an item.  It requires an `id` attribute and does not respect the `select` attribute.  Another way to do this is to search for generations > 0.|
