@@ -17,7 +17,18 @@ Get multiple items by ID
   idlist="F13AF7BC3D7A4084AF67AB7BF938C999,A73B655731924CD0B027E4F4D5FCC999,2618D6F5A90949BAA7E920D1B04C7999"/>
 ```
 
-## Item Analysis
+# Versions
+
+With versionable items, specific rules dictate which version/generation of a matching item is returned:
+- If IDs are specified (as an `id` attribute, `idlist` attribute, or `id` element), then the versions with those specific IDs are returned.
+- If generation criteria is specified, then all versions matching the criteria (including the generation criteria) will be returned.  For example, to return all versions of a particular item, use a query such as `<Item><config_id>@id</config_id><generation condition="gt">0</generation></Item>`
+- If the `queryType` attribute is specified, then the maximum matching version will be returned that also matches the following criteria.  (In these examples, `@queryDate` is the value of the `queryDate` attribute.)
+  - `Latest`: `modified_on <= @queryDate`
+  - `Released`: `release_date <= @queryDate`
+  - `Effective`: `effective_date <= GetUtcDate() and is_released = 1 and (superseded_date is null or superseded_date > GetUtcDate())`
+- In all other situations, the generation where `is_current = 1` is returned. Aras maintains this field such that it always maps to the record that has the maximum generation for any given `config_id`.
+
+# Item Analysis
 
 In server method code, you can combine AML and SQL with a query such as
 
