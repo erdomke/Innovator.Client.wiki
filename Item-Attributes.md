@@ -27,8 +27,8 @@ Every AML statement must contain one of each of the following
 |`isCriteria`|Boolean|If `0` then include the nested structure for the Item configuration in the response but don't use it as search criteria. Default is `1`, which uses the nested structure in the request as search criteria.|
 |`related_expand`|Boolean|If `0` then do not expand the `related_id` Property for the relationship Items to include the related Item. Otherwise, only return its ID.|
 |`language`|String|A comma-delimited list of language codes, or `*` to return all languages. Multilingual property values is returned (if present) for all specified languages.|
-|`queryType`|String|Defines which version of a versionable item to return based on the `queryDate`.  Valid values include `Current` (default), `Effective`, `Latest`, `Released`.  With `Current`, the `is_current=1` revision will be returned only if it matches the criteria.  With `Latest`, the most recent revision which matches the criteria will be returned.  With `Effective` and `Released`, only revisions which are current effective or released are returned respectively.|
-|`queryDate`|DateTime|Date to use when the `queryType` attribute is `Effective` or `Released`.|
+|`queryType`|String|Defines which version of a versionable item to return based on the `queryDate`.  Valid values include `Effective`, `Latest`, `Released`.  See [Action: Get](/erdomke/Innovator.Client/wiki/Action:-Get#versions) for more information.|
+|`queryDate`|DateTime|Date to use when the `queryType` attribute is `Latest` or `Released`.|
 |`relas_only`|Boolean|If `1`, only return the contents of the `<Relationships>` tag and not the parent item.  Default is `0`.|
 |`stdProps`|Boolean|Whether to include standard system properties.  Default is `1`.  If `0`, properties such as `config_id`, `created_by_id`, `current_state`, `modified_by_id`, and `permission_id` are not returned.|
 |`expand`|Boolean||
