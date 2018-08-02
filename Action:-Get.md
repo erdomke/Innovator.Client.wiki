@@ -38,7 +38,14 @@ In server method code, you can combine AML and SQL with a query such as
 </Item>
 ```
 
-As of 11sp9, this cannot be done from client queries unless the SQL is white-listed with a file under `{InstallPath}Innovator\Server\App_Data\ItemAnalysis.Suppressions.File.xml`.  Alternatively, you could disable item analysis completely in your `InnovatorServerConfig.xml` with the parameter `<operating_parameter key="parse_item" value="false" />`
+As of 11sp9, this cannot be done from client queries.  In particular:
+
+- **Allowed**: `<Item where="[Part].keyed_name = 'Test Part'">`
+- **Not Allowed**: `<Item where="[Part].created_on > DateAdd(d, -7, GetUtcDate())">`  The only functions allowed are `GetDate` and `GetUtcDate`
+- **Not Allowed**: `<Item where="[Part].id in (select id from ...)">` or `<Item><id condition="in">(select id from ...)</id></Item>` Sub-selects are no longer allowed.
+- **Not Allowed**: `<Item type="Method" action="CustomMethod" where="user_name = 'John'">` Properties which appear in the where clause must belong to the item type in the `type` attribute
+
+This extra security can be bypassed if the SQL is white-listed with a file under `{InstallPath}Innovator\Server\App_Data\ItemAnalysis.Suppressions.File.xml`.  Alternatively, you could disable item analysis completely in your [[Innovator Server Config]] with the parameter `<operating_parameter key="parse_item" value="false" />`
 
 # Pipeline
 <table>
