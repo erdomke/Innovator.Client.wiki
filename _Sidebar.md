@@ -7,4 +7,6 @@
   * [[SOAP Actions]]
   * [[AML Actions]]
   * [[Item Attributes]]
+  * [[Standard Properties]]
+* [[Innovator Server Config]]
 * [[Custom Authentication / Mapped Connections]]
