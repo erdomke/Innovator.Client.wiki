@@ -1,6 +1,6 @@
 # Connecting to Innovator
 
-Connections are created from a factory which determine the best connection object to create for a given URL.  Once the connection is established, you can login using one of the credential patterns of `AnonymousCredentials`, `ExplicitCredentials`, `TokenCredentials`, or `WindowsCredentials`.  `ExplicitCredentials` is universally supported while the other types currently have limited support.
+Connections are created from a factory which determine the best connection object to create for a given URL.  Once the connection is established, you can login using one of the credential patterns of `AnonymousCredentials`, `ExplicitCredentials`, or `WindowsCredentials`.  `ExplicitCredentials` is universally supported while the other types currently have limited support.
 
 **C#**
 
