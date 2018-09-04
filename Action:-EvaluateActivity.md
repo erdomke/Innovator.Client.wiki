@@ -17,8 +17,8 @@
       <Variable id="{ID of the variable}">{Value of the variable}</Variable>
     </Variables>
     <Authentication mode="{Type of authentication (e.g. e-signature)}">{Password for the type of authentication}</Authentication>
-   <Comments>{Comments}</Comments>
-   <Complete>{'0' or '1' indicating if the activity is complete}</Complete>
+    <Comments>{Comments}</Comments>
+    <Complete>{'0' or '1' indicating if the activity is complete}</Complete>
   </Item>
 </AML>
 ```
