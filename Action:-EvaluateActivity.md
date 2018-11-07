@@ -1,3 +1,5 @@
+Used to perform a workflow vote.
+
 # AML Query 
 
 ```xml
