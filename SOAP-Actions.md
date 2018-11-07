@@ -51,7 +51,7 @@
 |`GetItemTypeByFormID`||
 |`GetItemTypeForClient`||
 |[`GetItemWhereUsed` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-getItemWhereUsed)||
-|`GetMainTreeItems`||
+|[`GetMainTreeItems` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-GetMainTreeItems)|Returns information used to generate the TOC|
 |[`GetNextSequence` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-GetNextSequence)||
 |[`GetPermissionsForClient` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-getPermissions)||
 |[`GetUsersList` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-GetUsersList)||
