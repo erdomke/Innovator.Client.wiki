@@ -8,6 +8,24 @@
 
 For automatically-versioning items, merely edit the item to trigger a version
 
+# Pipeline
+
+<table>
+<thead>
+  <tr><th>Event</th><th>Context</th><th>Notes</th></tr>
+</thead>
+<tbody>
+  <tr><td>onBeforeVersion</td><td><pre>&lt;Item action='version' id='OLD' loadedPartialy="0" 
+  isDirty="1" LastModifiedOn="1389988191000" 
+  doGetItem="1" version_do_unlock="0"&gt;
+  &lt;property&gt;new user values&lt;/property&gt;
+&lt;/Item&gt;</pre></td><td>Context = old version metadata with new version user data</td></tr>
+  <tr><td>onAfterVersion</td><td><pre>&lt;Item action='version' id='OLD'&gt;
+  &lt;property&gt;new user values&lt;/property&gt;
+&lt;/Item&gt;</pre></td><td>Context = old version</td></tr>
+</tbody>
+</table>
+
 # Notes
 
 ## Versioning Discipline
