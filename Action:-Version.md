@@ -26,6 +26,11 @@ For automatically-versioning items, merely edit the item to trigger a version
 </tbody>
 </table>
 
+## Remarks
+
+- With `onBeforeVersion`, you can change the unlock behavior by setting the `version_do_unlock` attribute to a different value.
+- Properties stored on the context item in the `onBeforeVersion` method will be persisted after the `onAfterVersion` method. Modifications to the context item in `onAfterVersion` appear to be ignored and SQL updates made during this method are overwritten.
+
 # Notes
 
 ## Versioning Discipline
