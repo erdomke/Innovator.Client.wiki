@@ -12,7 +12,14 @@
 
 > :information_source: `copy` is used by the UI when copying relationships in the relationships grid. `copyAsIs` and `copyAsNew` are interchangeable and are used by the UI with the `Save As...` menu item.
 
-# Pipeline
+# Attributes (copy)
+
+|Attribute|Type|Usage|
+|--|--|--|
+|`do_add`|Boolean|Whether or not to add the item to the database|
+|`do_lock`|Boolean|Whether or not to keep the item locked when the operation is complete|
+
+# Pipeline (copy)
 
 <table>
 <thead>
@@ -25,3 +32,11 @@
 &lt;/Item&gt;</pre></td><td></td></tr>
 </tbody>
 </table>
+
+# Attributes (copyAsNew)
+
+|Attribute|Type|Usage|
+|--|--|--|
+|`lock_related`|Boolean||
+|`do_lock`|Boolean|Whether or not to keep the item locked when the operation is complete|
+|`useInputProperties`|Boolean||
