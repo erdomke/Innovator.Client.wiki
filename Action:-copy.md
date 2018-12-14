@@ -1,9 +1,11 @@
 # AML Query
 
 ```xml
-<!-- SOAP_ACTION = ApplyAML or ApplyItem -->
+<!-- SOAP_ACTION = ApplyAML or ApplyItem or CopyItem -->
 <Item action='copy'>
 </Item>
+
+<!-- SOAP_ACTION = ApplyAML or ApplyItem or CopyItem2 -->
 <Item action='copyAsNew'>
 </Item>
 ```
