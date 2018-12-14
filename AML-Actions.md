@@ -8,8 +8,8 @@
 |`CancelWorkflow`||
 |`checkImportedItemType`||
 |`closeWorkflow`||
-|`copy`|Used when copying relationships in the relationships grid|
-|`copyAsIs`, `copyAsNew`|Used with the `Save As...` menu item|
+|[`copy` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-copy)|Used when copying relationships in the relationships grid|
+|[`copyAsIs`, `copyAsNew` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-copy)|Used with the `Save As...` menu item|
 |`create`|This will act as a `get` if the Item exists, otherwise acts as an `add`.|
 |`delete`|Delete all versions of the Item. The `purge` and `delete` are the same for non-versioned items.|
 |[`edit` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-edit)|This will `lock`, `update`, and `unlock` the Item.|
