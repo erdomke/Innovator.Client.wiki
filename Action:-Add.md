@@ -6,7 +6,13 @@
   <property>value</property>
 </Item>
 ```
-[All AML Attributes](/erdomke/Innovator.Client/wiki/Item-Attributes#used-with-actionadd)
+
+# Attributes
+
+|Attribute|Type|Usage|
+|--|--|--|
+|`do_skipOnAfterAdd`|Boolean|If `1` then don't run `onAfterAdd` server events. Default is `0`|
+|`serverEvents`|Boolean|If `0` then disable server events when running the `doGetItem` only.  `onBefore/AfterAdd` events are not disabled. Default is `1`. |
 
 # Examples
 
