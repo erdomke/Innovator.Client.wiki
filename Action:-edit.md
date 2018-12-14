@@ -7,6 +7,14 @@
 </Item>
 ```
 
+# Attributes
+
+|Attribute|Type|Usage|
+|--|--|--|
+|`version`|Boolean|If `0` then don't version an Item on update. Default is `1`, which is version the Item (if it's a versionable Item) on update.|
+|`serverEvents`|Boolean|If `0` then disable the server events improving performance. Default is `1`. Only `Update` events are disabled, `Lock` events can be executed if using `Edit`.|
+|`unlock`|Boolean|If `1`, then unlock the item after the update.|
+
 # Pipeline
 
 When editing an automatically versioning item in Aras 9.3 (followed by a save/unlock/close), the pipeline appears to be
