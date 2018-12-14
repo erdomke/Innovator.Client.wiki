@@ -17,8 +17,8 @@
 |`CloneForm`||
 |`CloseWorkflow`||
 |`CompileMethod`||
-|`CopyItem`||
-|`CopyItem2`||
+|[`CopyItem` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-Copy)|Used when copying relationships in the relationships grid|
+|[`CopyItem2` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-Copy)|Used with the Save As... menu item|
 |`CreateFileExchangeTxn`|(:heavy_plus_sign: Added in Aras v10)|
 |`CreateItem`||
 |`DeleteItem`||
