@@ -8,5 +8,6 @@
   * [[AML Actions]]
   * [[Item Attributes]]
   * [[Standard Properties]]
+  * [[Events]]
 * [[Innovator Server Config]]
 * [[Custom Authentication / Mapped Connections]]
