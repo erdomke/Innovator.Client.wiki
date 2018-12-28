@@ -2,6 +2,7 @@
 
 - When called from field event
   - `srcElement`
+  - See also: [[Form Javascript Properties]]
 
 - When called from grid event
   - `colNumber` = zero based column position number in the grid of the current cell
