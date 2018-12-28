@@ -1,0 +1,3 @@
+- `document.isEditMode` = Boolean indicating if the current form is editable.
+- `document.item` = Native XML representation of the context item
+- `document.thisItem` = IOM representation of the context item
