@@ -1,4 +1,4 @@
-# Arguments:
+# Arguments
 
 - `this`
 ```xml
