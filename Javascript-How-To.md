@@ -69,3 +69,10 @@ This should be executed from Javascript on a form
 ```js
 window.parent.onRevisionsCommand()
 ```
+
+# Collapse relationships from form
+
+```js
+parent.windowStateObject.setCollapse();
+parent.windowStateObject.updateButtons();
+```
