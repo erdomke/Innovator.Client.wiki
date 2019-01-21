@@ -1,3 +1,44 @@
+# Index
+- `buttonsize` (string): example `26,25`
+- `buttonstyle` (string): example `windows`
+- `color_value` (string): HTML color value
+- `cui_base_class`
+- `cui_checked` (boolean)
+- `cui_class` (string): CSS class name
+- `cui_disabled` (string): `true` or `false`
+- `cui_icon_class`
+- `cui_invisible` (boolean)
+- `cui_placeholder` (string)
+- `cui_resource_key`
+- `cui_resource_solution`
+- `cui_style` (string): CSS style string
+- `cui_type`
+- `default_color_value` (string): example `true`
+- `default_size_value` (string): example `true`
+- `font` (string): example `Arial-8`
+- `label_position` (string): example `right`
+- `on_click` (string)
+- `on_load` (string)
+- `preventBlur` (boolean)
+- `preventDefault` (boolean)
+- `right`
+- `size_value` (string): example `small`, `medium`, `large`
+- `size` (string): Integer
+- `state`
+- `stopPropagation` (boolean)
+- `text` (string)
+- `textbox_type` (string): example `number`, `zoom`
+- `tp_buttonsize` (string): example `26,25`
+- `tp_buttonstyle` (string): example `windows`
+- `tp_handler` (string): example `tp_link_dialog`
+- `tp_list` (string): GUID, used for the tech doc toolbar
+- `tp_list` (string): GUID, used for the tech doc toolbar
+- `tp_use_separator` (string): `0` or `1`, used for the tech doc toolbar
+- `tp_use_separator` (string): `0` or `1`, used for the tech doc toolbar
+- `useCapture` (boolean)
+
+
+
 # CommandBarButton
 
 - `color_value` (string): HTML color value
@@ -8,11 +49,11 @@
 - `default_color_value` (string): example `true`
 - `default_size_value` (string): example `true`
 - `size_value` (string): example `small`, `medium`, `large`
-- `tp_use_separator` (string): `0` or `1`
+- `tp_use_separator` (string): `0` or `1`, used for the tech doc toolbar
 
 # CommandBarDropDown
 
-- `tp_list` (string): GUID
+- `tp_list` (string): GUID, used for the tech doc toolbar
 
 # CommandBarEdit
 
@@ -29,3 +70,21 @@
 # CommandBarMenuCheckbox
 
 - `cui_checked` (boolean)
+
+# CommandBarSection
+
+- `buttonstyle` (string): example `windows`
+- `buttonsize` (string): example `26,25`
+- `tp_buttonsize` (string): example `26,25`
+- `tp_buttonstyle` (string): example `windows`
+- `tp_handler` (string): example `tp_link_dialog`
+- `on_load` (string)
+- `on_click` (string)
+- `font` (string): example `Arial-8`
+
+# CommandBarShortcut
+
+- `useCapture` (boolean)
+- `preventBlur` (boolean)
+- `preventDefault` (boolean)
+- `stopPropagation` (boolean)
