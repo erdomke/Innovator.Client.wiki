@@ -2,6 +2,7 @@
 * [[Getting Started]]
 * [[Cookbook]]
   * [[Creating AML]]
+* [[Custom Authentication / Mapped Connections]]
 * [[Anatomy of an Aras SOAP Request]]
   * [[AML How To]]
   * [[SOAP Actions]]
@@ -10,4 +11,6 @@
   * [[Standard Properties]]
   * [[Events]]
 * [[Innovator Server Config]]
-* [[Custom Authentication / Mapped Connections]]
+* Client Development
+  * [[Javascript How To]]
+  * [[Configurable UI]]
