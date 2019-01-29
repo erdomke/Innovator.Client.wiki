@@ -76,3 +76,15 @@ window.parent.onRevisionsCommand()
 parent.windowStateObject.setCollapse();
 parent.windowStateObject.updateButtons();
 ```
+
+# Event Handlers
+
+```
+top.aras.registerEventHandler(event : String, window : Any, callback : Any);
+```
+
+Events:
+- VariableChanged
+- PreferenceValueChanged
+- ItemLock
+- ItemSave
