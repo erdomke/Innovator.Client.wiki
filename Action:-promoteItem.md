@@ -53,4 +53,10 @@ The context item for a Life Cycle promotion method looks like the following:
 </Item>
 ```
 
+The context item for an `onAfterPromote` method on the ItemType looks like
+
+```xml
+<Item type="" idlist="" />
+```
+
 > :beetle: In Aras 11sp9, there is a bug where the `to_state` contains the string `Aras.Server.Core.LifeCycleStateInfo` instead of the ID.
