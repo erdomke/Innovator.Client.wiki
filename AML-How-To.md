@@ -5,7 +5,7 @@
 - [Get a recursive tree of items (e.g. BOM)](/erdomke/Innovator.Client/wiki/Action:-GetItemRepeatConfig)
 - [Get InBasket items](/erdomke/Innovator.Client/wiki/Action:-GetAssignedTasks)
 - [Get latest version of a versionable item](/erdomke/Innovator.Client/wiki/Action:-getItemLastVersion)
-- [Get one or more items](/erdomke/Innovator.Client/wiki/Action:-GenerateNewGUID)
+- [Get one or more GUIDs](/erdomke/Innovator.Client/wiki/Action:-GenerateNewGUID)
 - [Get structure browser data](/erdomke/Innovator.Client/wiki/Action:-GetItemsForStructureBrowser)
 - [Get the identity list for the current user](/erdomke/Innovator.Client/wiki/Action:-GetIdentityList) (including all recursive identities)
 - [Get the next value in a sequence](/erdomke/Innovator.Client/wiki/Action:-GetNextSequence)
