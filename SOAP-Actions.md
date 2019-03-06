@@ -51,7 +51,7 @@
 |`GetItemTypeByFormID`||
 |`GetItemTypeForClient`||
 |[`GetItemWhereUsed` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-getItemWhereUsed)||
-|[`GetMainTreeItems` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-GetMainTreeItems)|Returns information used to generate the TOC|
+|:no_entry: [`GetMainTreeItems` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-GetMainTreeItems)|Returns information used to generate the TOC. *Removed in Aras v12*|
 |[`GetNextSequence` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-GetNextSequence)||
 |[`GetPermissionsForClient` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-getPermissions)||
 |[`GetUsersList` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-GetUsersList)||
