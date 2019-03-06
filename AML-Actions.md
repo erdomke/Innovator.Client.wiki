@@ -6,7 +6,7 @@
 |`ApplyUpdate`||
 |`BuildProcessReport`|Builds an HTML-formatted report for a workflow process|
 |`CancelWorkflow`||
-|`checkImportedItemType`||
+|:no_entry: `checkImportedItemType`|*Removed in v11*|
 |`closeWorkflow`||
 |[`copy` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-copy)|Used when copying relationships in the relationships grid|
 |[`copyAsIs`, `copyAsNew` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-copy)|Used with the `Save As...` menu item|
