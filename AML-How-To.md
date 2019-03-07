@@ -9,7 +9,7 @@
 - [Get structure browser data](/erdomke/Innovator.Client/wiki/Action:-GetItemsForStructureBrowser)
 - [Get the identity list for the current user](/erdomke/Innovator.Client/wiki/Action:-GetIdentityList) (including all recursive identities)
 - [Get the next value in a sequence](/erdomke/Innovator.Client/wiki/Action:-GetNextSequence)
-- [Get the TOC data](/erdomke/Innovator.Client/wiki/Action:-GetMainTreeItems)
+- [Get the TOC data](/erdomke/Innovator.Client/wiki/Get-TOC-data)
 - [Get the `where used` of an item across all item types](/erdomke/Innovator.Client/wiki/Action:-getItemWhereUsed)
 - [Get valid promotion states for an item](/erdomke/Innovator.Client/wiki/Action:-getItemNextStates)
 - [Get whether the current user has permission to perform an action](/erdomke/Innovator.Client/wiki/Action:-getPermissions)
