@@ -4,6 +4,8 @@
 <!-- SOAP_ACTION = ApplyItem or ApplyAML -->
 <Item type='Method' action='GetPermissionsClause'>
   <tablename>Part</tablename>
+  <!-- Optional --
+  <allow_nulls>1</allow_nulls> -->
 </Item>
 ```
 
