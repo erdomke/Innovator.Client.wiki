@@ -79,7 +79,7 @@ parent.windowStateObject.updateButtons();
 
 # Event Handlers
 
-```
+```js
 top.aras.registerEventHandler(event : String, window : Any, callback : Any);
 ```
 
@@ -88,3 +88,10 @@ Events:
 - PreferenceValueChanged
 - ItemLock
 - ItemSave
+
+# Select item in TOC
+
+```js
+top.tree.onGridClick("InBasket Task")
+top.tree.mainTreeApplet.select("InBasket Task")
+```
