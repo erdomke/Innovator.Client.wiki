@@ -39,7 +39,7 @@
 |`replicate`||
 |`resetAllItemsAccess`, `resetItemAccess`|Resets the `permission_id` of the item to the default for the item type.|
 |`resetLifecycle`|Resets the life cycle to the initial state. Only can be called by root or administrator|
-|`setDefaultLifecycle`||
+|`setDefaultLifecycle`|Resets the life cycle to the initial state of the default life cycle map defined in the item type configuration.|
 |`skip`||
 |[`startWorkflow` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-startWorkflow)||
 |`unlock`|This will lock the Item and is the same as the `Item.unlockItem()` method.|
