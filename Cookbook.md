@@ -411,7 +411,7 @@ content.Append("</table>");
 return conn.AmlContext.Result(content.ToString());
 ```
 
-# Want the Identities for the User
+# Get the identities for the user
 
 You want to get the Identity ID's for the User.
 
@@ -425,9 +425,9 @@ var idents = conn
   .Split(',');
 ```
 
-# Want to Vault a File
+# Upload a file to the vault
 
-In order to have the AML submitted to the Vault server, you cannot use a simple `Command` object (which was implicitly created from strings in all of the previous examples).  Rather, you need to create an `UploadCommand` as shown in the code below.
+In order to have the AML submitted to the vault server, you cannot use a simple `Command` object (which was implicitly created from strings in all of the previous examples).  Rather, you need to create an `UploadCommand` as shown in the code below.
 
 **C#**
 
@@ -462,7 +462,7 @@ conn.Apply(upload).AssertNoError();
 
 # Download a file
 
-To download a file, use the custom SOAP action of `DownloadFile`.
+To download a file, use the custom "SOAP" action of `DownloadFile`.
 
 **C#**
 
@@ -471,7 +471,7 @@ var stream = conn.Process(new Command("<Item type='File' action='get' id='@0' />
     .WithAction(CommandAction.DownloadFile));
 ```
 
-# Want to get an existing Vaulted File and save it with a new Document
+# Get an existing vaulted file and save it with a new document
 
 This is similar to the last recipe, but uses the `ItemByKeyedName()` extension method to get an existing File
 Item and `copyAsNew` action to create it as a new File Item.
