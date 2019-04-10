@@ -52,6 +52,7 @@
 
 |Action|Description|
 |--|--|
+|[`ES_Search` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-ES_Search)||
 |[`GetCurrentUserIdentities` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-GetIdentityList)||
 |[`GetItemsForStructureBrowser` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-GetItemsForStructureBrowser)|Gets the structure browser data|
 |[`GetPermissionsClause` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-GetPermissionsClause)|(:heavy_plus_sign: Added in Aras v11sp12)|
