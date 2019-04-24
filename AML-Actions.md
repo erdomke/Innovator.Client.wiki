@@ -52,7 +52,8 @@
 
 |Action|Description|
 |--|--|
-|[`ES_Search` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-ES_Search)||
+|[`ES_Search` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-ES_Search)|Performs a search using enterprise search|
+|[`GetCommandBarItems` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-GetCommandBarItems)|Returns the controls present in a command bar.|
 |[`GetCurrentUserIdentities` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-GetIdentityList)||
 |[`GetItemsForStructureBrowser` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-GetItemsForStructureBrowser)|Gets the structure browser data|
 |[`GetPermissionsClause` :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-GetPermissionsClause)|(:heavy_plus_sign: Added in Aras v11sp12)|
