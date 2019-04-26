@@ -32,8 +32,6 @@
 - `tp_buttonstyle` (string): example `windows`
 - `tp_handler` (string): example `tp_link_dialog`
 - `tp_list` (string): GUID, used for the tech doc toolbar
-- `tp_list` (string): GUID, used for the tech doc toolbar
-- `tp_use_separator` (string): `0` or `1`, used for the tech doc toolbar
 - `tp_use_separator` (string): `0` or `1`, used for the tech doc toolbar
 - `useCapture` (boolean)
 
