@@ -86,3 +86,37 @@
 - `preventBlur` (boolean)
 - `preventDefault` (boolean)
 - `stopPropagation` (boolean)
+
+# Arguments
+
+```js
+inArgs: {
+  control : {
+    name, // string
+    additionalData // JSON string
+  },
+  itemTypeId, // string
+  itemId, // string
+  isReinit, // boolean
+  eventType, // string [ "SelectInToc", "SelectInGrid", "UpdateTearOffWindowState" ]
+  eventState: {
+    InBasketEventState,
+    isPurge,
+    canBeLocked,
+    isEdit,
+    isDiscoverOnly,
+    isUnlock,
+    isCanAdd,
+    isLocked,
+    isTemp,
+    isSave,
+    isCopy,
+    isUndo,
+    isView,
+    isLock,
+    isPromote,
+    isRevision,
+    isDiscussion
+  }
+}
+```
