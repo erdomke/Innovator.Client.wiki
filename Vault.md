@@ -1,0 +1,1 @@
+Security token expiration (in 11sp12) = 100 seconds = 1:40
