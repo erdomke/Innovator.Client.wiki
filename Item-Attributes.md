@@ -14,7 +14,7 @@ Every AML statement must contain one of each of the following
 |`doGetItem`|Boolean|If `0` then do not perform a final get action on the Item after the server performed that action as defined by the action attribute. Default is `1`.|
 
 # Additional attributes by action
-- [`action='get'`](/erdomke/Innovator.Client/wiki/Action:-Get)
-- [`action='add'`](/erdomke/Innovator.Client/wiki/Action:-Add)
-- [`action='edit'`](/erdomke/Innovator.Client/wiki/Action:-Edit)
-- [`action='copy'`, `action='copyAsNew'`](/erdomke/Innovator.Client/wiki/Action:-Copy)
+- [`action='get'`](/erdomke/Innovator.Client/wiki/Action-–-Get)
+- [`action='add'`](/erdomke/Innovator.Client/wiki/Action-–-Add)
+- [`action='edit'`](/erdomke/Innovator.Client/wiki/Action-–-Edit)
+- [`action='copy'`, `action='copyAsNew'`](/erdomke/Innovator.Client/wiki/Action-–-Copy)
