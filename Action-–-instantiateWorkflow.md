@@ -31,7 +31,7 @@ if you wish to completely start a workflow process using AML, you will need to f
 </Item>
 ```
 
-Now the workflow process is instantiated, and linked, but not yet started. To start the workflow and place it in the inbasket, you will also need to [start the workflow :arrow_right:](/erdomke/Innovator.Client/wiki/Action:-startWorkflow).
+Now the workflow process is instantiated, and linked, but not yet started. To start the workflow and place it in the inbasket, you will also need to [start the workflow :arrow_right:](/erdomke/Innovator.Client/wiki/Action-–-startWorkflow).
 
 # Example (Result):
 

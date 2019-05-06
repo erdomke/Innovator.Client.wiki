@@ -24,11 +24,11 @@
   <tr><td>GetKeyedName</td><td><pre>&lt;Item id='1234'&gt;
   &lt;!-- All property data** --&gt;
 &lt;/Item&gt;</pre></td><td>Called once per Item ID impacted</td></tr>
-  <tr><td><a href="/erdomke/Innovator.Client/wiki/Action:-Get">onGet</a></td><td></td><td>Only called if there are one or more onAfterUpdate v1 methods</td></tr>
+  <tr><td><a href="/erdomke/Innovator.Client/wiki/Action-–-Get">onGet</a></td><td></td><td>Only called if there are one or more onAfterUpdate v1 methods</td></tr>
   <tr><td>onAfterUpdate (v1)</td><td><pre>&lt;Item id='1234'&gt;
   &lt;!-- All property data --&gt;
 &lt;/Item&gt;</pre></td><td>Version 1 methods are called once per Item ID</td></tr>
   <tr><td>onAfterUpdate (v2)</td><td><pre>&lt;Item/&gt;</pre></td><td>Version 2 methods are only called once per request.</td></tr>
-  <tr><td><a href="/erdomke/Innovator.Client/wiki/Action:-Get">onGet</a></td><td></td><td>Can be suppressed by adding the attribute doGetItem='0' to the AML request</td></tr>
+  <tr><td><a href="/erdomke/Innovator.Client/wiki/Action-–-Get">onGet</a></td><td></td><td>Can be suppressed by adding the attribute doGetItem='0' to the AML request</td></tr>
 </tbody>
 </table>
