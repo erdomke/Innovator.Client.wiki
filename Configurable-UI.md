@@ -35,6 +35,11 @@
 - `tp_use_separator` (string): `0` or `1`, used for the tech doc toolbar
 - `useCapture` (boolean)
 
+:new: in v12
+- `cssClass`
+- `cui_color`
+- `exportFormat`
+- `menuPosition`
 
 
 # CommandBarButton
