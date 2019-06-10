@@ -1,0 +1,54 @@
+- button
+  - cssClass
+  - cssStyle (object)
+  - clickEventType (string): `mousedown`, `click`
+  - disabled (boolean)
+  - id
+  - image
+  - label
+  - state (boolean)
+  - tooltip_template
+- date
+  - disabled (boolean)
+  - id
+  - size: width string
+  - tooltip_template
+  - value: the default value
+- dropdownButton
+  - id
+  - options
+    - label
+    - value
+  - text
+- image
+  - cssClass
+  - image
+- separator (no options)
+- select
+  - disabled (boolean)
+  - id
+  - label
+  - options
+    - label
+    - value
+  - selectedIndex
+  - tooltip_template
+- singular
+  - disabled (boolean)
+  - id
+  - value
+- text
+  - cssClass
+  - id
+  - label
+  - tooltip_template
+- textbox
+  - cssClass
+  - disabled (boolean)
+  - id
+  - image
+  - invalid (boolean)
+  - label
+  - size: number (in rem)
+  - tooltip_template
+  - value: the value
