@@ -55,6 +55,37 @@
   - tooltip_template
   - value: the value
 
+## Arguments
+
+- control (HtmlElement): (e.g. `<aras-toolbar>...</aras-toolbar>`)
+- target (Object): 
+  - @id: string (item id)
+  - @type: string
+  - @typeId: string
+  - additional_data: object
+  - id: string (name)
+  - item_classification: string
+  - itemtype: string
+  - label: string
+  - name: string
+  - on_click_handler: string (id)
+  - on_click_handler@keyed_name: string
+  - on_click_handler@type: string
+  - on_init_handler: string (id)
+  - on_init_handler@keyed_name: string
+  - on_init_handler@type: string
+  - section: string (id)
+  - section@keyed_name: string
+  - sort_order: string
+  - type: string
+- options
+  - control (see `control` above)
+  - currentTarget (see `target` above)
+  - itemId
+  - itemTypeName
+  - item_classification
+  - target (see `target` above)
+
 # Version 11
 
 ## Index
