@@ -1,4 +1,63 @@
-# Index
+# Version 12
+
+- button
+  - cssClass
+  - cssStyle (object)
+  - clickEventType (string): `mousedown`, `click`
+  - disabled (boolean)
+  - id
+  - image
+  - label
+  - state (boolean)
+  - tooltip_template
+- date
+  - disabled (boolean)
+  - id
+  - size: width string
+  - tooltip_template
+  - value: the default value
+- dropdownButton
+  - id
+  - options
+    - label
+    - value
+  - text
+- image
+  - cssClass
+  - image
+- separator (no options)
+- select
+  - disabled (boolean)
+  - id
+  - label
+  - options
+    - label
+    - value
+  - selectedIndex
+  - tooltip_template
+- singular
+  - disabled (boolean)
+  - id
+  - value
+- text
+  - cssClass
+  - id
+  - label
+  - tooltip_template
+- textbox
+  - cssClass
+  - disabled (boolean)
+  - id
+  - image
+  - invalid (boolean)
+  - label
+  - size: number (in rem)
+  - tooltip_template
+  - value: the value
+
+# Version 11
+
+## Index
 - `buttonsize` (string): example `26,25`
 - `buttonstyle` (string): example `windows`
 - `color_value` (string): HTML color value
@@ -35,14 +94,7 @@
 - `tp_use_separator` (string): `0` or `1`, used for the tech doc toolbar
 - `useCapture` (boolean)
 
-:new: in v12
-- `cssClass`
-- `cui_color`
-- `exportFormat`
-- `menuPosition`
-
-
-# CommandBarButton
+## CommandBarButton
 
 - `color_value` (string): HTML color value
 - `cui_class` (string): CSS class name
@@ -54,11 +106,11 @@
 - `size_value` (string): example `small`, `medium`, `large`
 - `tp_use_separator` (string): `0` or `1`, used for the tech doc toolbar
 
-# CommandBarDropDown
+## CommandBarDropDown
 
 - `tp_list` (string): GUID, used for the tech doc toolbar
 
-# CommandBarEdit
+## CommandBarEdit
 
 - `cui_placeholder` (string)
 - `label_position` (string): example `right`
@@ -66,15 +118,15 @@
 - `text` (string)
 - `textbox_type` (string): example `number`, `zoom`
 
-# CommandBarMenuButton
+## CommandBarMenuButton
 
 - `cui_disabled` (boolean)
 
-# CommandBarMenuCheckbox
+## CommandBarMenuCheckbox
 
 - `cui_checked` (boolean)
 
-# CommandBarSection
+## CommandBarSection
 
 - `buttonstyle` (string): example `windows`
 - `buttonsize` (string): example `26,25`
@@ -85,14 +137,14 @@
 - `on_click` (string)
 - `font` (string): example `Arial-8`
 
-# CommandBarShortcut
+## CommandBarShortcut
 
 - `useCapture` (boolean)
 - `preventBlur` (boolean)
 - `preventDefault` (boolean)
 - `stopPropagation` (boolean)
 
-# Arguments
+## Arguments
 
 ```js
 inArgs: {
