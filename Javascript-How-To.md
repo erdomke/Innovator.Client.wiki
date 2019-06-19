@@ -89,7 +89,17 @@ Events:
 - ItemLock
 - ItemSave
 
-# Select item in TOC
+# Open a TOC Item
+
+v12+
+
+```js
+aras.getMainWindow().arasTabs.openForm(formId, icon, label)
+aras.getMainWindow().arasTabs.openPage(url, itemTypeId, icon, label)
+aras.getMainWindow().arasTabs.openSearch(itemTypeId, [savedSearchID])
+```
+
+< v12
 
 ```js
 top.tree.onGridClick("InBasket Task")
