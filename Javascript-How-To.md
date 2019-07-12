@@ -71,7 +71,12 @@ window.parent.onRevisionsCommand()
 ```
 
 # Collapse relationships from form
+v12+
+```js
+parent.document.querySelector('.aras-item-view__relationship-accordion').collapse()
+```
 
+< v12
 ```js
 parent.windowStateObject.setCollapse();
 parent.windowStateObject.updateButtons();
