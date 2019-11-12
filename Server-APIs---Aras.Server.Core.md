@@ -1,8 +1,5 @@
 # ActivityIsClonedAlreadyException Class
 
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
-
 ```cs
 public class ActivityIsClonedAlreadyException : Aras.Server.Core.InnovatorServerException
 ```
@@ -21,9 +18,6 @@ public ActivityIsClonedAlreadyException(string message, Exception exception);
 
 # AddItemProxy Class
 
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
-
 ```cs
 public class AddItemProxy : Aras.Server.Core.CCProxy
 ```
@@ -38,9 +32,6 @@ public void AddItem(ref XmlDocument itemDom, ref XmlDocument responseDom);
 
 # AfterVersionEventArgs Class
 
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
-
 ```cs
 public class AfterVersionEventArgs
 ```
@@ -54,9 +45,6 @@ public string NewItemId { get; };
 ```
 
 # AlreadyLoggedInException Class
-
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
 
 ```cs
 public class AlreadyLoggedInException : Aras.Server.Core.InnovatorServerException
@@ -76,9 +64,6 @@ public AlreadyLoggedInException(string message, Exception exception);
 
 # AmbiguousCriteriaException Class
 
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
-
 ```cs
 public class AmbiguousCriteriaException : Aras.Server.Core.InnovatorServerException
 ```
@@ -96,9 +81,6 @@ public AmbiguousCriteriaException(string message, Exception innerException);
 ```
 
 # ApplyItemProxy Class
-
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
 
 ```cs
 public class ApplyItemProxy : Aras.Server.Core.CCProxy
@@ -125,9 +107,6 @@ public bool ExecuteMethodByName(ref XmlDocument inDom, ref XmlDocument outDom, r
 
 # AttributeIdIsMissingException Class
 
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
-
 ```cs
 public class AttributeIdIsMissingException : Aras.Server.Core.InnovatorServerException
 ```
@@ -145,9 +124,6 @@ public AttributeIdIsMissingException(string message, Exception innerException);
 ```
 
 # AuthenticationBrokerValidationException Class
-
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
 
 ```cs
 public class AuthenticationBrokerValidationException : System.Exception
@@ -167,9 +143,6 @@ public AuthenticationBrokerValidationException(string message, Exception excepti
 
 # BaseHttpHandler Class
 
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
-
 ```cs
 public class BaseHttpHandler : System.Web.UI.Page
 ```
@@ -183,9 +156,6 @@ public BaseHttpHandler();
 ```
 
 # CacheMethodInfo Class
-
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
 
 ```cs
 public class CacheMethodInfo : Aras.IOME.ICacheable
@@ -205,9 +175,6 @@ public string[] GetGuidsItemDependsOn();
 
 # CacheSegmentType Enum
 
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
-
 ```cs
 public enum CacheSegmentType
 ```
@@ -224,9 +191,6 @@ Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) 
 ```
 
 # CallContext Class
-
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
 
 ```cs
 public class CallContext : System.IDisposable
@@ -293,9 +257,6 @@ public void Dispose();
 
 # CCProxy Class
 
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
-
 ```cs
 public class CCProxy
 ```
@@ -330,9 +291,6 @@ public void SetItemProperty(ref XmlElement node, ref string element, ref string 
 
 # ClassificationCannotBeChangedException Class
 
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
-
 ```cs
 public class ClassificationCannotBeChangedException : Aras.Server.Core.InnovatorServerException
 ```
@@ -350,9 +308,6 @@ public ClassificationCannotBeChangedException(string message, Exception exceptio
 ```
 
 # ClientLogOnPolicy Class
-
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
 
 ```cs
 public class ClientLogOnPolicy
@@ -375,9 +330,6 @@ public string DeniedDomainUsersPattern { get; };
 ```
 
 # ClientMethodInfo Class
-
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
 
 ```cs
 public class ClientMethodInfo : Aras.IOME.ICacheable
@@ -404,9 +356,6 @@ public string[] GetGuidsItemDependsOn();
 
 # CopiedItemInfo Class
 
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
-
 ```cs
 public class CopiedItemInfo : System.IEquatable<CopiedItemInfo>
 ```
@@ -430,9 +379,6 @@ public bool Equals(CopiedItemInfo other);
 
 # CryptographicException Class
 
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
-
 ```cs
 public class CryptographicException : Aras.Server.Core.InnovatorServerException
 ```
@@ -451,9 +397,6 @@ public CryptographicException(string message, Exception exception);
 
 # CurrentStateIsNullException Class
 
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
-
 ```cs
 public class CurrentStateIsNullException : Aras.Server.Core.InnovatorServerException
 ```
@@ -471,9 +414,6 @@ public CurrentStateIsNullException(string message, Exception exception);
 ```
 
 # DB Class
-
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
 
 ```cs
 public class DB : Aras.Server.Core.CCProxy, System.IDisposable
@@ -510,9 +450,6 @@ public void RollbackDBTransactions();
 
 # DBPrimaryKeyConstraintViolationException Class
 
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
-
 ```cs
 public class DBPrimaryKeyConstraintViolationException : Aras.Server.Core.InnovatorServerException
 ```
@@ -530,9 +467,6 @@ public DBPrimaryKeyConstraintViolationException(string message, Exception except
 ```
 
 # DBUniqueConstraintViolationException Class
-
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
 
 ```cs
 public class DBUniqueConstraintViolationException : Aras.Server.Core.InnovatorServerException
@@ -552,9 +486,6 @@ public DBUniqueConstraintViolationException(string message, Exception exception)
 
 # DBUniqueIndexViolationException Class
 
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
-
 ```cs
 public class DBUniqueIndexViolationException : Aras.Server.Core.InnovatorServerException
 ```
@@ -572,9 +503,6 @@ public DBUniqueIndexViolationException(string message, Exception exception);
 ```
 
 # Email Class
-
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
 
 ```cs
 public class Email : Aras.Server.Core.CCProxy
@@ -595,9 +523,6 @@ public void SetupSmtpMailServerAndSend(MailMessage msg);
 
 # ErrorLookup Class
 
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
-
 ```cs
 public class ErrorLookup : Aras.Server.Core.CCProxy
 ```
@@ -615,9 +540,6 @@ public string Lookup(string name, object par1, string par2, string par3);
 ```
 
 # ExportImport Class
-
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
 
 ```cs
 public class ExportImport : Aras.Server.Core.CCProxy
@@ -639,9 +561,6 @@ public void RestoreRenamedFiles(XmlDocument outDom);
 
 # FailedLoginEventArgs Class
 
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
-
 ```cs
 public class FailedLoginEventArgs
 ```
@@ -655,9 +574,6 @@ public string LoginName { get; };
 ```
 
 # FeatureTreeInfo Class
-
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
 
 ```cs
 public class FeatureTreeInfo
@@ -681,9 +597,6 @@ public Nullable<DateTime> modified_on;
 
 # GetItemGrid Class
 
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
-
 ```cs
 public class GetItemGrid : Aras.Server.Core.CCProxy
 ```
@@ -697,9 +610,6 @@ public void PopulateRelationshipsTables(XmlDocument inDom, XmlDocument outDom);
 ```
 
 # GetItemProxy Class
-
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
 
 ```cs
 public class GetItemProxy : Aras.Server.Core.CCProxy
@@ -728,9 +638,6 @@ public string[] MakeFieldListArray(string selectList);
 
 # GuidModule Class
 
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
-
 ```cs
 public class GuidModule
 ```
@@ -744,9 +651,6 @@ public static bool IsIdValid(string itemId, bool doThrowException);
 ```
 
 # ICachePublicAPI Interface
-
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
 
 ```cs
 public interface ICachePublicAPI
@@ -793,9 +697,6 @@ public void storeitem_cached(XmlElement result);
 
 # IContextState Interface
 
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
-
 ```cs
 public interface IContextState
 ```
@@ -818,9 +719,6 @@ public void Remove(object key);
 
 # IdentityInfo Class
 
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
-
 ```cs
 public class IdentityInfo
 ```
@@ -837,9 +735,6 @@ public string Name { get; };
 ```
 
 # IExceptionDetail Interface
-
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
 
 ```cs
 public interface IExceptionDetail
@@ -859,9 +754,6 @@ public IXPathNavigable ToXmlElement(IXPathNavigable faultDom);
 
 # IHttpSessionStateManager Interface
 
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
-
 ```cs
 public interface IHttpSessionStateManager
 ```
@@ -873,9 +765,6 @@ public void AquireExclusiveLock();
 ```
 
 # IIdentityModule Interface
-
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
 
 ```cs
 public interface IIdentityModule
@@ -893,9 +782,6 @@ public string GetUserAliases(string userId);
 ```
 
 # IInnovatorDatabase Interface
-
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
 
 ```cs
 public interface IInnovatorDatabase
@@ -976,9 +862,6 @@ public bool ViewExists(string viewName);
 
 # IInnovatorDatabaseCommonInteractions Interface
 
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
-
 ```cs
 public interface IInnovatorDatabaseCommonInteractions : System.IDisposable
 ```
@@ -1008,9 +891,6 @@ public void RollbackTransaction();
 
 # IInnovatorServerMethod Interface
 
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
-
 ```cs
 public interface IInnovatorServerMethod
 ```
@@ -1022,9 +902,6 @@ public void FNCMethod(IServerConnection innovatorObjectArg, XmlDocument inDom, X
 ```
 
 # ILocker Interface
-
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
 
 ```cs
 public interface ILocker
@@ -1038,9 +915,6 @@ public object TryGetLock(string key, ref bool lockTaken);
 ```
 
 # IncompatiblePasswordHashAlgorithmException Class
-
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
 
 ```cs
 public class IncompatiblePasswordHashAlgorithmException : Aras.Server.Core.InnovatorServerAuthenticationException
@@ -1066,9 +940,6 @@ public void ToSoapFault(XmlDocument faultDom);
 
 # IncorrectFileIdException Class
 
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
-
 ```cs
 public class IncorrectFileIdException : Aras.Server.Core.AuthenticationBrokerValidationException
 ```
@@ -1093,9 +964,6 @@ public string Message { get; };
 
 # InnovatorApplication Class
 
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
-
 ```cs
 public abstract class InnovatorApplication
 ```
@@ -1109,9 +977,6 @@ public static XmlDocument ServerInfoXmlDom(CallContext callContext);
 ```
 
 # InnovatorDatabase Class
-
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
 
 ```cs
 public abstract class InnovatorDatabase : System.IDisposable, Aras.Server.Core.IInnovatorDatabase
@@ -1210,9 +1075,6 @@ public abstract bool ViewExists(string viewName);
 
 # InnovatorDatabaseException Class
 
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
-
 ```cs
 public class InnovatorDatabaseException : System.Exception
 ```
@@ -1230,9 +1092,6 @@ public InnovatorDatabaseException(string msg, Exception innerException);
 ```
 
 # InnovatorDatabaseInteractor Class
-
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
 
 ```cs
 public abstract class InnovatorDatabaseInteractor : Aras.Server.Core.IInnovatorDatabaseCommonInteractions
@@ -1268,9 +1127,6 @@ public abstract void RollbackTransaction();
 ```
 
 # InnovatorDataSet Class
-
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
 
 ```cs
 public class InnovatorDataSet : System.IDisposable
@@ -1321,9 +1177,6 @@ public void WriteXml(Stream stream);
 
 # InnovatorDBCommandParameterCollection Class
 
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
-
 ```cs
 public class InnovatorDBCommandParameterCollection
 ```
@@ -1331,9 +1184,6 @@ public class InnovatorDBCommandParameterCollection
 Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → InnovatorDBCommandParameterCollection
 
 # InnovatorException Class
-
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
 
 ```cs
 public class InnovatorException : System.Exception
@@ -1361,9 +1211,6 @@ public string serverMessageXml;
 
 # InnovatorGlobal Class
 
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
-
 ```cs
 public class InnovatorGlobal : System.Web.HttpApplication
 ```
@@ -1377,9 +1224,6 @@ public InnovatorGlobal();
 ```
 
 # InnovatorServerAuthenticationException Class
-
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
 
 ```cs
 public class InnovatorServerAuthenticationException : Aras.Server.Core.InnovatorServerException
@@ -1406,9 +1250,6 @@ public void ToSoapFault(XmlDocument faultDom);
 
 # InnovatorServerConfig Class
 
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
-
 ```cs
 public class InnovatorServerConfig : Aras.Web.Configuration.ServerConfig
 ```
@@ -1431,9 +1272,6 @@ public XmlDocument GetXmlConfig();
 ```
 
 # InnovatorServerException Class
-
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
 
 ```cs
 public class InnovatorServerException : System.Exception
@@ -1460,9 +1298,6 @@ public void ToSoapFault(XmlDocument faultDom);
 ```
 
 # InnovatorSQLServerDatabase Class
-
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
 
 ```cs
 public class InnovatorSQLServerDatabase : Aras.Server.Core.InnovatorDatabase
@@ -1548,9 +1383,6 @@ public bool ViewExists(string viewName);
 
 # InnovatorSQLServerDatabaseInteractor Class
 
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
-
 ```cs
 public class InnovatorSQLServerDatabaseInteractor : Aras.Server.Core.InnovatorDatabaseInteractor
 ```
@@ -1584,9 +1416,6 @@ public void RollbackTransaction();
 
 # InsufficientPermissionsException Class
 
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
-
 ```cs
 public class InsufficientPermissionsException : Aras.Server.Core.InnovatorServerException
 ```
@@ -1604,9 +1433,6 @@ public InsufficientPermissionsException(string message, Exception innerException
 ```
 
 # InvalidEffectiveDateValueException Class
-
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
 
 ```cs
 public class InvalidEffectiveDateValueException : Aras.Server.Core.InnovatorServerException
@@ -1626,9 +1452,6 @@ public InvalidEffectiveDateValueException(string message, Exception innerExcepti
 
 # InvalidIsolationLevelException Class
 
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
-
 ```cs
 public class InvalidIsolationLevelException : Aras.Server.Core.InnovatorServerException
 ```
@@ -1646,9 +1469,6 @@ public InvalidIsolationLevelException(string message, Exception innerException);
 ```
 
 # InvalidSuperUserIdException Class
-
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
 
 ```cs
 public class InvalidSuperUserIdException : Aras.Server.Core.InnovatorServerException
@@ -1668,9 +1488,6 @@ public InvalidSuperUserIdException(string message, Exception innerException);
 
 # InvalidWhereClauseException Class
 
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
-
 ```cs
 public class InvalidWhereClauseException : Aras.Server.Core.InnovatorServerException
 ```
@@ -1688,9 +1505,6 @@ public InvalidWhereClauseException(string faultMessage, Exception innerException
 ```
 
 # IOMConnection Class
-
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
 
 ```cs
 public class IOMConnection : Aras.IOM.ServerConnectionBase
@@ -1725,9 +1539,6 @@ public string GetValidateUserXmlResult();
 
 # IOnAddServerMethod Interface
 
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
-
 ```cs
 public interface IOnAddServerMethod
 ```
@@ -1739,9 +1550,6 @@ public void FNCMethod(IServerConnection innovatorObjectArg, XmlDocument inDom, O
 ```
 
 # IOnAfterAddServerMethod Interface
-
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
 
 ```cs
 public interface IOnAfterAddServerMethod
@@ -1755,9 +1563,6 @@ public void FNCMethod(IServerConnection innovatorObjectArg, XmlDocument inDom, O
 
 # IOnAfterCopyServerMethod Interface
 
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
-
 ```cs
 public interface IOnAfterCopyServerMethod
 ```
@@ -1769,9 +1574,6 @@ public void FNCMethod(IServerConnection innovatorObjectArg, XmlDocument inDom, O
 ```
 
 # IOnAfterDeleteServerMethod Interface
-
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
 
 ```cs
 public interface IOnAfterDeleteServerMethod
@@ -1785,9 +1587,6 @@ public void FNCMethod(IServerConnection innovatorObjectArg, XmlDocument inDom, O
 
 # IOnAfterPromoteServerMethod Interface
 
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
-
 ```cs
 public interface IOnAfterPromoteServerMethod
 ```
@@ -1799,9 +1598,6 @@ public void FNCMethod(IServerConnection innovatorObjectArg, XmlDocument inDom, O
 ```
 
 # IOnAfterResetLifecycleServerMethod Interface
-
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
 
 ```cs
 public interface IOnAfterResetLifecycleServerMethod
@@ -1815,9 +1611,6 @@ public void FNCMethod(IServerConnection innovatorObjectArg, XmlDocument inDom, O
 
 # IOnAfterSyncAddServerMethod Interface
 
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
-
 ```cs
 public interface IOnAfterSyncAddServerMethod
 ```
@@ -1829,9 +1622,6 @@ public void FNCMethod(IServerConnection innovatorObjectArg, XmlDocument inDom, O
 ```
 
 # IOnAfterSyncUpdateServerMethod Interface
-
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
 
 ```cs
 public interface IOnAfterSyncUpdateServerMethod
@@ -1845,9 +1635,6 @@ public void FNCMethod(IServerConnection innovatorObjectArg, XmlDocument inDom, O
 
 # IOnAfterUpdateServerMethod Interface
 
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
-
 ```cs
 public interface IOnAfterUpdateServerMethod
 ```
@@ -1859,9 +1646,6 @@ public void FNCMethod(IServerConnection innovatorObjectArg, XmlDocument inDom, O
 ```
 
 # IOnAfterVersionServerMethod Interface
-
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
 
 ```cs
 public interface IOnAfterVersionServerMethod
@@ -1875,9 +1659,6 @@ public void FNCMethod(IServerConnection innovatorObjectArg, XmlDocument inDom, A
 
 # IOnBeforeDeleteServerMethod Interface
 
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
-
 ```cs
 public interface IOnBeforeDeleteServerMethod
 ```
@@ -1889,9 +1670,6 @@ public void FNCMethod(IServerConnection innovatorObjectArg, XmlDocument inDom, O
 ```
 
 # IOnBeforePromoteServerMethod Interface
-
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
 
 ```cs
 public interface IOnBeforePromoteServerMethod
@@ -1905,9 +1683,6 @@ public void FNCMethod(IServerConnection innovatorObjectArg, XmlDocument inDom, O
 
 # IOnBeforeSyncUpdateServerMethod Interface
 
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
-
 ```cs
 public interface IOnBeforeSyncUpdateServerMethod
 ```
@@ -1919,9 +1694,6 @@ public void FNCMethod(IServerConnection innovatorObjectArg, XmlDocument inDom, O
 ```
 
 # IOnBeforeUpdateServerMethod Interface
-
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
 
 ```cs
 public interface IOnBeforeUpdateServerMethod
@@ -1935,9 +1707,6 @@ public void FNCMethod(IServerConnection innovatorObjectArg, XmlDocument inDom, O
 
 # IOnDeleteServerMethod Interface
 
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
-
 ```cs
 public interface IOnDeleteServerMethod
 ```
@@ -1949,9 +1718,6 @@ public void FNCMethod(IServerConnection innovatorObjectArg, XmlDocument inDom, O
 ```
 
 # IOnFailedLoginInnovatorServerMethod Interface
-
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
 
 ```cs
 public interface IOnFailedLoginInnovatorServerMethod
@@ -1965,9 +1731,6 @@ public void FNCMethod(IServerConnection innovatorObjectArg, XmlDocument inDom, F
 
 # IOnGetServerMethod Interface
 
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
-
 ```cs
 public interface IOnGetServerMethod
 ```
@@ -1979,9 +1742,6 @@ public void FNCMethod(IServerConnection innovatorObjectArg, XmlDocument inDom, O
 ```
 
 # IOnLogoutInnovatorServerMethod Interface
-
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
 
 ```cs
 public interface IOnLogoutInnovatorServerMethod
@@ -1995,9 +1755,6 @@ public void FNCMethod(IServerConnection innovatorObjectArg, XmlDocument inDom, L
 
 # IOnPromoteServerMethod Interface
 
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
-
 ```cs
 public interface IOnPromoteServerMethod
 ```
@@ -2009,9 +1766,6 @@ public void FNCMethod(IServerConnection innovatorObjectArg, XmlDocument inDom, O
 ```
 
 # IOnSuccessfulLoginInnovatorServerMethod Interface
-
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
 
 ```cs
 public interface IOnSuccessfulLoginInnovatorServerMethod
@@ -2025,9 +1779,6 @@ public void FNCMethod(IServerConnection innovatorObjectArg, XmlDocument inDom, S
 
 # IOnUpdateServerMethod Interface
 
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
-
 ```cs
 public interface IOnUpdateServerMethod
 ```
@@ -2040,9 +1791,6 @@ public void FNCMethod(IServerConnection innovatorObjectArg, XmlDocument inDom, O
 
 # IQueueProcessingModule Interface
 
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
-
 ```cs
 public interface IQueueProcessingModule
 ```
@@ -2054,9 +1802,6 @@ public QueueProcessingCycle GetQueueProcessingCycle(XmlDocument inDom);
 ```
 
 # ItemAnalysisException Class
-
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
 
 ```cs
 public class ItemAnalysisException : Aras.Server.Core.InnovatorServerException
@@ -2076,9 +1821,6 @@ public ItemAnalysisException(string faultMessage, Exception innerException);
 
 # ItemCannotBeLockedException Class
 
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
-
 ```cs
 public class ItemCannotBeLockedException : Aras.Server.Core.InnovatorServerException
 ```
@@ -2096,9 +1838,6 @@ public ItemCannotBeLockedException(string message, Exception innerException);
 ```
 
 # ItemErrorException Class
-
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
 
 ```cs
 public class ItemErrorException : System.Exception
@@ -2131,9 +1870,6 @@ public void GetObjectData(SerializationInfo info, StreamingContext context);
 
 # ItemIsAlreadyLockedException Class
 
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
-
 ```cs
 public class ItemIsAlreadyLockedException : Aras.Server.Core.InnovatorServerException
 ```
@@ -2151,9 +1887,6 @@ public ItemIsAlreadyLockedException(string message, Exception innerException);
 ```
 
 # ItemIsLockedBySomeoneElseException Class
-
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
 
 ```cs
 public class ItemIsLockedBySomeoneElseException : Aras.Server.Core.InnovatorServerException
@@ -2173,9 +1906,6 @@ public ItemIsLockedBySomeoneElseException(string message, Exception innerExcepti
 
 # ItemIsLockedException Class
 
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
-
 ```cs
 public class ItemIsLockedException : Aras.Server.Core.InnovatorServerException
 ```
@@ -2194,9 +1924,6 @@ public ItemIsLockedException(string message, Exception innerException);
 
 # ItemIsNotLockedException Class
 
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
-
 ```cs
 public class ItemIsNotLockedException : Aras.Server.Core.InnovatorServerException
 ```
@@ -2214,9 +1941,6 @@ public ItemIsNotLockedException(string message, Exception innerException);
 ```
 
 # ItemMethods Class
-
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
 
 ```cs
 public class ItemMethods : Aras.Server.Core.CCProxy
@@ -2237,9 +1961,6 @@ public void UnlockItem(XmlDocument itemDom, XmlDocument responseDom);
 
 # ItemNotAllowedForVersionException Class
 
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
-
 ```cs
 public class ItemNotAllowedForVersionException : Aras.Server.Core.InnovatorServerException
 ```
@@ -2257,9 +1978,6 @@ public ItemNotAllowedForVersionException(string message, Exception innerExceptio
 ```
 
 # ItemNotFoundException Class
-
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
 
 ```cs
 public class ItemNotFoundException : Aras.Server.Core.InnovatorServerException
@@ -2279,9 +1997,6 @@ public ItemNotFoundException(string message, Exception innerException);
 
 # ItemTypeInfo Class
 
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
-
 ```cs
 public class ItemTypeInfo : Aras.IOME.ICacheable
 ```
@@ -2299,9 +2014,6 @@ public string[] GetGuidsItemDependsOn();
 ```
 
 # ItemTypeNotFoundException Class
-
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
 
 ```cs
 public class ItemTypeNotFoundException : Aras.Server.Core.InnovatorServerException
@@ -2321,9 +2033,6 @@ public ItemTypeNotFoundException(string message, Exception innerException);
 
 # ItemTypeNotVersionableException Class
 
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
-
 ```cs
 public class ItemTypeNotVersionableException : Aras.Server.Core.InnovatorServerException
 ```
@@ -2342,9 +2051,6 @@ public ItemTypeNotVersionableException(string message, Exception innerException)
 
 # ITokenProtectedFunctionsPublicAPI Interface
 
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
-
 ```cs
 public interface ITokenProtectedFunctionsPublicAPI
 ```
@@ -2356,9 +2062,6 @@ public string FunctionProtectionToken { get; };
 ```
 
 # Lifecycle Class
-
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
 
 ```cs
 public class Lifecycle : Aras.Server.Core.CCProxy
@@ -2378,9 +2081,6 @@ public void SetDefaultLifecycle(ref XmlDocument inDom, ref XmlDocument outDom);
 ```
 
 # LifeCycleMapInfo Class
-
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
 
 ```cs
 public class LifeCycleMapInfo : Aras.IOME.ICacheable
@@ -2408,9 +2108,6 @@ public string[] GetGuidsItemDependsOn();
 
 # LifeCycleStateInfo Class
 
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
-
 ```cs
 public class LifeCycleStateInfo : Aras.IOME.ICacheable
 ```
@@ -2436,9 +2133,6 @@ public string[] GetGuidsItemDependsOn();
 
 # LifeCycleTransitionInfo Class
 
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
-
 ```cs
 public class LifeCycleTransitionInfo
 ```
@@ -2459,9 +2153,6 @@ public LifeCycleStateInfo ToState { get; };
 
 # ListInfo Class
 
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
-
 ```cs
 public class ListInfo : Aras.IOME.ICacheable
 ```
@@ -2480,9 +2171,6 @@ public string[] GetGuidsItemDependsOn();
 
 # LogoutEventArgs Class
 
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
-
 ```cs
 public class LogoutEventArgs
 ```
@@ -2496,9 +2184,6 @@ public string LoginName { get; };
 ```
 
 # MacPolicyException Class
-
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
 
 ```cs
 public class MacPolicyException : Aras.Server.Core.InnovatorServerException
@@ -2518,9 +2203,6 @@ public MacPolicyException(string message, Exception innerException);
 
 # MissingCriteriaException Class
 
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
-
 ```cs
 public class MissingCriteriaException : Aras.Server.Core.InnovatorServerException
 ```
@@ -2539,9 +2221,6 @@ public MissingCriteriaException(string message, Exception innerException);
 
 # ModuleParseToDate Class
 
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
-
 ```cs
 public abstract class ModuleParseToDate
 ```
@@ -2557,9 +2236,6 @@ public static DateTime parseToDate(string dateString, string datePattern);
 ```
 
 # NeitherTypeNorTypeIdIsSpecifiedException Class
-
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
 
 ```cs
 public class NeitherTypeNorTypeIdIsSpecifiedException : Aras.Server.Core.InnovatorServerException
@@ -2579,9 +2255,6 @@ public NeitherTypeNorTypeIdIsSpecifiedException(string message, Exception innerE
 
 # OnAddEventArgs Class
 
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
-
 ```cs
 public class OnAddEventArgs
 ```
@@ -2599,9 +2272,6 @@ public void BaseAddItem(bool ignorePermissions);
 
 # OnAfterAddEventArgs Class
 
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
-
 ```cs
 public class OnAfterAddEventArgs
 ```
@@ -2618,9 +2288,6 @@ public string TypeId { get; };
 
 # OnAfterCopyEventArgs Class
 
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
-
 ```cs
 public class OnAfterCopyEventArgs
 ```
@@ -2634,9 +2301,6 @@ public Dictionary<String, CopiedItemInfo> CopyResults { get; };
 ```
 
 # OnAfterDeleteEventArgs Class
-
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
 
 ```cs
 public class OnAfterDeleteEventArgs
@@ -2652,9 +2316,6 @@ public IEnumerable<String> IdList { get; };
 ```
 
 # OnAfterPromoteEventArgs Class
-
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
 
 ```cs
 public class OnAfterPromoteEventArgs
@@ -2672,9 +2333,6 @@ public IDictionary<String, LifeCycleTransitionInfo> ItemTransitions { get; };
 
 # OnAfterResetLifecycleEventArgs Class
 
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
-
 ```cs
 public class OnAfterResetLifecycleEventArgs
 ```
@@ -2691,9 +2349,6 @@ public LifecycleResetType LifecycleResetType { get; };
 ```
 
 # OnAfterSyncAddEventArgs Class
-
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
 
 ```cs
 public class OnAfterSyncAddEventArgs
@@ -2713,9 +2368,6 @@ public string TypeId { get; };
 
 # OnAfterSyncUpdateEventArgs Class
 
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
-
 ```cs
 public class OnAfterSyncUpdateEventArgs
 ```
@@ -2734,9 +2386,6 @@ public string TypeId { get; };
 
 # OnAfterUpdateEventArgs Class
 
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
-
 ```cs
 public class OnAfterUpdateEventArgs
 ```
@@ -2753,9 +2402,6 @@ public string Id { get; };
 
 # OnBeforeDeleteEventArgs Class
 
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
-
 ```cs
 public class OnBeforeDeleteEventArgs
 ```
@@ -2770,9 +2416,6 @@ public IEnumerable<String> IdList { get; };
 ```
 
 # OnBeforePromoteEventArgs Class
-
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
 
 ```cs
 public class OnBeforePromoteEventArgs
@@ -2789,9 +2432,6 @@ public IDictionary<String, LifeCycleTransitionInfo> ItemTransitions { get; };
 ```
 
 # OnBeforeSyncUpdateEventArgs Class
-
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
 
 ```cs
 public class OnBeforeSyncUpdateEventArgs
@@ -2811,9 +2451,6 @@ public string TypeId { get; };
 
 # OnBeforeUpdateEventArgs Class
 
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
-
 ```cs
 public class OnBeforeUpdateEventArgs
 ```
@@ -2828,9 +2465,6 @@ public IEnumerable<String> IdList { get; };
 ```
 
 # OnDeleteEventArgs Class
-
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
 
 ```cs
 public class OnDeleteEventArgs
@@ -2848,9 +2482,6 @@ public void BaseDeleteItem(XmlDocument outDom, bool forceIgnorePermissions);
 ```
 
 # OnGetEventArgs Class
-
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
 
 ```cs
 public class OnGetEventArgs
@@ -2874,9 +2505,6 @@ public void BaseGetItem(XmlDocument outDom, bool forceIgnorePermissions);
 
 # OnPromoteEventArgs Class
 
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
-
 ```cs
 public class OnPromoteEventArgs
 ```
@@ -2899,9 +2527,6 @@ public void BasePromoteItem();
 
 # OnUpdateEventArgs Class
 
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
-
 ```cs
 public class OnUpdateEventArgs
 ```
@@ -2918,9 +2543,6 @@ public void BaseUpdateItem(XmlDocument responseDom, bool forceIgnorePermissions)
 ```
 
 # PasswordExpiredException Class
-
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
 
 ```cs
 public class PasswordExpiredException : Aras.Server.Core.InnovatorServerAuthenticationException
@@ -2947,9 +2569,6 @@ public void ToSoapFault(XmlDocument faultDom);
 
 # PatternMismatchException Class
 
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
-
 ```cs
 public class PatternMismatchException : Aras.Server.Core.InnovatorServerException
 ```
@@ -2967,9 +2586,6 @@ public PatternMismatchException(string message, Exception innerException);
 ```
 
 # Permissions Class
-
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
 
 ```cs
 public class Permissions : Aras.Server.Core.CCProxy
@@ -3011,9 +2627,6 @@ public void ValidateUser(XmlDocument validateDom, XmlDocument responseDom);
 
 # PermissionsException Class
 
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
-
 ```cs
 public class PermissionsException : Aras.Server.Core.AuthenticationBrokerValidationException
 ```
@@ -3038,9 +2651,6 @@ public string Message { get; };
 
 # PermissionsNoCanAddFoundException Class
 
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
-
 ```cs
 public class PermissionsNoCanAddFoundException : Aras.Server.Core.InnovatorServerException
 ```
@@ -3058,9 +2668,6 @@ public PermissionsNoCanAddFoundException(string message, Exception innerExceptio
 ```
 
 # PropertiesAreNotUniqueException Class
-
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
 
 ```cs
 public class PropertiesAreNotUniqueException : Aras.Server.Core.InnovatorServerException
@@ -3080,9 +2687,6 @@ public PropertiesAreNotUniqueException(string message, Exception innerException)
 
 # PropertyValidator Class
 
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
-
 ```cs
 public class PropertyValidator
 ```
@@ -3096,9 +2700,6 @@ public Regex PropertyNameValidationByReservedWordsRegex { get; };
 ```
 
 # PropertyValue4ClassificationIsInvalidException Class
-
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
 
 ```cs
 public class PropertyValue4ClassificationIsInvalidException : Aras.Server.Core.InnovatorServerException
@@ -3118,9 +2719,6 @@ public PropertyValue4ClassificationIsInvalidException(string message, Exception 
 
 # PropertyValueFormatException Class
 
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
-
 ```cs
 public class PropertyValueFormatException : Aras.Server.Core.InnovatorServerException
 ```
@@ -3138,9 +2736,6 @@ public PropertyValueFormatException(string message, Exception innerException);
 ```
 
 # PropertyValueOverflowException Class
-
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
 
 ```cs
 public class PropertyValueOverflowException : Aras.Server.Core.InnovatorServerException
@@ -3160,9 +2755,6 @@ public PropertyValueOverflowException(string message, Exception innerException);
 
 # RelationshipTypeNotFoundException Class
 
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
-
 ```cs
 public class RelationshipTypeNotFoundException : Aras.Server.Core.InnovatorServerException
 ```
@@ -3181,9 +2773,6 @@ public RelationshipTypeNotFoundException(string message, Exception innerExceptio
 
 # ReplicationException Class
 
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
-
 ```cs
 public class ReplicationException : Aras.Server.Core.InnovatorServerException
 ```
@@ -3201,9 +2790,6 @@ public ReplicationException(string message, Exception innerException);
 ```
 
 # ResetDefaultLifecycleInfo Class
-
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
 
 ```cs
 public class ResetDefaultLifecycleInfo
@@ -3228,9 +2814,6 @@ public string OldLifecycleStateId { get; set; };
 
 # RevisionValueNotFoundException Class
 
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
-
 ```cs
 public class RevisionValueNotFoundException : Aras.Server.Core.InnovatorServerException
 ```
@@ -3248,9 +2831,6 @@ public RevisionValueNotFoundException(string message, Exception innerException);
 ```
 
 # ServerConfigException Class
-
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
 
 ```cs
 public class ServerConfigException : System.Exception
@@ -3270,9 +2850,6 @@ public ServerConfigException(string message, Exception innerException);
 
 # ServerEnvironment Class
 
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
-
 ```cs
 public class ServerEnvironment
 ```
@@ -3288,9 +2865,6 @@ public string TransformUrl(string inputUrl, NameValueCollection table, bool forS
 ```
 
 # ServerLocaleCannotBeDetectedException Class
-
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
 
 ```cs
 public class ServerLocaleCannotBeDetectedException : Aras.Server.Core.InnovatorServerException
@@ -3309,9 +2883,6 @@ public ServerLocaleCannotBeDetectedException(string message, Exception innerExce
 ```
 
 # SPHttpHandler Class
-
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
 
 ```cs
 public class SPHttpHandler : System.IDisposable, System.Web.IHttpHandler
@@ -3343,9 +2914,6 @@ public void ProcessRequest(HttpContext context);
 
 # Startup Class
 
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
-
 ```cs
 public class Startup : Aras.Server.Core.CCProxy
 ```
@@ -3360,9 +2928,6 @@ public void InnovatorServerMain();
 ```
 
 # StructureBrowser Class
-
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
 
 ```cs
 public class StructureBrowser : Aras.Server.Core.CCProxy
@@ -3410,9 +2975,6 @@ public void SetStructureItemProperty(ref StructureItem item, string propName, st
 ```
 
 # StructureItem Class
-
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
 
 ```cs
 public class StructureItem
@@ -3482,9 +3044,6 @@ public string ToString(bool includeSubtrees);
 
 # StructureItemCollection Class
 
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
-
 ```cs
 public class StructureItemCollection
 ```
@@ -3509,9 +3068,6 @@ public void AddRange(StructureItem[] nodes);
 
 # SuccessfulLoginEventArgs Class
 
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
-
 ```cs
 public class SuccessfulLoginEventArgs
 ```
@@ -3526,9 +3082,6 @@ public string LoginName { get; };
 
 # SystemEventLogger Class
 
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
-
 ```cs
 public class SystemEventLogger
 ```
@@ -3542,9 +3095,6 @@ public void CreateSystemLogRecord(string eventType, string methodName, string lo
 ```
 
 # TagIsNotFoundInRequestException Class
-
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
 
 ```cs
 public class TagIsNotFoundInRequestException : Aras.Server.Core.InnovatorServerException
@@ -3564,9 +3114,6 @@ public TagIsNotFoundInRequestException(string message, Exception innerException)
 
 # TagItemIsNotFoundInRequestException Class
 
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
-
 ```cs
 public class TagItemIsNotFoundInRequestException : Aras.Server.Core.InnovatorServerException
 ```
@@ -3584,9 +3131,6 @@ public TagItemIsNotFoundInRequestException(string message, Exception innerExcept
 ```
 
 # TagItemIsNotFoundInResponseException Class
-
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
 
 ```cs
 public class TagItemIsNotFoundInResponseException : Aras.Server.Core.InnovatorServerException
@@ -3606,9 +3150,6 @@ public TagItemIsNotFoundInResponseException(string message, Exception innerExcep
 
 # Tasks Class
 
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
-
 ```cs
 public class Tasks : Aras.Server.Core.CCProxy
 ```
@@ -3616,9 +3157,6 @@ public class Tasks : Aras.Server.Core.CCProxy
 Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → CCProxy → Tasks
 
 # TokenTimeoutException Class
-
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
 
 ```cs
 public class TokenTimeoutException : Aras.Server.Core.AuthenticationBrokerValidationException
@@ -3644,9 +3182,6 @@ public string Message { get; };
 
 # Transaction Class
 
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
-
 ```cs
 public class Transaction : Aras.Server.Core.CCProxy
 ```
@@ -3663,9 +3198,6 @@ public void TransactionSendWorkflowEmails();
 
 # Transformation Class
 
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
-
 ```cs
 public class Transformation : Aras.Server.Core.CCProxy
 ```
@@ -3680,9 +3212,6 @@ public string SubstitutionStage1(ref string body);
 ```
 
 # UpdateCheckSettings Class
-
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
 
 ```cs
 public class UpdateCheckSettings
@@ -3704,9 +3233,6 @@ public int Interval { get; };
 
 # UpdateItemProxy Class
 
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
-
 ```cs
 public class UpdateItemProxy : Aras.Server.Core.CCProxy
 ```
@@ -3720,9 +3246,6 @@ public void UpdateItem(XmlDocument itemDom, XmlDocument responseDom);
 ```
 
 # UserInfo Class
-
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
 
 ```cs
 public class UserInfo : Aras.IOME.ICacheable
@@ -3749,9 +3272,6 @@ public string[] GetGuidsItemDependsOn();
 ```
 
 # Utilities Class
-
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
 
 ```cs
 public class Utilities : Aras.Server.Core.CCProxy
@@ -3794,9 +3314,6 @@ public void WriteLog(string logFile, string text);
 
 # Variables Class
 
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
-
 ```cs
 public class Variables : Aras.Server.Core.CCProxy
 ```
@@ -3832,9 +3349,6 @@ public string GetUserIPAddr();
 
 # VersionInfoContentException Class
 
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
-
 ```cs
 public class VersionInfoContentException : Aras.Server.Core.InnovatorServerException
 ```
@@ -3852,9 +3366,6 @@ public VersionInfoContentException(string message, Exception innerException);
 ```
 
 # Workflow Class
-
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
 
 ```cs
 public class Workflow : Aras.Server.Core.CCProxy
@@ -3882,9 +3393,6 @@ public void ValidateWorkflowMap(ref XmlDocument itemDom, ref XmlDocument respons
 
 # WrongCacheRegistrationException Class
 
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
-
 ```cs
 public class WrongCacheRegistrationException : System.Exception
 ```
@@ -3902,9 +3410,6 @@ public WrongCacheRegistrationException(string message, Exception ex);
 ```
 
 # WrongTokenFormatException Class
-
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
 
 ```cs
 public class WrongTokenFormatException : Aras.Server.Core.AuthenticationBrokerValidationException
@@ -3929,9 +3434,6 @@ public string Message { get; };
 ```
 
 # XML Class
-
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
 
 ```cs
 public class XML : Aras.Server.Core.CCProxy
@@ -3967,9 +3469,6 @@ public string WrapInEnvelope(string xmlToWrap);
 ```
 
 # XmlProxy Class
-
-- Namespace: Aras.Server.Core
-- Assemblies: Aras.Server.Core
 
 ```cs
 public class XmlProxy : Aras.Server.Core.XML
