@@ -1,479 +1,4 @@
-# Aras.Common.Compression
-
-## CompressionType Enum
-
-- Namespace: Aras.Common.Compression
-- Assemblies: Aras.Server.Core
-
-```cs
-public enum CompressionType
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → [ValueType](https://docs.microsoft.com/en-us/dotnet/api/system.valuetype) → [Enum](https://docs.microsoft.com/en-us/dotnet/api/system.enum) → CompressionType
-
-### Fields
-
-```cs
-{
-  gzip = 0,
-  deflate = 1,
-  none = 2,
-}
-```
-
-# Aras.Common.Service
-
-## UpdateInfo Class
-
-- Namespace: Aras.Common.Service
-- Assemblies: Aras.Server.Core
-
-```cs
-public class UpdateInfo
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → UpdateInfo
-
-Attributes [XmlTypeAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.xml.serialization.xmltypeattribute), [SerializableAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.serializableattribute)
-
-### Constructors
-
-```cs
-public UpdateInfo();
-```
-
-### Properties
-
-```cs
-public string content { get; set; };
-public string signature { get; set; };
-```
-
-# Aras.ConversionFramework.ConversionServer.Configuration
-
-## ConversionServerConfigurationSection Class
-
-- Namespace: Aras.ConversionFramework.ConversionServer.Configuration
-- Assemblies: Conversion.Base
-
-```cs
-public class ConversionServerConfigurationSection : System.Configuration.ConfigurationSection
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → [ConfigurationElement](https://docs.microsoft.com/en-us/dotnet/api/system.configuration.configurationelement) → [ConfigurationSection](https://docs.microsoft.com/en-us/dotnet/api/system.configuration.configurationsection) → ConversionServerConfigurationSection
-
-### Constructors
-
-```cs
-public ConversionServerConfigurationSection();
-```
-
-### Properties
-
-```cs
-public ConverterElementCollection Converters { get; };
-public InnovatorServerElement InnovatorServer { get; set; };
-```
-
-## ConverterElement Class
-
-- Namespace: Aras.ConversionFramework.ConversionServer.Configuration
-- Assemblies: Conversion.Base
-
-```cs
-public class ConverterElement : System.Configuration.ConfigurationElement
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → [ConfigurationElement](https://docs.microsoft.com/en-us/dotnet/api/system.configuration.configurationelement) → ConverterElement
-
-### Constructors
-
-```cs
-public ConverterElement();
-```
-
-### Properties
-
-```cs
-public string Name { get; set; };
-public string Type { get; set; };
-```
-
-## ConverterElementCollection Class
-
-- Namespace: Aras.ConversionFramework.ConversionServer.Configuration
-- Assemblies: Conversion.Base
-
-```cs
-public class ConverterElementCollection : System.Configuration.ConfigurationElementCollection, System.Collections.Generic.IEnumerable<ConverterElement>
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → [ConfigurationElement](https://docs.microsoft.com/en-us/dotnet/api/system.configuration.configurationelement) → [ConfigurationElementCollection](https://docs.microsoft.com/en-us/dotnet/api/system.configuration.configurationelementcollection) → ConverterElementCollection
-
-Attributes [ConfigurationCollectionAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.configuration.configurationcollectionattribute)
-
-Implements [IEnumerable\<ConverterElement>](https://docs.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1)
-
-### Constructors
-
-```cs
-public ConverterElementCollection();
-```
-
-### Methods
-
-```cs
-public IEnumerator<ConverterElement> GetEnumerator();
-```
-
-## InnovatorServerElement Class
-
-- Namespace: Aras.ConversionFramework.ConversionServer.Configuration
-- Assemblies: Conversion.Base
-
-```cs
-public class InnovatorServerElement : System.Configuration.ConfigurationElement
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → [ConfigurationElement](https://docs.microsoft.com/en-us/dotnet/api/system.configuration.configurationelement) → InnovatorServerElement
-
-### Constructors
-
-```cs
-public InnovatorServerElement();
-```
-
-### Properties
-
-```cs
-public Uri Url { get; set; };
-```
-
-## TempFolderElement Class
-
-- Namespace: Aras.ConversionFramework.ConversionServer.Configuration
-- Assemblies: Conversion.Base
-
-```cs
-public class TempFolderElement : System.Configuration.ConfigurationElement
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → [ConfigurationElement](https://docs.microsoft.com/en-us/dotnet/api/system.configuration.configurationelement) → TempFolderElement
-
-### Constructors
-
-```cs
-public TempFolderElement();
-```
-
-### Properties
-
-```cs
-public string Path { get; set; };
-```
-
-# Aras.ConversionFramework.Converter
-
-## ConversionConfigurationManager Class
-
-- Namespace: Aras.ConversionFramework.Converter
-- Assemblies: Conversion.Base
-
-```cs
-public class ConversionConfigurationManager
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → ConversionConfigurationManager
-
-### Methods
-
-```cs
-public Configuration GetConverterConfiguration();
-public static ConversionConfigurationManager GetInstance();
-```
-
-## ConversionContext Class
-
-- Namespace: Aras.ConversionFramework.Converter
-- Assemblies: Conversion.Base
-
-```cs
-public class ConversionContext
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → ConversionContext
-
-### Constructors
-
-```cs
-public ConversionContext(IServerConnection connection, IConversionTask conversionTask, string conversionTempFolder);
-```
-
-### Properties
-
-```cs
-public IServerConnection Connection { get; };
-public IConversionTask ConversionTask { get; };
-public string ConversionTempFolder { get; };
-```
-
-## FileConversionResult Class
-
-- Namespace: Aras.ConversionFramework.Converter
-- Assemblies: Conversion.Base
-
-```cs
-public class FileConversionResult
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → FileConversionResult
-
-### Constructors
-
-```cs
-public FileConversionResult();
-public FileConversionResult(string fileID, string kind);
-```
-
-### Properties
-
-```cs
-public string FileID { get; set; };
-public string Kind { get; set; };
-```
-
-## IConversionTask Interface
-
-- Namespace: Aras.ConversionFramework.Converter
-- Assemblies: Conversion.Base
-
-```cs
-public interface IConversionTask
-```
-
-### Properties
-
-```cs
-public string FileID { get; };
-public string UserData { get; };
-```
-
-## IConverter Interface
-
-- Namespace: Aras.ConversionFramework.Converter
-- Assemblies: Conversion.Base
-
-```cs
-public interface IConverter : System.IDisposable
-```
-
-Implements [IDisposable](https://docs.microsoft.com/en-us/dotnet/api/system.idisposable)
-
-### Methods
-
-```cs
-public IList<FileConversionResult> Convert(ConversionContext context);
-```
-
-## VaultFileConverter Class
-
-- Namespace: Aras.ConversionFramework.Converter
-- Assemblies: Conversion.Base
-
-```cs
-public abstract class VaultFileConverter : Aras.ConversionFramework.Converter.IConverter
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → VaultFileConverter
-
-Implements IConverter
-
-### Methods
-
-```cs
-public IList<FileConversionResult> Convert(ConversionContext context);
-public void Dispose();
-```
-
-# Aras.ConversionFramework.Exceptions
-
-## ItemErrorException Class
-
-- Namespace: Aras.ConversionFramework.Exceptions
-- Assemblies: Conversion.Base
-
-```cs
-public class ItemErrorException : System.Exception
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → [Exception](https://docs.microsoft.com/en-us/dotnet/api/system.exception) → ItemErrorException
-
-Attributes [SerializableAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.serializableattribute)
-
-### Constructors
-
-```cs
-public ItemErrorException();
-public ItemErrorException(Item error);
-public ItemErrorException(string message);
-public ItemErrorException(string message, Exception ex);
-```
-
-### Properties
-
-```cs
-public Item Error { get; };
-```
-
-### Methods
-
-```cs
-public void GetObjectData(SerializationInfo info, StreamingContext context);
-```
-
-# Aras.ConversionFramework.Utilities
-
-## VaultManager Class
-
-- Namespace: Aras.ConversionFramework.Utilities
-- Assemblies: Conversion.Base
-
-```cs
-public class VaultManager : System.IDisposable
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → VaultManager
-
-Implements [IDisposable](https://docs.microsoft.com/en-us/dotnet/api/system.idisposable)
-
-### Constructors
-
-```cs
-public VaultManager(IServerConnection serverConnection, string tempFolder);
-```
-
-### Methods
-
-```cs
-public void Dispose();
-public IDictionary<String, FileInfo> DownloadFiles(IList<String> fileIds);
-public IDictionary<FileInfo, String> UploadFiles(IList<FileInfo> listOfFileForUpload);
-```
-
-# Aras.IOME
-
-## Evaluator Class
-
-- Namespace: Aras.IOME
-- Assemblies: Aras.Server.Core
-
-```cs
-public class Evaluator
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → Evaluator
-
-### Constructors
-
-```cs
-public Evaluator(CallContext callContext);
-```
-
-### Methods
-
-```cs
-public Type DoCompile(string methodId);
-public XmlDocument get_method_config();
-public XmlDocument GetMethodConfig();
-```
-
-# Aras.Server
-
-## License Class
-
-- Namespace: Aras.Server
-- Assemblies: Aras.Server.Core
-
-```cs
-public abstract class License
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → License
-
-### Fields
-
-```cs
-public const string ArasCorpIssuer = @"Aras Corp";
-public const string BatchLoader = @"BatchLoader";
-public const string SecureKey = @"sdfli389thkfgh";
-```
-
-### Methods
-
-```cs
-public static StringCollection GetMacAddresses();
-public static string Validate(string license);
-public static bool Validate(LicenseArgs licenseArguments, string keyToCheck);
-public static string ValidateAddOn(string keyToCheck, string tool, string version);
-```
-
-## LicenseArgs Class
-
-- Namespace: Aras.Server
-- Assemblies: Aras.Server.Core
-
-```cs
-public class LicenseArgs
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → LicenseArgs
-
-### Constructors
-
-```cs
-public LicenseArgs();
-```
-
-### Properties
-
-```cs
-public string CompanyName { get; set; };
-public string Count { get; set; };
-public string ExpirationDate { get; set; };
-public string LicenseType { get; set; };
-public string MacAddress { get; set; };
-public string Salt { get; set; };
-public int Version { get; set; };
-```
-
-# Aras.Server.Configuration
-
-## FeatureTreeConfigurationSection Class
-
-- Namespace: Aras.Server.Configuration
-- Assemblies: Aras.Server.Core
-
-```cs
-public class FeatureTreeConfigurationSection : System.Configuration.ConfigurationSection
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → [ConfigurationElement](https://docs.microsoft.com/en-us/dotnet/api/system.configuration.configurationelement) → [ConfigurationSection](https://docs.microsoft.com/en-us/dotnet/api/system.configuration.configurationsection) → FeatureTreeConfigurationSection
-
-### Constructors
-
-```cs
-public FeatureTreeConfigurationSection();
-```
-
-### Properties
-
-```cs
-public int UpdatePeriodDays { get; set; };
-```
-
-# Aras.Server.Core
-
-## ActivityIsClonedAlreadyException Class
+# ActivityIsClonedAlreadyException Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -486,7 +11,7 @@ Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) 
 
 Attributes [SerializableAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.serializableattribute)
 
-### Constructors
+## Constructors
 
 ```cs
 public ActivityIsClonedAlreadyException();
@@ -494,7 +19,7 @@ public ActivityIsClonedAlreadyException(string faultMessage);
 public ActivityIsClonedAlreadyException(string message, Exception exception);
 ```
 
-## AddItemProxy Class
+# AddItemProxy Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -505,13 +30,13 @@ public class AddItemProxy : Aras.Server.Core.CCProxy
 
 Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → CCProxy → AddItemProxy
 
-### Methods
+## Methods
 
 ```cs
 public void AddItem(ref XmlDocument itemDom, ref XmlDocument responseDom);
 ```
 
-## AfterVersionEventArgs Class
+# AfterVersionEventArgs Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -522,13 +47,13 @@ public class AfterVersionEventArgs
 
 Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → AfterVersionEventArgs
 
-### Properties
+## Properties
 
 ```cs
 public string NewItemId { get; };
 ```
 
-## AlreadyLoggedInException Class
+# AlreadyLoggedInException Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -541,7 +66,7 @@ Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) 
 
 Attributes [SerializableAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.serializableattribute)
 
-### Constructors
+## Constructors
 
 ```cs
 public AlreadyLoggedInException();
@@ -549,7 +74,7 @@ public AlreadyLoggedInException(string message);
 public AlreadyLoggedInException(string message, Exception exception);
 ```
 
-## AmbiguousCriteriaException Class
+# AmbiguousCriteriaException Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -562,7 +87,7 @@ Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) 
 
 Attributes [SerializableAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.serializableattribute)
 
-### Constructors
+## Constructors
 
 ```cs
 public AmbiguousCriteriaException();
@@ -570,7 +95,7 @@ public AmbiguousCriteriaException(string faultMessage);
 public AmbiguousCriteriaException(string message, Exception innerException);
 ```
 
-## ApplyItemProxy Class
+# ApplyItemProxy Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -581,13 +106,13 @@ public class ApplyItemProxy : Aras.Server.Core.CCProxy
 
 Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → CCProxy → ApplyItemProxy
 
-### Properties
+## Properties
 
 ```cs
 public InnovatorDatabase InnDatabase { get; };
 ```
 
-### Methods
+## Methods
 
 ```cs
 public void ApplyItem(ref XmlDocument inDom, ref XmlDocument outDom);
@@ -598,7 +123,7 @@ public bool ExecuteMethodByName(ref XmlDocument inDom, ref XmlDocument outDom, r
 public bool ExecuteMethodByName(ref XmlDocument inDom, ref XmlDocument outDom, ref string methodName, ref bool mustBeCalled);
 ```
 
-## AttributeIdIsMissingException Class
+# AttributeIdIsMissingException Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -611,7 +136,7 @@ Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) 
 
 Attributes [SerializableAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.serializableattribute)
 
-### Constructors
+## Constructors
 
 ```cs
 public AttributeIdIsMissingException();
@@ -619,7 +144,7 @@ public AttributeIdIsMissingException(string faultMessage);
 public AttributeIdIsMissingException(string message, Exception innerException);
 ```
 
-## AuthenticationBrokerValidationException Class
+# AuthenticationBrokerValidationException Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -632,7 +157,7 @@ Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) 
 
 Attributes [SerializableAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.serializableattribute)
 
-### Constructors
+## Constructors
 
 ```cs
 public AuthenticationBrokerValidationException();
@@ -640,7 +165,7 @@ public AuthenticationBrokerValidationException(string message);
 public AuthenticationBrokerValidationException(string message, Exception exception);
 ```
 
-## BaseHttpHandler Class
+# BaseHttpHandler Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -651,13 +176,13 @@ public class BaseHttpHandler : System.Web.UI.Page
 
 Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → [Control](https://docs.microsoft.com/en-us/dotnet/api/system.web.ui.control) → [TemplateControl](https://docs.microsoft.com/en-us/dotnet/api/system.web.ui.templatecontrol) → [Page](https://docs.microsoft.com/en-us/dotnet/api/system.web.ui.page) → BaseHttpHandler
 
-### Constructors
+## Constructors
 
 ```cs
 public BaseHttpHandler();
 ```
 
-## CacheMethodInfo Class
+# CacheMethodInfo Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -672,13 +197,13 @@ Attributes [SerializableAttribute](https://docs.microsoft.com/en-us/dotnet/api/s
 
 Implements ICacheable
 
-### Methods
+## Methods
 
 ```cs
 public string[] GetGuidsItemDependsOn();
 ```
 
-## CacheSegmentType Enum
+# CacheSegmentType Enum
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -689,7 +214,7 @@ public enum CacheSegmentType
 
 Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → [ValueType](https://docs.microsoft.com/en-us/dotnet/api/system.valuetype) → [Enum](https://docs.microsoft.com/en-us/dotnet/api/system.enum) → CacheSegmentType
 
-### Fields
+## Fields
 
 ```cs
 {
@@ -698,7 +223,7 @@ Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) 
 }
 ```
 
-## CallContext Class
+# CallContext Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -711,14 +236,14 @@ Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) 
 
 Implements [IDisposable](https://docs.microsoft.com/en-us/dotnet/api/system.idisposable)
 
-### Constructors
+## Constructors
 
 ```cs
 public CallContext(HttpApplication application);
 public CallContext(HttpContext context);
 ```
 
-### Properties
+## Properties
 
 ```cs
 public AddItemProxy AddItem { get; };
@@ -760,13 +285,13 @@ public Workflow Workflow { get; };
 public XmlProxy XML { get; };
 ```
 
-### Methods
+## Methods
 
 ```cs
 public void Dispose();
 ```
 
-## CCProxy Class
+# CCProxy Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -777,14 +302,14 @@ public class CCProxy
 
 Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → CCProxy
 
-### Properties
+## Properties
 
 ```cs
 public CallContext CCO { get; };
 public InnovatorDatabase InnDatabase { get; };
 ```
 
-### Methods
+## Methods
 
 ```cs
 public void AddItem(ref XmlDocument itemDom, ref XmlDocument responseDom);
@@ -803,7 +328,7 @@ public void SaveTextData(string fileName, string text2Save, bool append2File);
 public void SetItemProperty(ref XmlElement node, ref string element, ref string value);
 ```
 
-## ClassificationCannotBeChangedException Class
+# ClassificationCannotBeChangedException Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -816,7 +341,7 @@ Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) 
 
 Attributes [SerializableAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.serializableattribute)
 
-### Constructors
+## Constructors
 
 ```cs
 public ClassificationCannotBeChangedException();
@@ -824,7 +349,7 @@ public ClassificationCannotBeChangedException(string message);
 public ClassificationCannotBeChangedException(string message, Exception exception);
 ```
 
-## ClientLogOnPolicy Class
+# ClientLogOnPolicy Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -835,13 +360,13 @@ public class ClientLogOnPolicy
 
 Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → ClientLogOnPolicy
 
-### Constructors
+## Constructors
 
 ```cs
 public ClientLogOnPolicy(string allowedDomainNamesPattern, string allowedDomainUsersPattern, string deniedDomainUsersPattern);
 ```
 
-### Properties
+## Properties
 
 ```cs
 public string AllowedDomainNamesPattern { get; };
@@ -849,7 +374,7 @@ public string AllowedDomainUsersPattern { get; };
 public string DeniedDomainUsersPattern { get; };
 ```
 
-## ClientMethodInfo Class
+# ClientMethodInfo Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -862,7 +387,7 @@ Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) 
 
 Implements ICacheable
 
-### Properties
+## Properties
 
 ```cs
 public string Id { get; };
@@ -871,13 +396,13 @@ public string MethodType { get; };
 public string Name { get; };
 ```
 
-### Methods
+## Methods
 
 ```cs
 public string[] GetGuidsItemDependsOn();
 ```
 
-## CopiedItemInfo Class
+# CopiedItemInfo Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -890,20 +415,20 @@ Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) 
 
 Implements [IEquatable\<CopiedItemInfo>](https://docs.microsoft.com/en-us/dotnet/api/system.iequatable-1)
 
-### Properties
+## Properties
 
 ```cs
 public string ItemTypeName { get; };
 public string NewId { get; };
 ```
 
-### Methods
+## Methods
 
 ```cs
 public bool Equals(CopiedItemInfo other);
 ```
 
-## CryptographicException Class
+# CryptographicException Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -916,7 +441,7 @@ Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) 
 
 Attributes [SerializableAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.serializableattribute)
 
-### Constructors
+## Constructors
 
 ```cs
 public CryptographicException();
@@ -924,7 +449,7 @@ public CryptographicException(string faultMessage);
 public CryptographicException(string message, Exception exception);
 ```
 
-## CurrentStateIsNullException Class
+# CurrentStateIsNullException Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -937,7 +462,7 @@ Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) 
 
 Attributes [SerializableAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.serializableattribute)
 
-### Constructors
+## Constructors
 
 ```cs
 public CurrentStateIsNullException();
@@ -945,7 +470,7 @@ public CurrentStateIsNullException(string faultMessage);
 public CurrentStateIsNullException(string message, Exception exception);
 ```
 
-## DB Class
+# DB Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -958,7 +483,7 @@ Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) 
 
 Implements [IDisposable](https://docs.microsoft.com/en-us/dotnet/api/system.idisposable)
 
-### Properties
+## Properties
 
 ```cs
 public Dictionary<InnovatorDatabase, Int32> ActiveDatabases { get; };
@@ -967,7 +492,7 @@ public string DatabaseName { get; };
 public InnovatorDatabase InnDatabase { get; set; };
 ```
 
-### Methods
+## Methods
 
 ```cs
 public void CloseDBConnections();
@@ -983,7 +508,7 @@ public bool InitGlobalDBVariables(string dbName);
 public void RollbackDBTransactions();
 ```
 
-## DBPrimaryKeyConstraintViolationException Class
+# DBPrimaryKeyConstraintViolationException Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -996,7 +521,7 @@ Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) 
 
 Attributes [SerializableAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.serializableattribute)
 
-### Constructors
+## Constructors
 
 ```cs
 public DBPrimaryKeyConstraintViolationException();
@@ -1004,7 +529,7 @@ public DBPrimaryKeyConstraintViolationException(string message);
 public DBPrimaryKeyConstraintViolationException(string message, Exception exception);
 ```
 
-## DBUniqueConstraintViolationException Class
+# DBUniqueConstraintViolationException Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -1017,7 +542,7 @@ Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) 
 
 Attributes [SerializableAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.serializableattribute)
 
-### Constructors
+## Constructors
 
 ```cs
 public DBUniqueConstraintViolationException();
@@ -1025,7 +550,7 @@ public DBUniqueConstraintViolationException(string message);
 public DBUniqueConstraintViolationException(string message, Exception exception);
 ```
 
-## DBUniqueIndexViolationException Class
+# DBUniqueIndexViolationException Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -1038,7 +563,7 @@ Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) 
 
 Attributes [SerializableAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.serializableattribute)
 
-### Constructors
+## Constructors
 
 ```cs
 public DBUniqueIndexViolationException();
@@ -1046,7 +571,7 @@ public DBUniqueIndexViolationException(string message);
 public DBUniqueIndexViolationException(string message, Exception exception);
 ```
 
-## Email Class
+# Email Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -1057,7 +582,7 @@ public class Email : Aras.Server.Core.CCProxy
 
 Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → CCProxy → Email
 
-### Methods
+## Methods
 
 ```cs
 public void SendEmailEx(ref XmlElement item, ref XmlElement emailElem, string identityName, ref XmlDocument responseDom);
@@ -1068,7 +593,7 @@ public void setup_smtpmail_server_and_send(MailMessage msg);
 public void SetupSmtpMailServerAndSend(MailMessage msg);
 ```
 
-## ErrorLookup Class
+# ErrorLookup Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -1079,7 +604,7 @@ public class ErrorLookup : Aras.Server.Core.CCProxy
 
 Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → CCProxy → ErrorLookup
 
-### Methods
+## Methods
 
 ```cs
 public string Lookup(string name);
@@ -1089,7 +614,7 @@ public string Lookup(string name, string par1, string par2);
 public string Lookup(string name, object par1, string par2, string par3);
 ```
 
-## ExportImport Class
+# ExportImport Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -1100,7 +625,7 @@ public class ExportImport : Aras.Server.Core.CCProxy
 
 Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → CCProxy → ExportImport
 
-### Methods
+## Methods
 
 ```cs
 public void AddFileToRename(string fileId, string newFileName, XmlDocument resultDom);
@@ -1112,7 +637,7 @@ public void RenamePhysicalFiles(XmlDocument outDom);
 public void RestoreRenamedFiles(XmlDocument outDom);
 ```
 
-## FailedLoginEventArgs Class
+# FailedLoginEventArgs Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -1123,13 +648,13 @@ public class FailedLoginEventArgs
 
 Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → FailedLoginEventArgs
 
-### Properties
+## Properties
 
 ```cs
 public string LoginName { get; };
 ```
 
-## FeatureTreeInfo Class
+# FeatureTreeInfo Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -1142,19 +667,19 @@ Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) 
 
 Attributes [SerializableAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.serializableattribute)
 
-### Constructors
+## Constructors
 
 ```cs
 public FeatureTreeInfo();
 ```
 
-### Fields
+## Fields
 
 ```cs
 public Nullable<DateTime> modified_on;
 ```
 
-## GetItemGrid Class
+# GetItemGrid Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -1165,13 +690,13 @@ public class GetItemGrid : Aras.Server.Core.CCProxy
 
 Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → CCProxy → GetItemGrid
 
-### Methods
+## Methods
 
 ```cs
 public void PopulateRelationshipsTables(XmlDocument inDom, XmlDocument outDom);
 ```
 
-## GetItemProxy Class
+# GetItemProxy Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -1182,7 +707,7 @@ public class GetItemProxy : Aras.Server.Core.CCProxy
 
 Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → CCProxy → GetItemProxy
 
-### Methods
+## Methods
 
 ```cs
 public void ApplyItem(ref XmlDocument itemDom, ref XmlDocument responseDom);
@@ -1201,7 +726,7 @@ public void GetSingleItem(string itemTypeName, string itemId, string selectPrope
 public string[] MakeFieldListArray(string selectList);
 ```
 
-## GuidModule Class
+# GuidModule Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -1212,13 +737,13 @@ public class GuidModule
 
 Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → GuidModule
 
-### Methods
+## Methods
 
 ```cs
 public static bool IsIdValid(string itemId, bool doThrowException);
 ```
 
-## ICachePublicAPI Interface
+# ICachePublicAPI Interface
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -1227,7 +752,7 @@ public static bool IsIdValid(string itemId, bool doThrowException);
 public interface ICachePublicAPI
 ```
 
-### Methods
+## Methods
 
 ```cs
 public void add_cache_messages(ref XmlDocument responseDom);
@@ -1266,7 +791,7 @@ public bool itemtype_is_cached_m(string ctName, int maxLevel);
 public void storeitem_cached(XmlElement result);
 ```
 
-## IContextState Interface
+# IContextState Interface
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -1275,14 +800,14 @@ public void storeitem_cached(XmlElement result);
 public interface IContextState
 ```
 
-### Properties
+## Properties
 
 ```cs
 public int Count { get; };
 public object this[object key] { get; set; };
 ```
 
-### Methods
+## Methods
 
 ```cs
 public void Add(object key, object value);
@@ -1291,7 +816,7 @@ public bool Contains(object key);
 public void Remove(object key);
 ```
 
-## IdentityInfo Class
+# IdentityInfo Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -1304,14 +829,14 @@ Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) 
 
 Attributes [SerializableAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.serializableattribute)
 
-### Properties
+## Properties
 
 ```cs
 public string Id { get; };
 public string Name { get; };
 ```
 
-## IExceptionDetail Interface
+# IExceptionDetail Interface
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -1320,19 +845,19 @@ public string Name { get; };
 public interface IExceptionDetail
 ```
 
-### Properties
+## Properties
 
 ```cs
 public string GetNameOfDetail { get; };
 ```
 
-### Methods
+## Methods
 
 ```cs
 public IXPathNavigable ToXmlElement(IXPathNavigable faultDom);
 ```
 
-## IHttpSessionStateManager Interface
+# IHttpSessionStateManager Interface
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -1341,13 +866,13 @@ public IXPathNavigable ToXmlElement(IXPathNavigable faultDom);
 public interface IHttpSessionStateManager
 ```
 
-### Methods
+## Methods
 
 ```cs
 public void AquireExclusiveLock();
 ```
 
-## IIdentityModule Interface
+# IIdentityModule Interface
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -1356,7 +881,7 @@ public void AquireExclusiveLock();
 public interface IIdentityModule
 ```
 
-### Methods
+## Methods
 
 ```cs
 public string GetIdentityIdByName(string name);
@@ -1367,7 +892,7 @@ public string GetSystemIdentity(string systemIdentityName, XmlElement item);
 public string GetUserAliases(string userId);
 ```
 
-## IInnovatorDatabase Interface
+# IInnovatorDatabase Interface
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -1376,7 +901,7 @@ public string GetUserAliases(string userId);
 public interface IInnovatorDatabase
 ```
 
-### Properties
+## Properties
 
 ```cs
 public int CommandTimeout { get; set; };
@@ -1386,7 +911,7 @@ public string EngineEdition { get; };
 public bool HasActiveTransaction { get; };
 ```
 
-### Methods
+## Methods
 
 ```cs
 public void AddColumnConstraints(string tableName, string columnName, string defaultConstr);
@@ -1449,7 +974,7 @@ public bool TableExists(string schemaName, string tableName);
 public bool ViewExists(string viewName);
 ```
 
-## IInnovatorDatabaseCommonInteractions Interface
+# IInnovatorDatabaseCommonInteractions Interface
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -1460,7 +985,7 @@ public interface IInnovatorDatabaseCommonInteractions : System.IDisposable
 
 Implements [IDisposable](https://docs.microsoft.com/en-us/dotnet/api/system.idisposable)
 
-### Properties
+## Properties
 
 ```cs
 public ConnectionState ConnectionState { get; };
@@ -1469,7 +994,7 @@ public SqlTransaction CurrentTransaction { get; };
 public bool HasActiveTransaction { get; };
 ```
 
-### Methods
+## Methods
 
 ```cs
 public void BeginTransaction();
@@ -1481,7 +1006,7 @@ public void RollbackAndClose();
 public void RollbackTransaction();
 ```
 
-## IInnovatorServerMethod Interface
+# IInnovatorServerMethod Interface
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -1490,13 +1015,13 @@ public void RollbackTransaction();
 public interface IInnovatorServerMethod
 ```
 
-### Methods
+## Methods
 
 ```cs
 public void FNCMethod(IServerConnection innovatorObjectArg, XmlDocument inDom, XmlDocument outDom);
 ```
 
-## ILocker Interface
+# ILocker Interface
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -1505,14 +1030,14 @@ public void FNCMethod(IServerConnection innovatorObjectArg, XmlDocument inDom, X
 public interface ILocker
 ```
 
-### Methods
+## Methods
 
 ```cs
 public void ReleaseLock(object lockObject);
 public object TryGetLock(string key, ref bool lockTaken);
 ```
 
-## IncompatiblePasswordHashAlgorithmException Class
+# IncompatiblePasswordHashAlgorithmException Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -1525,7 +1050,7 @@ Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) 
 
 Attributes [SerializableAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.serializableattribute)
 
-### Constructors
+## Constructors
 
 ```cs
 public IncompatiblePasswordHashAlgorithmException();
@@ -1533,13 +1058,13 @@ public IncompatiblePasswordHashAlgorithmException(string message);
 public IncompatiblePasswordHashAlgorithmException(string message, Exception exception);
 ```
 
-### Methods
+## Methods
 
 ```cs
 public void ToSoapFault(XmlDocument faultDom);
 ```
 
-## IncorrectFileIdException Class
+# IncorrectFileIdException Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -1552,7 +1077,7 @@ Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) 
 
 Attributes [SerializableAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.serializableattribute)
 
-### Constructors
+## Constructors
 
 ```cs
 public IncorrectFileIdException();
@@ -1560,13 +1085,13 @@ public IncorrectFileIdException(string message);
 public IncorrectFileIdException(string message, Exception exception);
 ```
 
-### Properties
+## Properties
 
 ```cs
 public string Message { get; };
 ```
 
-## InnovatorApplication Class
+# InnovatorApplication Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -1577,13 +1102,13 @@ public abstract class InnovatorApplication
 
 Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → InnovatorApplication
 
-### Methods
+## Methods
 
 ```cs
 public static XmlDocument ServerInfoXmlDom(CallContext callContext);
 ```
 
-## InnovatorDatabase Class
+# InnovatorDatabase Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -1596,7 +1121,7 @@ Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) 
 
 Implements [IDisposable](https://docs.microsoft.com/en-us/dotnet/api/system.idisposable), IInnovatorDatabase
 
-### Properties
+## Properties
 
 ```cs
 public int CommandTimeout { get; set; };
@@ -1606,7 +1131,7 @@ public string EngineEdition { get; };
 public bool HasActiveTransaction { get; };
 ```
 
-### Methods
+## Methods
 
 ```cs
 public abstract void AddColumn(string tableName, string columnName, string columnDefinition);
@@ -1683,7 +1208,7 @@ public abstract void UpdateOneRow(string tableName, string whereCond, ref Hashta
 public abstract bool ViewExists(string viewName);
 ```
 
-## InnovatorDatabaseException Class
+# InnovatorDatabaseException Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -1696,7 +1221,7 @@ Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) 
 
 Attributes [SerializableAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.serializableattribute)
 
-### Constructors
+## Constructors
 
 ```cs
 public InnovatorDatabaseException();
@@ -1704,7 +1229,7 @@ public InnovatorDatabaseException(string msg);
 public InnovatorDatabaseException(string msg, Exception innerException);
 ```
 
-## InnovatorDatabaseInteractor Class
+# InnovatorDatabaseInteractor Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -1717,7 +1242,7 @@ Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) 
 
 Implements IInnovatorDatabaseCommonInteractions
 
-### Properties
+## Properties
 
 ```cs
 public ConnectionState ConnectionState { get; };
@@ -1729,7 +1254,7 @@ public bool HasActiveTransaction { get; };
 public bool IsDebugMode { get; };
 ```
 
-### Methods
+## Methods
 
 ```cs
 public void BeginTransaction();
@@ -1742,7 +1267,7 @@ public abstract void RollbackAndClose();
 public abstract void RollbackTransaction();
 ```
 
-## InnovatorDataSet Class
+# InnovatorDataSet Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -1755,13 +1280,13 @@ Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) 
 
 Implements [IDisposable](https://docs.microsoft.com/en-us/dotnet/api/system.idisposable)
 
-### Constructors
+## Constructors
 
 ```cs
 public InnovatorDataSet(DataSet dataSet);
 ```
 
-### Properties
+## Properties
 
 ```cs
 public bool Eof { get; };
@@ -1775,7 +1300,7 @@ public object this[string index, object ifNullValue] { get; };
 public int RowsNumber { get; };
 ```
 
-### Methods
+## Methods
 
 ```cs
 public void Close();
@@ -1794,7 +1319,7 @@ public object Value(string index, object ifNullValue);
 public void WriteXml(Stream stream);
 ```
 
-## InnovatorDBCommandParameterCollection Class
+# InnovatorDBCommandParameterCollection Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -1805,7 +1330,7 @@ public class InnovatorDBCommandParameterCollection
 
 Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → InnovatorDBCommandParameterCollection
 
-## InnovatorException Class
+# InnovatorException Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -1818,13 +1343,13 @@ Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) 
 
 Attributes [ObsoleteAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.obsoleteattribute), [SerializableAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.serializableattribute)
 
-### Constructors
+## Constructors
 
 ```cs
 public InnovatorException();
 ```
 
-### Fields
+## Fields
 
 ```cs
 public string detail;
@@ -1834,7 +1359,7 @@ public string faultstring;
 public string serverMessageXml;
 ```
 
-## InnovatorGlobal Class
+# InnovatorGlobal Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -1845,13 +1370,13 @@ public class InnovatorGlobal : System.Web.HttpApplication
 
 Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → [HttpApplication](https://docs.microsoft.com/en-us/dotnet/api/system.web.httpapplication) → InnovatorGlobal
 
-### Constructors
+## Constructors
 
 ```cs
 public InnovatorGlobal();
 ```
 
-## InnovatorServerAuthenticationException Class
+# InnovatorServerAuthenticationException Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -1864,7 +1389,7 @@ Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) 
 
 Attributes [SerializableAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.serializableattribute)
 
-### Constructors
+## Constructors
 
 ```cs
 public InnovatorServerAuthenticationException();
@@ -1872,14 +1397,14 @@ public InnovatorServerAuthenticationException(string message);
 public InnovatorServerAuthenticationException(string message, Exception innerException);
 ```
 
-### Methods
+## Methods
 
 ```cs
 public void GetObjectData(SerializationInfo info, StreamingContext context);
 public void ToSoapFault(XmlDocument faultDom);
 ```
 
-## InnovatorServerConfig Class
+# InnovatorServerConfig Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -1890,13 +1415,13 @@ public class InnovatorServerConfig : Aras.Web.Configuration.ServerConfig
 
 Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → ServerConfig → InnovatorServerConfig
 
-### Properties
+## Properties
 
 ```cs
 public ClientLogOnPolicy ClientLogOnPolicy { get; };
 ```
 
-### Methods
+## Methods
 
 ```cs
 public string GetDBListAsXml();
@@ -1905,7 +1430,7 @@ public static InnovatorServerConfig GetServerConfig();
 public XmlDocument GetXmlConfig();
 ```
 
-## InnovatorServerException Class
+# InnovatorServerException Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -1918,7 +1443,7 @@ Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) 
 
 Attributes [SerializableAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.serializableattribute)
 
-### Constructors
+## Constructors
 
 ```cs
 public InnovatorServerException();
@@ -1927,14 +1452,14 @@ public InnovatorServerException(string message);
 public InnovatorServerException(string message, Exception innerException);
 ```
 
-### Methods
+## Methods
 
 ```cs
 public void GetObjectData(SerializationInfo info, StreamingContext context);
 public void ToSoapFault(XmlDocument faultDom);
 ```
 
-## InnovatorSQLServerDatabase Class
+# InnovatorSQLServerDatabase Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -1947,20 +1472,20 @@ Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) 
 
 Attributes [SuppressMessageAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.diagnostics.codeanalysis.suppressmessageattribute), [SuppressMessageAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.diagnostics.codeanalysis.suppressmessageattribute)
 
-### Constructors
+## Constructors
 
 ```cs
 public InnovatorSQLServerDatabase(XmlElement dbConnectionNode);
 ```
 
-### Properties
+## Properties
 
 ```cs
 public string DatabaseServerName { get; };
 public string EngineEdition { get; };
 ```
 
-### Methods
+## Methods
 
 ```cs
 public void AddColumn(string tableName, string columnName, string columnDefinition);
@@ -2021,7 +1546,7 @@ public void UpdateOneRow(string tableName, string whereCond, ref Hashtable passe
 public bool ViewExists(string viewName);
 ```
 
-## InnovatorSQLServerDatabaseInteractor Class
+# InnovatorSQLServerDatabaseInteractor Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -2032,21 +1557,21 @@ public class InnovatorSQLServerDatabaseInteractor : Aras.Server.Core.InnovatorDa
 
 Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → InnovatorDatabaseInteractor → InnovatorSQLServerDatabaseInteractor
 
-### Constructors
+## Constructors
 
 ```cs
 public InnovatorSQLServerDatabaseInteractor(string connectionString, IsolationLevel isolationLevel);
 public InnovatorSQLServerDatabaseInteractor(string connectionString, IsolationLevel isolationLevel, bool isDebugMode);
 ```
 
-### Properties
+## Properties
 
 ```cs
 public ConnectionState ConnectionState { get; };
 public bool HasActiveTransaction { get; };
 ```
 
-### Methods
+## Methods
 
 ```cs
 public void BeginTransaction(IsolationLevel isolationLevel);
@@ -2057,7 +1582,7 @@ public void RollbackAndClose();
 public void RollbackTransaction();
 ```
 
-## InsufficientPermissionsException Class
+# InsufficientPermissionsException Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -2070,7 +1595,7 @@ Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) 
 
 Attributes [SerializableAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.serializableattribute)
 
-### Constructors
+## Constructors
 
 ```cs
 public InsufficientPermissionsException();
@@ -2078,7 +1603,7 @@ public InsufficientPermissionsException(string message);
 public InsufficientPermissionsException(string message, Exception innerException);
 ```
 
-## InvalidEffectiveDateValueException Class
+# InvalidEffectiveDateValueException Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -2091,7 +1616,7 @@ Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) 
 
 Attributes [SerializableAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.serializableattribute)
 
-### Constructors
+## Constructors
 
 ```cs
 public InvalidEffectiveDateValueException();
@@ -2099,7 +1624,7 @@ public InvalidEffectiveDateValueException(string message);
 public InvalidEffectiveDateValueException(string message, Exception innerException);
 ```
 
-## InvalidIsolationLevelException Class
+# InvalidIsolationLevelException Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -2112,7 +1637,7 @@ Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) 
 
 Attributes [SerializableAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.serializableattribute)
 
-### Constructors
+## Constructors
 
 ```cs
 public InvalidIsolationLevelException();
@@ -2120,7 +1645,7 @@ public InvalidIsolationLevelException(string faultMessage);
 public InvalidIsolationLevelException(string message, Exception innerException);
 ```
 
-## InvalidSuperUserIdException Class
+# InvalidSuperUserIdException Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -2133,7 +1658,7 @@ Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) 
 
 Attributes [SerializableAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.serializableattribute)
 
-### Constructors
+## Constructors
 
 ```cs
 public InvalidSuperUserIdException();
@@ -2141,7 +1666,7 @@ public InvalidSuperUserIdException(string faultMessage);
 public InvalidSuperUserIdException(string message, Exception innerException);
 ```
 
-## InvalidWhereClauseException Class
+# InvalidWhereClauseException Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -2154,7 +1679,7 @@ Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) 
 
 Attributes [SerializableAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.serializableattribute)
 
-### Constructors
+## Constructors
 
 ```cs
 public InvalidWhereClauseException();
@@ -2162,7 +1687,7 @@ public InvalidWhereClauseException(string message);
 public InvalidWhereClauseException(string faultMessage, Exception innerException);
 ```
 
-## IOMConnection Class
+# IOMConnection Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -2175,13 +1700,13 @@ Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) 
 
 Attributes [SuppressMessageAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.diagnostics.codeanalysis.suppressmessageattribute)
 
-### Fields
+## Fields
 
 ```cs
 public CallContext CCO;
 ```
 
-### Methods
+## Methods
 
 ```cs
 public void CallAction(string actionName, XmlDocument inDom, XmlDocument outDom);
@@ -2198,7 +1723,7 @@ public string getUserID();
 public string GetValidateUserXmlResult();
 ```
 
-## IOnAddServerMethod Interface
+# IOnAddServerMethod Interface
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -2207,13 +1732,13 @@ public string GetValidateUserXmlResult();
 public interface IOnAddServerMethod
 ```
 
-### Methods
+## Methods
 
 ```cs
 public void FNCMethod(IServerConnection innovatorObjectArg, XmlDocument inDom, OnAddEventArgs eventData, XmlDocument outDom);
 ```
 
-## IOnAfterAddServerMethod Interface
+# IOnAfterAddServerMethod Interface
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -2222,13 +1747,13 @@ public void FNCMethod(IServerConnection innovatorObjectArg, XmlDocument inDom, O
 public interface IOnAfterAddServerMethod
 ```
 
-### Methods
+## Methods
 
 ```cs
 public void FNCMethod(IServerConnection innovatorObjectArg, XmlDocument inDom, OnAfterAddEventArgs eventData, XmlDocument outDom);
 ```
 
-## IOnAfterCopyServerMethod Interface
+# IOnAfterCopyServerMethod Interface
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -2237,13 +1762,13 @@ public void FNCMethod(IServerConnection innovatorObjectArg, XmlDocument inDom, O
 public interface IOnAfterCopyServerMethod
 ```
 
-### Methods
+## Methods
 
 ```cs
 public void FNCMethod(IServerConnection innovatorObjectArg, XmlDocument inDom, OnAfterCopyEventArgs eventData, XmlDocument outDom);
 ```
 
-## IOnAfterDeleteServerMethod Interface
+# IOnAfterDeleteServerMethod Interface
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -2252,13 +1777,13 @@ public void FNCMethod(IServerConnection innovatorObjectArg, XmlDocument inDom, O
 public interface IOnAfterDeleteServerMethod
 ```
 
-### Methods
+## Methods
 
 ```cs
 public void FNCMethod(IServerConnection innovatorObjectArg, XmlDocument inDom, OnAfterDeleteEventArgs eventData, XmlDocument outDom);
 ```
 
-## IOnAfterPromoteServerMethod Interface
+# IOnAfterPromoteServerMethod Interface
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -2267,13 +1792,13 @@ public void FNCMethod(IServerConnection innovatorObjectArg, XmlDocument inDom, O
 public interface IOnAfterPromoteServerMethod
 ```
 
-### Methods
+## Methods
 
 ```cs
 public void FNCMethod(IServerConnection innovatorObjectArg, XmlDocument inDom, OnAfterPromoteEventArgs eventData, XmlDocument outDom);
 ```
 
-## IOnAfterResetLifecycleServerMethod Interface
+# IOnAfterResetLifecycleServerMethod Interface
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -2282,13 +1807,13 @@ public void FNCMethod(IServerConnection innovatorObjectArg, XmlDocument inDom, O
 public interface IOnAfterResetLifecycleServerMethod
 ```
 
-### Methods
+## Methods
 
 ```cs
 public void FNCMethod(IServerConnection innovatorObjectArg, XmlDocument inDom, OnAfterResetLifecycleEventArgs eventData, XmlDocument outDom);
 ```
 
-## IOnAfterSyncAddServerMethod Interface
+# IOnAfterSyncAddServerMethod Interface
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -2297,13 +1822,13 @@ public void FNCMethod(IServerConnection innovatorObjectArg, XmlDocument inDom, O
 public interface IOnAfterSyncAddServerMethod
 ```
 
-### Methods
+## Methods
 
 ```cs
 public void FNCMethod(IServerConnection innovatorObjectArg, XmlDocument inDom, OnAfterSyncAddEventArgs eventData, XmlDocument outDom);
 ```
 
-## IOnAfterSyncUpdateServerMethod Interface
+# IOnAfterSyncUpdateServerMethod Interface
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -2312,13 +1837,13 @@ public void FNCMethod(IServerConnection innovatorObjectArg, XmlDocument inDom, O
 public interface IOnAfterSyncUpdateServerMethod
 ```
 
-### Methods
+## Methods
 
 ```cs
 public void FNCMethod(IServerConnection innovatorObjectArg, XmlDocument inDom, OnAfterSyncUpdateEventArgs eventData, XmlDocument outDom);
 ```
 
-## IOnAfterUpdateServerMethod Interface
+# IOnAfterUpdateServerMethod Interface
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -2327,13 +1852,13 @@ public void FNCMethod(IServerConnection innovatorObjectArg, XmlDocument inDom, O
 public interface IOnAfterUpdateServerMethod
 ```
 
-### Methods
+## Methods
 
 ```cs
 public void FNCMethod(IServerConnection innovatorObjectArg, XmlDocument inDom, OnAfterUpdateEventArgs eventData, XmlDocument outDom);
 ```
 
-## IOnAfterVersionServerMethod Interface
+# IOnAfterVersionServerMethod Interface
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -2342,13 +1867,13 @@ public void FNCMethod(IServerConnection innovatorObjectArg, XmlDocument inDom, O
 public interface IOnAfterVersionServerMethod
 ```
 
-### Methods
+## Methods
 
 ```cs
 public void FNCMethod(IServerConnection innovatorObjectArg, XmlDocument inDom, AfterVersionEventArgs eventData, XmlDocument outDom);
 ```
 
-## IOnBeforeDeleteServerMethod Interface
+# IOnBeforeDeleteServerMethod Interface
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -2357,13 +1882,13 @@ public void FNCMethod(IServerConnection innovatorObjectArg, XmlDocument inDom, A
 public interface IOnBeforeDeleteServerMethod
 ```
 
-### Methods
+## Methods
 
 ```cs
 public void FNCMethod(IServerConnection innovatorObjectArg, XmlDocument inDom, OnBeforeDeleteEventArgs eventData, XmlDocument outDom);
 ```
 
-## IOnBeforePromoteServerMethod Interface
+# IOnBeforePromoteServerMethod Interface
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -2372,13 +1897,13 @@ public void FNCMethod(IServerConnection innovatorObjectArg, XmlDocument inDom, O
 public interface IOnBeforePromoteServerMethod
 ```
 
-### Methods
+## Methods
 
 ```cs
 public void FNCMethod(IServerConnection innovatorObjectArg, XmlDocument inDom, OnBeforePromoteEventArgs eventData, XmlDocument outDom);
 ```
 
-## IOnBeforeSyncUpdateServerMethod Interface
+# IOnBeforeSyncUpdateServerMethod Interface
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -2387,13 +1912,13 @@ public void FNCMethod(IServerConnection innovatorObjectArg, XmlDocument inDom, O
 public interface IOnBeforeSyncUpdateServerMethod
 ```
 
-### Methods
+## Methods
 
 ```cs
 public void FNCMethod(IServerConnection innovatorObjectArg, XmlDocument inDom, OnBeforeSyncUpdateEventArgs eventData, XmlDocument outDom);
 ```
 
-## IOnBeforeUpdateServerMethod Interface
+# IOnBeforeUpdateServerMethod Interface
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -2402,13 +1927,13 @@ public void FNCMethod(IServerConnection innovatorObjectArg, XmlDocument inDom, O
 public interface IOnBeforeUpdateServerMethod
 ```
 
-### Methods
+## Methods
 
 ```cs
 public void FNCMethod(IServerConnection innovatorObjectArg, XmlDocument inDom, OnBeforeUpdateEventArgs eventData, XmlDocument outDom);
 ```
 
-## IOnDeleteServerMethod Interface
+# IOnDeleteServerMethod Interface
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -2417,13 +1942,13 @@ public void FNCMethod(IServerConnection innovatorObjectArg, XmlDocument inDom, O
 public interface IOnDeleteServerMethod
 ```
 
-### Methods
+## Methods
 
 ```cs
 public void FNCMethod(IServerConnection innovatorObjectArg, XmlDocument inDom, OnDeleteEventArgs eventData, XmlDocument outDom);
 ```
 
-## IOnFailedLoginInnovatorServerMethod Interface
+# IOnFailedLoginInnovatorServerMethod Interface
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -2432,13 +1957,13 @@ public void FNCMethod(IServerConnection innovatorObjectArg, XmlDocument inDom, O
 public interface IOnFailedLoginInnovatorServerMethod
 ```
 
-### Methods
+## Methods
 
 ```cs
 public void FNCMethod(IServerConnection innovatorObjectArg, XmlDocument inDom, FailedLoginEventArgs eventData, XmlDocument outDom);
 ```
 
-## IOnGetServerMethod Interface
+# IOnGetServerMethod Interface
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -2447,13 +1972,13 @@ public void FNCMethod(IServerConnection innovatorObjectArg, XmlDocument inDom, F
 public interface IOnGetServerMethod
 ```
 
-### Methods
+## Methods
 
 ```cs
 public void FNCMethod(IServerConnection innovatorObjectArg, XmlDocument inDom, OnGetEventArgs eventData, XmlDocument outDom);
 ```
 
-## IOnLogoutInnovatorServerMethod Interface
+# IOnLogoutInnovatorServerMethod Interface
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -2462,13 +1987,13 @@ public void FNCMethod(IServerConnection innovatorObjectArg, XmlDocument inDom, O
 public interface IOnLogoutInnovatorServerMethod
 ```
 
-### Methods
+## Methods
 
 ```cs
 public void FNCMethod(IServerConnection innovatorObjectArg, XmlDocument inDom, LogoutEventArgs eventData, XmlDocument outDom);
 ```
 
-## IOnPromoteServerMethod Interface
+# IOnPromoteServerMethod Interface
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -2477,13 +2002,13 @@ public void FNCMethod(IServerConnection innovatorObjectArg, XmlDocument inDom, L
 public interface IOnPromoteServerMethod
 ```
 
-### Methods
+## Methods
 
 ```cs
 public void FNCMethod(IServerConnection innovatorObjectArg, XmlDocument inDom, OnPromoteEventArgs eventData, XmlDocument outDom);
 ```
 
-## IOnSuccessfulLoginInnovatorServerMethod Interface
+# IOnSuccessfulLoginInnovatorServerMethod Interface
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -2492,13 +2017,13 @@ public void FNCMethod(IServerConnection innovatorObjectArg, XmlDocument inDom, O
 public interface IOnSuccessfulLoginInnovatorServerMethod
 ```
 
-### Methods
+## Methods
 
 ```cs
 public void FNCMethod(IServerConnection innovatorObjectArg, XmlDocument inDom, SuccessfulLoginEventArgs eventData, XmlDocument outDom);
 ```
 
-## IOnUpdateServerMethod Interface
+# IOnUpdateServerMethod Interface
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -2507,13 +2032,13 @@ public void FNCMethod(IServerConnection innovatorObjectArg, XmlDocument inDom, S
 public interface IOnUpdateServerMethod
 ```
 
-### Methods
+## Methods
 
 ```cs
 public void FNCMethod(IServerConnection innovatorObjectArg, XmlDocument inDom, OnUpdateEventArgs eventData, XmlDocument outDom);
 ```
 
-## IQueueProcessingModule Interface
+# IQueueProcessingModule Interface
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -2522,13 +2047,13 @@ public void FNCMethod(IServerConnection innovatorObjectArg, XmlDocument inDom, O
 public interface IQueueProcessingModule
 ```
 
-### Methods
+## Methods
 
 ```cs
 public QueueProcessingCycle GetQueueProcessingCycle(XmlDocument inDom);
 ```
 
-## ItemAnalysisException Class
+# ItemAnalysisException Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -2541,7 +2066,7 @@ Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) 
 
 Attributes [SerializableAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.serializableattribute)
 
-### Constructors
+## Constructors
 
 ```cs
 public ItemAnalysisException();
@@ -2549,7 +2074,7 @@ public ItemAnalysisException(string faultMessage);
 public ItemAnalysisException(string faultMessage, Exception innerException);
 ```
 
-## ItemCannotBeLockedException Class
+# ItemCannotBeLockedException Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -2562,7 +2087,7 @@ Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) 
 
 Attributes [SerializableAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.serializableattribute)
 
-### Constructors
+## Constructors
 
 ```cs
 public ItemCannotBeLockedException();
@@ -2570,7 +2095,7 @@ public ItemCannotBeLockedException(string message);
 public ItemCannotBeLockedException(string message, Exception innerException);
 ```
 
-## ItemErrorException Class
+# ItemErrorException Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -2583,7 +2108,7 @@ Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) 
 
 Attributes [SerializableAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.serializableattribute)
 
-### Constructors
+## Constructors
 
 ```cs
 public ItemErrorException();
@@ -2592,19 +2117,19 @@ public ItemErrorException(string message);
 public ItemErrorException(string message, Exception ex);
 ```
 
-### Properties
+## Properties
 
 ```cs
 public Item Error { get; };
 ```
 
-### Methods
+## Methods
 
 ```cs
 public void GetObjectData(SerializationInfo info, StreamingContext context);
 ```
 
-## ItemIsAlreadyLockedException Class
+# ItemIsAlreadyLockedException Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -2617,7 +2142,7 @@ Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) 
 
 Attributes [SerializableAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.serializableattribute)
 
-### Constructors
+## Constructors
 
 ```cs
 public ItemIsAlreadyLockedException();
@@ -2625,7 +2150,7 @@ public ItemIsAlreadyLockedException(string message);
 public ItemIsAlreadyLockedException(string message, Exception innerException);
 ```
 
-## ItemIsLockedBySomeoneElseException Class
+# ItemIsLockedBySomeoneElseException Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -2638,7 +2163,7 @@ Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) 
 
 Attributes [SerializableAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.serializableattribute)
 
-### Constructors
+## Constructors
 
 ```cs
 public ItemIsLockedBySomeoneElseException();
@@ -2646,7 +2171,7 @@ public ItemIsLockedBySomeoneElseException(string message);
 public ItemIsLockedBySomeoneElseException(string message, Exception innerException);
 ```
 
-## ItemIsLockedException Class
+# ItemIsLockedException Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -2659,7 +2184,7 @@ Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) 
 
 Attributes [SerializableAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.serializableattribute)
 
-### Constructors
+## Constructors
 
 ```cs
 public ItemIsLockedException();
@@ -2667,7 +2192,7 @@ public ItemIsLockedException(string message);
 public ItemIsLockedException(string message, Exception innerException);
 ```
 
-## ItemIsNotLockedException Class
+# ItemIsNotLockedException Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -2680,7 +2205,7 @@ Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) 
 
 Attributes [SerializableAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.serializableattribute)
 
-### Constructors
+## Constructors
 
 ```cs
 public ItemIsNotLockedException();
@@ -2688,7 +2213,7 @@ public ItemIsNotLockedException(string message);
 public ItemIsNotLockedException(string message, Exception innerException);
 ```
 
-## ItemMethods Class
+# ItemMethods Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -2699,7 +2224,7 @@ public class ItemMethods : Aras.Server.Core.CCProxy
 
 Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → CCProxy → ItemMethods
 
-### Methods
+## Methods
 
 ```cs
 public void AddRelationship(ref XmlDocument relationshipDom, ref XmlDocument responseDom);
@@ -2710,7 +2235,7 @@ public void PurgeItem(XmlDocument inDom, XmlDocument outDom);
 public void UnlockItem(XmlDocument itemDom, XmlDocument responseDom);
 ```
 
-## ItemNotAllowedForVersionException Class
+# ItemNotAllowedForVersionException Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -2723,7 +2248,7 @@ Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) 
 
 Attributes [SerializableAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.serializableattribute)
 
-### Constructors
+## Constructors
 
 ```cs
 public ItemNotAllowedForVersionException();
@@ -2731,7 +2256,7 @@ public ItemNotAllowedForVersionException(string faultMessage);
 public ItemNotAllowedForVersionException(string message, Exception innerException);
 ```
 
-## ItemNotFoundException Class
+# ItemNotFoundException Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -2744,7 +2269,7 @@ Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) 
 
 Attributes [SerializableAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.serializableattribute)
 
-### Constructors
+## Constructors
 
 ```cs
 public ItemNotFoundException();
@@ -2752,7 +2277,7 @@ public ItemNotFoundException(string message);
 public ItemNotFoundException(string message, Exception innerException);
 ```
 
-## ItemTypeInfo Class
+# ItemTypeInfo Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -2767,13 +2292,13 @@ Attributes [SerializableAttribute](https://docs.microsoft.com/en-us/dotnet/api/s
 
 Implements ICacheable
 
-### Methods
+## Methods
 
 ```cs
 public string[] GetGuidsItemDependsOn();
 ```
 
-## ItemTypeNotFoundException Class
+# ItemTypeNotFoundException Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -2786,7 +2311,7 @@ Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) 
 
 Attributes [SerializableAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.serializableattribute)
 
-### Constructors
+## Constructors
 
 ```cs
 public ItemTypeNotFoundException();
@@ -2794,7 +2319,7 @@ public ItemTypeNotFoundException(string message);
 public ItemTypeNotFoundException(string message, Exception innerException);
 ```
 
-## ItemTypeNotVersionableException Class
+# ItemTypeNotVersionableException Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -2807,7 +2332,7 @@ Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) 
 
 Attributes [SerializableAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.serializableattribute)
 
-### Constructors
+## Constructors
 
 ```cs
 public ItemTypeNotVersionableException();
@@ -2815,7 +2340,7 @@ public ItemTypeNotVersionableException(string faultMessage);
 public ItemTypeNotVersionableException(string message, Exception innerException);
 ```
 
-## ITokenProtectedFunctionsPublicAPI Interface
+# ITokenProtectedFunctionsPublicAPI Interface
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -2824,13 +2349,13 @@ public ItemTypeNotVersionableException(string message, Exception innerException)
 public interface ITokenProtectedFunctionsPublicAPI
 ```
 
-### Properties
+## Properties
 
 ```cs
 public string FunctionProtectionToken { get; };
 ```
 
-## Lifecycle Class
+# Lifecycle Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -2843,7 +2368,7 @@ Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) 
 
 Attributes [SuppressMessageAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.diagnostics.codeanalysis.suppressmessageattribute)
 
-### Methods
+## Methods
 
 ```cs
 public void GetItemNextStates(XmlDocument inDom, XmlDocument outDom);
@@ -2852,7 +2377,7 @@ public void ResetLifecycle(ref XmlDocument inDom, ref XmlDocument outDom);
 public void SetDefaultLifecycle(ref XmlDocument inDom, ref XmlDocument outDom);
 ```
 
-## LifeCycleMapInfo Class
+# LifeCycleMapInfo Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -2867,7 +2392,7 @@ Attributes [SuppressMessageAttribute](https://docs.microsoft.com/en-us/dotnet/ap
 
 Implements ICacheable
 
-### Properties
+## Properties
 
 ```cs
 public string Id { get; };
@@ -2875,13 +2400,13 @@ public string Name { get; };
 public LifeCycleStateInfo StartState { get; };
 ```
 
-### Methods
+## Methods
 
 ```cs
 public string[] GetGuidsItemDependsOn();
 ```
 
-## LifeCycleStateInfo Class
+# LifeCycleStateInfo Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -2896,20 +2421,20 @@ Attributes [SuppressMessageAttribute](https://docs.microsoft.com/en-us/dotnet/ap
 
 Implements ICacheable
 
-### Properties
+## Properties
 
 ```cs
 public string Id { get; };
 public string Name { get; };
 ```
 
-### Methods
+## Methods
 
 ```cs
 public string[] GetGuidsItemDependsOn();
 ```
 
-## LifeCycleTransitionInfo Class
+# LifeCycleTransitionInfo Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -2922,7 +2447,7 @@ Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) 
 
 Attributes [SuppressMessageAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.diagnostics.codeanalysis.suppressmessageattribute)
 
-### Properties
+## Properties
 
 ```cs
 public LifeCycleStateInfo FromState { get; };
@@ -2932,7 +2457,7 @@ public IdentityInfo Role { get; };
 public LifeCycleStateInfo ToState { get; };
 ```
 
-## ListInfo Class
+# ListInfo Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -2947,13 +2472,13 @@ Attributes [SerializableAttribute](https://docs.microsoft.com/en-us/dotnet/api/s
 
 Implements ICacheable
 
-### Methods
+## Methods
 
 ```cs
 public string[] GetGuidsItemDependsOn();
 ```
 
-## LogoutEventArgs Class
+# LogoutEventArgs Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -2964,13 +2489,13 @@ public class LogoutEventArgs
 
 Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → LogoutEventArgs
 
-### Properties
+## Properties
 
 ```cs
 public string LoginName { get; };
 ```
 
-## MacPolicyException Class
+# MacPolicyException Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -2983,7 +2508,7 @@ Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) 
 
 Attributes [SerializableAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.serializableattribute)
 
-### Constructors
+## Constructors
 
 ```cs
 public MacPolicyException();
@@ -2991,7 +2516,7 @@ public MacPolicyException(string faultMessage);
 public MacPolicyException(string message, Exception innerException);
 ```
 
-## MissingCriteriaException Class
+# MissingCriteriaException Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -3004,7 +2529,7 @@ Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) 
 
 Attributes [SerializableAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.serializableattribute)
 
-### Constructors
+## Constructors
 
 ```cs
 public MissingCriteriaException();
@@ -3012,7 +2537,7 @@ public MissingCriteriaException(string faultMessage);
 public MissingCriteriaException(string message, Exception innerException);
 ```
 
-## ModuleParseToDate Class
+# ModuleParseToDate Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -3023,7 +2548,7 @@ public abstract class ModuleParseToDate
 
 Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → ModuleParseToDate
 
-### Methods
+## Methods
 
 ```cs
 public static string parseFromDate(DateTime dateTime, string datePattern);
@@ -3031,7 +2556,7 @@ public static string parseFromDate(DateTime dateTime, string datePattern, IForma
 public static DateTime parseToDate(string dateString, string datePattern);
 ```
 
-## NeitherTypeNorTypeIdIsSpecifiedException Class
+# NeitherTypeNorTypeIdIsSpecifiedException Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -3044,7 +2569,7 @@ Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) 
 
 Attributes [SerializableAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.serializableattribute)
 
-### Constructors
+## Constructors
 
 ```cs
 public NeitherTypeNorTypeIdIsSpecifiedException();
@@ -3052,7 +2577,7 @@ public NeitherTypeNorTypeIdIsSpecifiedException(string message);
 public NeitherTypeNorTypeIdIsSpecifiedException(string message, Exception innerException);
 ```
 
-## OnAddEventArgs Class
+# OnAddEventArgs Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -3065,14 +2590,14 @@ Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) 
 
 Attributes [SuppressMessageAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.diagnostics.codeanalysis.suppressmessageattribute)
 
-### Methods
+## Methods
 
 ```cs
 public void BaseAddItem();
 public void BaseAddItem(bool ignorePermissions);
 ```
 
-## OnAfterAddEventArgs Class
+# OnAfterAddEventArgs Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -3083,7 +2608,7 @@ public class OnAfterAddEventArgs
 
 Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → OnAfterAddEventArgs
 
-### Properties
+## Properties
 
 ```cs
 public string Id { get; };
@@ -3091,7 +2616,7 @@ public IEnumerable<String> IdList { get; };
 public string TypeId { get; };
 ```
 
-## OnAfterCopyEventArgs Class
+# OnAfterCopyEventArgs Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -3102,13 +2627,13 @@ public class OnAfterCopyEventArgs
 
 Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → OnAfterCopyEventArgs
 
-### Properties
+## Properties
 
 ```cs
 public Dictionary<String, CopiedItemInfo> CopyResults { get; };
 ```
 
-## OnAfterDeleteEventArgs Class
+# OnAfterDeleteEventArgs Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -3119,14 +2644,14 @@ public class OnAfterDeleteEventArgs
 
 Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → OnAfterDeleteEventArgs
 
-### Properties
+## Properties
 
 ```cs
 public string Id { get; };
 public IEnumerable<String> IdList { get; };
 ```
 
-## OnAfterPromoteEventArgs Class
+# OnAfterPromoteEventArgs Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -3139,13 +2664,13 @@ Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) 
 
 Attributes [SuppressMessageAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.diagnostics.codeanalysis.suppressmessageattribute)
 
-### Properties
+## Properties
 
 ```cs
 public IDictionary<String, LifeCycleTransitionInfo> ItemTransitions { get; };
 ```
 
-## OnAfterResetLifecycleEventArgs Class
+# OnAfterResetLifecycleEventArgs Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -3158,14 +2683,14 @@ Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) 
 
 Attributes [SuppressMessageAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.diagnostics.codeanalysis.suppressmessageattribute)
 
-### Properties
+## Properties
 
 ```cs
 public IDictionary<String, ResetDefaultLifecycleInfo> ItemResetInfoDict { get; };
 public LifecycleResetType LifecycleResetType { get; };
 ```
 
-## OnAfterSyncAddEventArgs Class
+# OnAfterSyncAddEventArgs Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -3178,7 +2703,7 @@ Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) 
 
 Attributes [SuppressMessageAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.diagnostics.codeanalysis.suppressmessageattribute)
 
-### Properties
+## Properties
 
 ```cs
 public string Id { get; };
@@ -3186,7 +2711,7 @@ public IEnumerable<String> IdList { get; };
 public string TypeId { get; };
 ```
 
-## OnAfterSyncUpdateEventArgs Class
+# OnAfterSyncUpdateEventArgs Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -3199,7 +2724,7 @@ Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) 
 
 Attributes [SuppressMessageAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.diagnostics.codeanalysis.suppressmessageattribute)
 
-### Properties
+## Properties
 
 ```cs
 public string Id { get; };
@@ -3207,7 +2732,7 @@ public IEnumerable<String> IdList { get; };
 public string TypeId { get; };
 ```
 
-## OnAfterUpdateEventArgs Class
+# OnAfterUpdateEventArgs Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -3220,13 +2745,13 @@ Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) 
 
 Attributes [SuppressMessageAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.diagnostics.codeanalysis.suppressmessageattribute)
 
-### Properties
+## Properties
 
 ```cs
 public string Id { get; };
 ```
 
-## OnBeforeDeleteEventArgs Class
+# OnBeforeDeleteEventArgs Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -3237,14 +2762,14 @@ public class OnBeforeDeleteEventArgs
 
 Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → OnBeforeDeleteEventArgs
 
-### Properties
+## Properties
 
 ```cs
 public string Id { get; };
 public IEnumerable<String> IdList { get; };
 ```
 
-## OnBeforePromoteEventArgs Class
+# OnBeforePromoteEventArgs Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -3257,13 +2782,13 @@ Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) 
 
 Attributes [SuppressMessageAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.diagnostics.codeanalysis.suppressmessageattribute)
 
-### Properties
+## Properties
 
 ```cs
 public IDictionary<String, LifeCycleTransitionInfo> ItemTransitions { get; };
 ```
 
-## OnBeforeSyncUpdateEventArgs Class
+# OnBeforeSyncUpdateEventArgs Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -3276,7 +2801,7 @@ Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) 
 
 Attributes [SuppressMessageAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.diagnostics.codeanalysis.suppressmessageattribute)
 
-### Properties
+## Properties
 
 ```cs
 public string Id { get; };
@@ -3284,7 +2809,7 @@ public IEnumerable<String> IdList { get; };
 public string TypeId { get; };
 ```
 
-## OnBeforeUpdateEventArgs Class
+# OnBeforeUpdateEventArgs Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -3295,14 +2820,14 @@ public class OnBeforeUpdateEventArgs
 
 Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → OnBeforeUpdateEventArgs
 
-### Properties
+## Properties
 
 ```cs
 public string Id { get; };
 public IEnumerable<String> IdList { get; };
 ```
 
-## OnDeleteEventArgs Class
+# OnDeleteEventArgs Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -3315,14 +2840,14 @@ Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) 
 
 Attributes [SuppressMessageAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.diagnostics.codeanalysis.suppressmessageattribute)
 
-### Methods
+## Methods
 
 ```cs
 public void BaseDeleteItem(XmlDocument outDom);
 public void BaseDeleteItem(XmlDocument outDom, bool forceIgnorePermissions);
 ```
 
-## OnGetEventArgs Class
+# OnGetEventArgs Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -3333,21 +2858,21 @@ public class OnGetEventArgs
 
 Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → OnGetEventArgs
 
-### Properties
+## Properties
 
 ```cs
 public bool ForceIgnorePermissions { get; };
 public bool TemporaryFlagForIR058161PreventsExceptionThrownFromGetItem { get; set; };
 ```
 
-### Methods
+## Methods
 
 ```cs
 public void BaseGetItem(XmlDocument outDom);
 public void BaseGetItem(XmlDocument outDom, bool forceIgnorePermissions);
 ```
 
-## OnPromoteEventArgs Class
+# OnPromoteEventArgs Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -3360,19 +2885,19 @@ Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) 
 
 Attributes [SuppressMessageAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.diagnostics.codeanalysis.suppressmessageattribute)
 
-### Properties
+## Properties
 
 ```cs
 public string ToStateName { get; };
 ```
 
-### Methods
+## Methods
 
 ```cs
 public void BasePromoteItem();
 ```
 
-## OnUpdateEventArgs Class
+# OnUpdateEventArgs Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -3385,14 +2910,14 @@ Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) 
 
 Attributes [SuppressMessageAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.diagnostics.codeanalysis.suppressmessageattribute)
 
-### Methods
+## Methods
 
 ```cs
 public void BaseUpdateItem(XmlDocument responseDom);
 public void BaseUpdateItem(XmlDocument responseDom, bool forceIgnorePermissions);
 ```
 
-## PasswordExpiredException Class
+# PasswordExpiredException Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -3405,7 +2930,7 @@ Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) 
 
 Attributes [SerializableAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.serializableattribute)
 
-### Constructors
+## Constructors
 
 ```cs
 public PasswordExpiredException();
@@ -3413,14 +2938,14 @@ public PasswordExpiredException(string message);
 public PasswordExpiredException(string message, Exception innerException);
 ```
 
-### Methods
+## Methods
 
 ```cs
 public void GetObjectData(SerializationInfo info, StreamingContext context);
 public void ToSoapFault(XmlDocument faultDom);
 ```
 
-## PatternMismatchException Class
+# PatternMismatchException Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -3433,7 +2958,7 @@ Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) 
 
 Attributes [SerializableAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.serializableattribute)
 
-### Constructors
+## Constructors
 
 ```cs
 public PatternMismatchException();
@@ -3441,7 +2966,7 @@ public PatternMismatchException(string message);
 public PatternMismatchException(string message, Exception innerException);
 ```
 
-## Permissions Class
+# Permissions Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -3454,7 +2979,7 @@ Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) 
 
 Attributes [SuppressMessageAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.diagnostics.codeanalysis.suppressmessageattribute)
 
-### Methods
+## Methods
 
 ```cs
 public void debuglog_user_info();
@@ -3484,7 +3009,7 @@ public bool UserHasRootOrAdminIdentity();
 public void ValidateUser(XmlDocument validateDom, XmlDocument responseDom);
 ```
 
-## PermissionsException Class
+# PermissionsException Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -3497,7 +3022,7 @@ Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) 
 
 Attributes [SerializableAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.serializableattribute)
 
-### Constructors
+## Constructors
 
 ```cs
 public PermissionsException();
@@ -3505,13 +3030,13 @@ public PermissionsException(string message);
 public PermissionsException(string message, Exception exception);
 ```
 
-### Properties
+## Properties
 
 ```cs
 public string Message { get; };
 ```
 
-## PermissionsNoCanAddFoundException Class
+# PermissionsNoCanAddFoundException Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -3524,7 +3049,7 @@ Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) 
 
 Attributes [SerializableAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.serializableattribute)
 
-### Constructors
+## Constructors
 
 ```cs
 public PermissionsNoCanAddFoundException();
@@ -3532,7 +3057,7 @@ public PermissionsNoCanAddFoundException(string message);
 public PermissionsNoCanAddFoundException(string message, Exception innerException);
 ```
 
-## PropertiesAreNotUniqueException Class
+# PropertiesAreNotUniqueException Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -3545,7 +3070,7 @@ Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) 
 
 Attributes [SerializableAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.serializableattribute)
 
-### Constructors
+## Constructors
 
 ```cs
 public PropertiesAreNotUniqueException();
@@ -3553,7 +3078,7 @@ public PropertiesAreNotUniqueException(string message);
 public PropertiesAreNotUniqueException(string message, Exception innerException);
 ```
 
-## PropertyValidator Class
+# PropertyValidator Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -3564,13 +3089,13 @@ public class PropertyValidator
 
 Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → PropertyValidator
 
-### Properties
+## Properties
 
 ```cs
 public Regex PropertyNameValidationByReservedWordsRegex { get; };
 ```
 
-## PropertyValue4ClassificationIsInvalidException Class
+# PropertyValue4ClassificationIsInvalidException Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -3583,7 +3108,7 @@ Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) 
 
 Attributes [SerializableAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.serializableattribute)
 
-### Constructors
+## Constructors
 
 ```cs
 public PropertyValue4ClassificationIsInvalidException();
@@ -3591,7 +3116,7 @@ public PropertyValue4ClassificationIsInvalidException(string message);
 public PropertyValue4ClassificationIsInvalidException(string message, Exception innerException);
 ```
 
-## PropertyValueFormatException Class
+# PropertyValueFormatException Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -3604,7 +3129,7 @@ Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) 
 
 Attributes [SerializableAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.serializableattribute)
 
-### Constructors
+## Constructors
 
 ```cs
 public PropertyValueFormatException();
@@ -3612,7 +3137,7 @@ public PropertyValueFormatException(string message);
 public PropertyValueFormatException(string message, Exception innerException);
 ```
 
-## PropertyValueOverflowException Class
+# PropertyValueOverflowException Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -3625,7 +3150,7 @@ Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) 
 
 Attributes [SerializableAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.serializableattribute)
 
-### Constructors
+## Constructors
 
 ```cs
 public PropertyValueOverflowException();
@@ -3633,7 +3158,7 @@ public PropertyValueOverflowException(string message);
 public PropertyValueOverflowException(string message, Exception innerException);
 ```
 
-## RelationshipTypeNotFoundException Class
+# RelationshipTypeNotFoundException Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -3646,7 +3171,7 @@ Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) 
 
 Attributes [SerializableAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.serializableattribute)
 
-### Constructors
+## Constructors
 
 ```cs
 public RelationshipTypeNotFoundException();
@@ -3654,7 +3179,7 @@ public RelationshipTypeNotFoundException(string faultMessage);
 public RelationshipTypeNotFoundException(string message, Exception innerException);
 ```
 
-## ReplicationException Class
+# ReplicationException Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -3667,7 +3192,7 @@ Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) 
 
 Attributes [SerializableAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.serializableattribute)
 
-### Constructors
+## Constructors
 
 ```cs
 public ReplicationException();
@@ -3675,7 +3200,7 @@ public ReplicationException(string faultMessage);
 public ReplicationException(string message, Exception innerException);
 ```
 
-## ResetDefaultLifecycleInfo Class
+# ResetDefaultLifecycleInfo Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -3686,13 +3211,13 @@ public class ResetDefaultLifecycleInfo
 
 Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → ResetDefaultLifecycleInfo
 
-### Constructors
+## Constructors
 
 ```cs
 public ResetDefaultLifecycleInfo();
 ```
 
-### Properties
+## Properties
 
 ```cs
 public string NewLifecycleId { get; set; };
@@ -3701,7 +3226,7 @@ public string OldLifecycleId { get; set; };
 public string OldLifecycleStateId { get; set; };
 ```
 
-## RevisionValueNotFoundException Class
+# RevisionValueNotFoundException Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -3714,7 +3239,7 @@ Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) 
 
 Attributes [SerializableAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.serializableattribute)
 
-### Constructors
+## Constructors
 
 ```cs
 public RevisionValueNotFoundException();
@@ -3722,7 +3247,7 @@ public RevisionValueNotFoundException(string faultMessage);
 public RevisionValueNotFoundException(string message, Exception innerException);
 ```
 
-## ServerConfigException Class
+# ServerConfigException Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -3735,7 +3260,7 @@ Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) 
 
 Attributes [SerializableAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.serializableattribute)
 
-### Constructors
+## Constructors
 
 ```cs
 public ServerConfigException();
@@ -3743,7 +3268,7 @@ public ServerConfigException(string message);
 public ServerConfigException(string message, Exception innerException);
 ```
 
-## ServerEnvironment Class
+# ServerEnvironment Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -3754,7 +3279,7 @@ public class ServerEnvironment
 
 Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → ServerEnvironment
 
-### Methods
+## Methods
 
 ```cs
 public string GetTempFolderPath();
@@ -3762,7 +3287,7 @@ public string TransformUrl(string inputUrl, bool forServer);
 public string TransformUrl(string inputUrl, NameValueCollection table, bool forServer);
 ```
 
-## ServerLocaleCannotBeDetectedException Class
+# ServerLocaleCannotBeDetectedException Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -3775,7 +3300,7 @@ Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) 
 
 Attributes [SerializableAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.serializableattribute)
 
-### Constructors
+## Constructors
 
 ```cs
 public ServerLocaleCannotBeDetectedException();
@@ -3783,7 +3308,7 @@ public ServerLocaleCannotBeDetectedException(string faultMessage);
 public ServerLocaleCannotBeDetectedException(string message, Exception innerException);
 ```
 
-## SPHttpHandler Class
+# SPHttpHandler Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -3796,19 +3321,19 @@ Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) 
 
 Implements [IDisposable](https://docs.microsoft.com/en-us/dotnet/api/system.idisposable), [IHttpHandler](https://docs.microsoft.com/en-us/dotnet/api/system.web.ihttphandler)
 
-### Constructors
+## Constructors
 
 ```cs
 public SPHttpHandler();
 ```
 
-### Properties
+## Properties
 
 ```cs
 public bool IsReusable { get; };
 ```
 
-### Methods
+## Methods
 
 ```cs
 public void Dispose();
@@ -3816,7 +3341,7 @@ public ICredentials GetDedicatedUserCredentials();
 public void ProcessRequest(HttpContext context);
 ```
 
-## Startup Class
+# Startup Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -3827,14 +3352,14 @@ public class Startup : Aras.Server.Core.CCProxy
 
 Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → CCProxy → Startup
 
-### Methods
+## Methods
 
 ```cs
 public void debuglog(string reason, object msg);
 public void InnovatorServerMain();
 ```
 
-## StructureBrowser Class
+# StructureBrowser Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -3845,13 +3370,13 @@ public class StructureBrowser : Aras.Server.Core.CCProxy
 
 Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → CCProxy → StructureBrowser
 
-### Constructors
+## Constructors
 
 ```cs
 public StructureBrowser(ref CallContext callContext);
 ```
 
-### Fields
+## Fields
 
 ```cs
 public Dictionary<String, String[]> itemPropertiesToSelect;
@@ -3860,7 +3385,7 @@ public Dictionary<String, String[]> polyItemSourcesToSelect;
 public Dictionary<String, String[]> relshipPropertiesToSelect;
 ```
 
-### Properties
+## Properties
 
 ```cs
 public string differentColor { get; set; };
@@ -3868,7 +3393,7 @@ public string differentRevisionsColor { get; set; };
 public string equalColor { get; set; };
 ```
 
-### Methods
+## Methods
 
 ```cs
 public string CompareItems(string itemTypeName, string itemId, string compareToId, int levelsToSelect);
@@ -3884,7 +3409,7 @@ public string GetXML(StructureItem rootItem);
 public void SetStructureItemProperty(ref StructureItem item, string propName, string propValue, bool deep);
 ```
 
-## StructureItem Class
+# StructureItem Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -3897,7 +3422,7 @@ Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) 
 
 Attributes [XmlRootAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.xml.serialization.xmlrootattribute), [SerializableAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.serializableattribute)
 
-### Constructors
+## Constructors
 
 ```cs
 public StructureItem();
@@ -3905,7 +3430,7 @@ public StructureItem(InnovatorDataSet rs);
 public StructureItem(string id, InnovatorDataSet rs);
 ```
 
-### Properties
+## Properties
 
 ```cs
 public string ColorsDifferent { get; set; };
@@ -3943,7 +3468,7 @@ public string Text_color { get; set; };
 public string TextColor { get; set; };
 ```
 
-### Methods
+## Methods
 
 ```cs
 public StructureItem AddChildItem(StructureItem node);
@@ -3955,7 +3480,7 @@ public string ToString();
 public string ToString(bool includeSubtrees);
 ```
 
-## StructureItemCollection Class
+# StructureItemCollection Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -3968,21 +3493,21 @@ Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) 
 
 Attributes [SerializableAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.serializableattribute)
 
-### Properties
+## Properties
 
 ```cs
 public int Count { get; };
 public StructureItem this[int index] { get; };
 ```
 
-### Methods
+## Methods
 
 ```cs
 public int Add(StructureItem node);
 public void AddRange(StructureItem[] nodes);
 ```
 
-## SuccessfulLoginEventArgs Class
+# SuccessfulLoginEventArgs Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -3993,13 +3518,13 @@ public class SuccessfulLoginEventArgs
 
 Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → SuccessfulLoginEventArgs
 
-### Properties
+## Properties
 
 ```cs
 public string LoginName { get; };
 ```
 
-## SystemEventLogger Class
+# SystemEventLogger Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -4010,13 +3535,13 @@ public class SystemEventLogger
 
 Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → SystemEventLogger
 
-### Methods
+## Methods
 
 ```cs
 public void CreateSystemLogRecord(string eventType, string methodName, string loginName, string comment);
 ```
 
-## TagIsNotFoundInRequestException Class
+# TagIsNotFoundInRequestException Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -4029,7 +3554,7 @@ Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) 
 
 Attributes [SerializableAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.serializableattribute)
 
-### Constructors
+## Constructors
 
 ```cs
 public TagIsNotFoundInRequestException();
@@ -4037,7 +3562,7 @@ public TagIsNotFoundInRequestException(string faultMessage);
 public TagIsNotFoundInRequestException(string message, Exception innerException);
 ```
 
-## TagItemIsNotFoundInRequestException Class
+# TagItemIsNotFoundInRequestException Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -4050,7 +3575,7 @@ Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) 
 
 Attributes [SerializableAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.serializableattribute)
 
-### Constructors
+## Constructors
 
 ```cs
 public TagItemIsNotFoundInRequestException();
@@ -4058,7 +3583,7 @@ public TagItemIsNotFoundInRequestException(string faultMessage);
 public TagItemIsNotFoundInRequestException(string message, Exception innerException);
 ```
 
-## TagItemIsNotFoundInResponseException Class
+# TagItemIsNotFoundInResponseException Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -4071,7 +3596,7 @@ Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) 
 
 Attributes [SerializableAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.serializableattribute)
 
-### Constructors
+## Constructors
 
 ```cs
 public TagItemIsNotFoundInResponseException();
@@ -4079,7 +3604,7 @@ public TagItemIsNotFoundInResponseException(string faultMessage);
 public TagItemIsNotFoundInResponseException(string message, Exception innerException);
 ```
 
-## Tasks Class
+# Tasks Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -4090,7 +3615,7 @@ public class Tasks : Aras.Server.Core.CCProxy
 
 Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → CCProxy → Tasks
 
-## TokenTimeoutException Class
+# TokenTimeoutException Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -4103,7 +3628,7 @@ Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) 
 
 Attributes [SerializableAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.serializableattribute)
 
-### Constructors
+## Constructors
 
 ```cs
 public TokenTimeoutException();
@@ -4111,13 +3636,13 @@ public TokenTimeoutException(string message);
 public TokenTimeoutException(string message, Exception exception);
 ```
 
-### Properties
+## Properties
 
 ```cs
 public string Message { get; };
 ```
 
-## Transaction Class
+# Transaction Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -4128,7 +3653,7 @@ public class Transaction : Aras.Server.Core.CCProxy
 
 Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → CCProxy → Transaction
 
-### Methods
+## Methods
 
 ```cs
 public void TransactionExecutePostMethods();
@@ -4136,7 +3661,7 @@ public void TransactionSendPromoteEmails();
 public void TransactionSendWorkflowEmails();
 ```
 
-## Transformation Class
+# Transformation Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -4147,14 +3672,14 @@ public class Transformation : Aras.Server.Core.CCProxy
 
 Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → CCProxy → Transformation
 
-### Methods
+## Methods
 
 ```cs
 public string Substitution(string body, bool doEscape4Xml, string matchName, XmlElement xmlDom);
 public string SubstitutionStage1(ref string body);
 ```
 
-## UpdateCheckSettings Class
+# UpdateCheckSettings Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -4165,19 +3690,19 @@ public class UpdateCheckSettings
 
 Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → UpdateCheckSettings
 
-### Constructors
+## Constructors
 
 ```cs
 public UpdateCheckSettings();
 ```
 
-### Properties
+## Properties
 
 ```cs
 public int Interval { get; };
 ```
 
-## UpdateItemProxy Class
+# UpdateItemProxy Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -4188,13 +3713,13 @@ public class UpdateItemProxy : Aras.Server.Core.CCProxy
 
 Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → CCProxy → UpdateItemProxy
 
-### Methods
+## Methods
 
 ```cs
 public void UpdateItem(XmlDocument itemDom, XmlDocument responseDom);
 ```
 
-## UserInfo Class
+# UserInfo Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -4209,7 +3734,7 @@ Attributes [SerializableAttribute](https://docs.microsoft.com/en-us/dotnet/api/s
 
 Implements ICacheable
 
-### Properties
+## Properties
 
 ```cs
 public string Id { get; };
@@ -4217,13 +3742,13 @@ public string LoginName { get; };
 public bool LogOnEnabled { get; };
 ```
 
-### Methods
+## Methods
 
 ```cs
 public string[] GetGuidsItemDependsOn();
 ```
 
-## Utilities Class
+# Utilities Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -4234,7 +3759,7 @@ public class Utilities : Aras.Server.Core.CCProxy
 
 Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → CCProxy → Utilities
 
-### Methods
+## Methods
 
 ```cs
 public void ApplyAML(XmlDocument amlDom, XmlDocument passedResponseDom);
@@ -4267,7 +3792,7 @@ public void WriteDebug(string debugFile, string text);
 public void WriteLog(string logFile, string text);
 ```
 
-## Variables Class
+# Variables Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -4278,20 +3803,20 @@ public class Variables : Aras.Server.Core.CCProxy
 
 Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → CCProxy → Variables
 
-### Fields
+## Fields
 
 ```cs
 public const string CountLicensesVarId = @"240291675754464CB9E0288C17D8A02B";
 public const string CreatePrivateKeyVarId = @"83DECDA1E04E4505B28B17658AD1D934";
 ```
 
-### Properties
+## Properties
 
 ```cs
 public InnovatorDatabase InnDatabase { get; };
 ```
 
-### Methods
+## Methods
 
 ```cs
 public int GetActiveUsersCount(IInnovatorDatabase innovatorDatabase);
@@ -4305,7 +3830,7 @@ public string GetUserID();
 public string GetUserIPAddr();
 ```
 
-## VersionInfoContentException Class
+# VersionInfoContentException Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -4318,7 +3843,7 @@ Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) 
 
 Attributes [SerializableAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.serializableattribute)
 
-### Constructors
+## Constructors
 
 ```cs
 public VersionInfoContentException();
@@ -4326,7 +3851,7 @@ public VersionInfoContentException(string faultMessage);
 public VersionInfoContentException(string message, Exception innerException);
 ```
 
-## Workflow Class
+# Workflow Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -4339,7 +3864,7 @@ Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) 
 
 Attributes [SuppressMessageAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.diagnostics.codeanalysis.suppressmessageattribute)
 
-### Methods
+## Methods
 
 ```cs
 public void BuildProcessReport(XmlDocument itemDom, XmlDocument responseDom);
@@ -4355,7 +3880,7 @@ public void StartWorkflow(ref XmlDocument itemDom, ref XmlDocument responseDom);
 public void ValidateWorkflowMap(ref XmlDocument itemDom, ref XmlDocument responseDom);
 ```
 
-## WrongCacheRegistrationException Class
+# WrongCacheRegistrationException Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -4368,7 +3893,7 @@ Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) 
 
 Attributes [SerializableAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.serializableattribute)
 
-### Constructors
+## Constructors
 
 ```cs
 public WrongCacheRegistrationException();
@@ -4376,7 +3901,7 @@ public WrongCacheRegistrationException(string message);
 public WrongCacheRegistrationException(string message, Exception ex);
 ```
 
-## WrongTokenFormatException Class
+# WrongTokenFormatException Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -4389,7 +3914,7 @@ Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) 
 
 Attributes [SerializableAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.serializableattribute)
 
-### Constructors
+## Constructors
 
 ```cs
 public WrongTokenFormatException();
@@ -4397,13 +3922,13 @@ public WrongTokenFormatException(string message);
 public WrongTokenFormatException(string message, Exception exception);
 ```
 
-### Properties
+## Properties
 
 ```cs
 public string Message { get; };
 ```
 
-## XML Class
+# XML Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -4416,7 +3941,7 @@ Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) 
 
 Attributes [SuppressMessageAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.diagnostics.codeanalysis.suppressmessageattribute)
 
-### Methods
+## Methods
 
 ```cs
 public static XmlDocument CreateNewXMLDocument();
@@ -4441,7 +3966,7 @@ public void SetResult(ref XmlDocument xmlDom, ref string resultText);
 public string WrapInEnvelope(string xmlToWrap);
 ```
 
-## XmlProxy Class
+# XmlProxy Class
 
 - Namespace: Aras.Server.Core
 - Assemblies: Aras.Server.Core
@@ -4452,7 +3977,7 @@ public class XmlProxy : Aras.Server.Core.XML
 
 Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → CCProxy → XML → XmlProxy
 
-### Methods
+## Methods
 
 ```cs
 public XmlElement CreateItemProperty(XmlElement node, string element);
@@ -4474,2940 +3999,4 @@ public void SetErrorMessage(XmlDocument xmlDom, long faultCode, string detail, s
 public void SetItemProperty(ref XmlElement node, ref string element, ref string value);
 public void SetNodeElement(ref XmlElement node, ref string element, ref string value);
 public void SetNodeElementAttribute(ref XmlElement node, ref string element, ref string attribute, ref string value);
-```
-
-# Aras.Server.Core.AccessControl
-
-## EnvironmentAttribute Class
-
-- Namespace: Aras.Server.Core.AccessControl
-- Assemblies: Aras.Server.Core
-
-```cs
-public class EnvironmentAttribute
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → EnvironmentAttribute
-
-### Properties
-
-```cs
-public Type DotNetType { get; };
-public string Name { get; };
-```
-
-### Methods
-
-```cs
-public void SetValue(object value);
-```
-
-## EnvironmentAttributeEvaluationException Class
-
-- Namespace: Aras.Server.Core.AccessControl
-- Assemblies: Aras.Server.Core
-
-```cs
-public class EnvironmentAttributeEvaluationException : System.Exception
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → [Exception](https://docs.microsoft.com/en-us/dotnet/api/system.exception) → EnvironmentAttributeEvaluationException
-
-Attributes [SerializableAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.serializableattribute)
-
-### Constructors
-
-```cs
-public EnvironmentAttributeEvaluationException();
-public EnvironmentAttributeEvaluationException(string message);
-public EnvironmentAttributeEvaluationException(string message, Exception innerException);
-```
-
-### Properties
-
-```cs
-public string EnvironmentAttributeName { get; };
-```
-
-### Methods
-
-```cs
-public void GetObjectData(SerializationInfo info, StreamingContext context);
-```
-
-## EnvironmentAttributeExecutionContext Class
-
-- Namespace: Aras.Server.Core.AccessControl
-- Assemblies: Aras.Server.Core
-
-```cs
-public class EnvironmentAttributeExecutionContext
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → EnvironmentAttributeExecutionContext
-
-### Constructors
-
-```cs
-public EnvironmentAttributeExecutionContext();
-```
-
-## IEnvironmentAttributeMethod Interface
-
-- Namespace: Aras.Server.Core.AccessControl
-- Assemblies: Aras.Server.Core
-
-```cs
-public interface IEnvironmentAttributeMethod
-```
-
-### Methods
-
-```cs
-public void Execute(EnvironmentAttribute attribute, EnvironmentAttributeExecutionContext context);
-```
-
-## InvalidEnvironmentAttributeTypeException Class
-
-- Namespace: Aras.Server.Core.AccessControl
-- Assemblies: Aras.Server.Core
-
-```cs
-public class InvalidEnvironmentAttributeTypeException : System.Exception
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → [Exception](https://docs.microsoft.com/en-us/dotnet/api/system.exception) → InvalidEnvironmentAttributeTypeException
-
-Attributes [SerializableAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.serializableattribute)
-
-### Constructors
-
-```cs
-public InvalidEnvironmentAttributeTypeException();
-public InvalidEnvironmentAttributeTypeException(string message);
-public InvalidEnvironmentAttributeTypeException(string message, Exception innerException);
-```
-
-# Aras.Server.Core.AccessControl.Mandatory
-
-## IEnvironmentAttributeModule Interface
-
-- Namespace: Aras.Server.Core.AccessControl.Mandatory
-- Assemblies: Aras.Server.Core
-
-```cs
-public interface IEnvironmentAttributeModule
-```
-
-### Methods
-
-```cs
-public string SerializeEvaluatedEnvironmentAttributes();
-```
-
-# Aras.Server.Core.Configurator
-
-## Constant\<T> Class
-
-- Namespace: Aras.Server.Core.Configurator
-- Assemblies: Aras.Server.Core
-
-```cs
-public class Constant<T>
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → Constant\<T>
-
-### Constructors
-
-```cs
-public Constant<T>();
-public Constant<T>(T value);
-```
-
-### Properties
-
-```cs
-public T Value { get; set; };
-public Type ValueType { get; };
-```
-
-## DataType Enum
-
-- Namespace: Aras.Server.Core.Configurator
-- Assemblies: Aras.Server.Core
-
-```cs
-public enum DataType
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → [ValueType](https://docs.microsoft.com/en-us/dotnet/api/system.valuetype) → [Enum](https://docs.microsoft.com/en-us/dotnet/api/system.enum) → DataType
-
-### Fields
-
-```cs
-{
-  String = 0,
-  Int = 1,
-  DateTime = 2,
-}
-```
-
-## Enum Class
-
-- Namespace: Aras.Server.Core.Configurator
-- Assemblies: Aras.Server.Core
-
-```cs
-public class Enum
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → Enum
-
-Attributes [SuppressMessageAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.diagnostics.codeanalysis.suppressmessageattribute), [SuppressMessageAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.diagnostics.codeanalysis.suppressmessageattribute)
-
-### Constructors
-
-```cs
-public Enum(Nullable<DataType> dataType);
-```
-
-### Properties
-
-```cs
-public Nullable<DataType> DataType { get; };
-public string Id { get; set; };
-public string Name { get; set; };
-public IEnumerable<INamedConstant> NamedConstantList { get; };
-```
-
-### Methods
-
-```cs
-public Enum AddNamedConstant(INamedConstant namedConstant);
-public Enum AddNamedConstant(string id, string name, T value);
-public INamedConstant FindNamedConstantById(string namedConstantId);
-```
-
-## ExpressionBase Class
-
-- Namespace: Aras.Server.Core.Configurator
-- Assemblies: Aras.Server.Core
-
-```cs
-public abstract class ExpressionBase
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → ExpressionBase
-
-### Properties
-
-```cs
-public ExpressionType ExpressionType { get; };
-public ObservableList<ExpressionBase> InnerExpressions { get; };
-```
-
-## ExpressionCombinator Class
-
-- Namespace: Aras.Server.Core.Configurator
-- Assemblies: Aras.Server.Core
-
-```cs
-public abstract class ExpressionCombinator
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → ExpressionCombinator
-
-Attributes [ExtensionAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.runtime.compilerservices.extensionattribute)
-
-### Methods
-
-```cs
-public static IEnumerable<IEnumerable`1> GetCombinations(IEnumerable<IEnumerable`1> sequences);
-```
-
-## ExpressionConverter Class
-
-- Namespace: Aras.Server.Core.Configurator
-- Assemblies: Aras.Server.Core
-
-```cs
-public class ExpressionConverter
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → ExpressionConverter
-
-### Constructors
-
-```cs
-public ExpressionConverter();
-```
-
-### Properties
-
-```cs
-public ExpressionConverter Instance { get; };
-```
-
-### Methods
-
-```cs
-public ExpressionBase FromXml(XmlNode expressionNode);
-public XmlElement ToXml(ExpressionBase expression);
-```
-
-## ExpressionLogical Class
-
-- Namespace: Aras.Server.Core.Configurator
-- Assemblies: Aras.Server.Core
-
-```cs
-public class ExpressionLogical : Aras.Server.Core.Configurator.ExpressionBase
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → ExpressionBase → ExpressionLogical
-
-### Constructors
-
-```cs
-public ExpressionLogical(ExpressionType expressionType);
-```
-
-### Properties
-
-```cs
-public List<ExpressionTerm> InnerTerms { get; };
-```
-
-## ExpressionSortComparer Class
-
-- Namespace: Aras.Server.Core.Configurator
-- Assemblies: Aras.Server.Core
-
-```cs
-public class ExpressionSortComparer : System.Collections.Generic.IComparer<ExpressionBase>
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → ExpressionSortComparer
-
-Implements [IComparer\<ExpressionBase>](https://docs.microsoft.com/en-us/dotnet/api/system.collections.generic.icomparer-1)
-
-### Constructors
-
-```cs
-public ExpressionSortComparer();
-```
-
-### Methods
-
-```cs
-public int Compare(ExpressionBase x, ExpressionBase y);
-```
-
-## ExpressionTerm Class
-
-- Namespace: Aras.Server.Core.Configurator
-- Assemblies: Aras.Server.Core
-
-```cs
-public class ExpressionTerm : Aras.Server.Core.Configurator.ExpressionBase, System.IEquatable<ExpressionTerm>, Aras.Server.Core.Configurator.ITerm
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → ExpressionBase → ExpressionTerm
-
-Implements [IEquatable\<ExpressionTerm>](https://docs.microsoft.com/en-us/dotnet/api/system.iequatable-1), ITerm
-
-### Constructors
-
-```cs
-public ExpressionTerm(TermOperator operator, ITermOperand operandLeft, ITermOperand operandRight);
-```
-
-### Properties
-
-```cs
-public ExpressionType ExpressionType { get; };
-public ITermOperand OperandLeft { get; };
-public ITermOperand OperandRight { get; };
-public TermOperator Operator { get; };
-```
-
-### Methods
-
-```cs
-public bool Equals(object obj);
-public bool Equals(ExpressionTerm other);
-public int GetHashCode();
-```
-
-## ExpressionTermFlyweightFactory Class
-
-- Namespace: Aras.Server.Core.Configurator
-- Assemblies: Aras.Server.Core
-
-```cs
-public class ExpressionTermFlyweightFactory : Aras.Server.Core.Configurator.TermFlyweightFactory, Aras.Server.Core.Configurator.IExpressionTermFlyweightFactory
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → TermFlyweightFactory → ExpressionTermFlyweightFactory
-
-Implements IExpressionTermFlyweightFactory
-
-### Properties
-
-```cs
-public IExpressionTermFlyweightFactory Instance { get; };
-```
-
-### Methods
-
-```cs
-public ExpressionTerm GetExpressionTerm(TermOperator termOperator, ITermOperand operandLeft, ITermOperand operandRight);
-```
-
-## ExpressionToStringNotationConverter Class
-
-- Namespace: Aras.Server.Core.Configurator
-- Assemblies: Aras.Server.Core
-
-```cs
-public class ExpressionToStringNotationConverter : Aras.Server.Core.Configurator.IStringNotationConverter
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → ExpressionToStringNotationConverter
-
-Implements IStringNotationConverter
-
-### Constructors
-
-```cs
-public ExpressionToStringNotationConverter(IEnumerable<Variable> variablesContainer);
-```
-
-### Methods
-
-```cs
-public string ConvertExpressionToStringNotation(ExpressionBase expression);
-```
-
-## ExpressionType Enum
-
-- Namespace: Aras.Server.Core.Configurator
-- Assemblies: Aras.Server.Core
-
-```cs
-public enum ExpressionType
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → [ValueType](https://docs.microsoft.com/en-us/dotnet/api/system.valuetype) → [Enum](https://docs.microsoft.com/en-us/dotnet/api/system.enum) → ExpressionType
-
-### Fields
-
-```cs
-{
-  AND = 0,
-  OR = 1,
-  NOT = 2,
-  IMPLICATION = 3,
-  Term = 4,
-  ExactlyOne = 5,
-  AtLeastOne = 6,
-  AtMostOne = 7,
-}
-```
-
-## ExpressionTypeParse Class
-
-- Namespace: Aras.Server.Core.Configurator
-- Assemblies: Aras.Server.Core
-
-```cs
-public abstract class ExpressionTypeParse
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → ExpressionTypeParse
-
-### Methods
-
-```cs
-public static bool TryParseNodeToExpressionType(string nodeName, bool ignoreCase, out ExpressionType expressionType);
-```
-
-## GetScopeStructureOutputBase Class
-
-- Namespace: Aras.Server.Core.Configurator
-- Assemblies: Aras.Server.Core
-
-```cs
-public class GetScopeStructureOutputBase
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → GetScopeStructureOutputBase
-
-### Constructors
-
-```cs
-public GetScopeStructureOutputBase(IServerConnection iomConnection);
-```
-
-### Properties
-
-```cs
-public IServerConnection IomConnection { get; };
-```
-
-### Methods
-
-```cs
-public void ExtendNamedConstant(Item namedConstantItem);
-public void ExtendRule(Item ruleItem);
-public void ExtendScope(Item scopeItem);
-public void ExtendVariable(Item variableItem);
-public void Init(XmlElement requestItem, Scope scope);
-```
-
-## IExpressionTermFlyweightFactory Interface
-
-- Namespace: Aras.Server.Core.Configurator
-- Assemblies: Aras.Server.Core
-
-```cs
-public interface IExpressionTermFlyweightFactory : Aras.Server.Core.Configurator.ITermFlyweightFactory
-```
-
-Implements ITermFlyweightFactory
-
-### Methods
-
-```cs
-public ExpressionTerm GetExpressionTerm(TermOperator termOperator, ITermOperand operandLeft, ITermOperand operandRight);
-```
-
-## INamedConstant Interface
-
-- Namespace: Aras.Server.Core.Configurator
-- Assemblies: Aras.Server.Core
-
-```cs
-public interface INamedConstant
-```
-
-### Properties
-
-```cs
-public string Id { get; set; };
-public string Name { get; set; };
-public Type ValueType { get; };
-```
-
-### Methods
-
-```cs
-public object GetValue();
-public void SetValue(object value);
-```
-
-## IStringNotationConverter Interface
-
-- Namespace: Aras.Server.Core.Configurator
-- Assemblies: Aras.Server.Core
-
-```cs
-public interface IStringNotationConverter
-```
-
-### Methods
-
-```cs
-public string ConvertExpressionToStringNotation(ExpressionBase expression);
-```
-
-## ITerm Interface
-
-- Namespace: Aras.Server.Core.Configurator
-- Assemblies: Aras.Server.Core
-
-```cs
-public interface ITerm
-```
-
-### Properties
-
-```cs
-public ITermOperand OperandLeft { get; };
-public ITermOperand OperandRight { get; };
-public TermOperator Operator { get; };
-```
-
-## ITermFlyweightFactory Interface
-
-- Namespace: Aras.Server.Core.Configurator
-- Assemblies: Aras.Server.Core
-
-```cs
-public interface ITermFlyweightFactory
-```
-
-### Properties
-
-```cs
-public int Count { get; };
-public IEnumerable<ITerm> TermEntities { get; };
-```
-
-### Methods
-
-```cs
-public void Clear();
-public ITerm GetTerm(TermOperator termOperator, ITermOperand operandLeft, ITermOperand operandRight);
-public bool RemoveTerm(ITerm term);
-public bool RemoveTerm(TermOperator termOperator, ITermOperand operandLeft, ITermOperand operandRight);
-```
-
-## ITermOperand Interface
-
-- Namespace: Aras.Server.Core.Configurator
-- Assemblies: Aras.Server.Core
-
-```cs
-public interface ITermOperand : System.IEquatable<ITermOperand>
-```
-
-Implements [IEquatable\<ITermOperand>](https://docs.microsoft.com/en-us/dotnet/api/system.iequatable-1)
-
-### Properties
-
-```cs
-public TermOperandType OperandType { get; };
-```
-
-### Methods
-
-```cs
-public string GetId();
-public object GetValue();
-```
-
-## NamedConstant\<T> Class
-
-- Namespace: Aras.Server.Core.Configurator
-- Assemblies: Aras.Server.Core
-
-```cs
-public class NamedConstant<T> : Aras.Server.Core.Configurator.Constant<T>, Aras.Server.Core.Configurator.INamedConstant
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → Constant\<T> → NamedConstant\<T>
-
-Implements INamedConstant
-
-### Constructors
-
-```cs
-public NamedConstant<T>(string id, string name);
-```
-
-### Properties
-
-```cs
-public string Id { get; set; };
-public string Name { get; set; };
-```
-
-### Methods
-
-```cs
-public object GetValue();
-public void SetValue(object value);
-```
-
-## ObservableList\<T> Class
-
-- Namespace: Aras.Server.Core.Configurator
-- Assemblies: Aras.Server.Core
-
-```cs
-public class ObservableList<T> : System.Collections.Generic.List<T>, System.Collections.Specialized.INotifyCollectionChanged
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → [List\<T>](https://docs.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1) → ObservableList\<T>
-
-Attributes [SuppressMessageAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.diagnostics.codeanalysis.suppressmessageattribute)
-
-Implements [INotifyCollectionChanged](https://docs.microsoft.com/en-us/dotnet/api/system.collections.specialized.inotifycollectionchanged)
-
-### Constructors
-
-```cs
-public ObservableList<T>();
-public ObservableList<T>(int capacity);
-public ObservableList<T>(IEnumerable<T> collection);
-```
-
-### Events
-
-```cs
-public event NotifyCollectionChangedEventHandler CollectionChanged;
-```
-
-### Properties
-
-```cs
-public T this[int index] { get; set; };
-```
-
-### Methods
-
-```cs
-public void Add(T item);
-public void AddRange(IEnumerable<T> collection);
-public void Clear();
-public void Insert(int index, T item);
-public void InsertRange(int index, IEnumerable<T> collection);
-public bool Remove(T item);
-public int RemoveAll(Predicate<T> match);
-public void RemoveAt(int index);
-public void RemoveRange(int index, int count);
-```
-
-## Rule Class
-
-- Namespace: Aras.Server.Core.Configurator
-- Assemblies: Aras.Server.Core
-
-```cs
-public class Rule
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → Rule
-
-### Constructors
-
-```cs
-public Rule();
-```
-
-### Properties
-
-```cs
-public ExpressionBase Definition { get; set; };
-public string Id { get; set; };
-public string Name { get; set; };
-```
-
-## Scope Class
-
-- Namespace: Aras.Server.Core.Configurator
-- Assemblies: Aras.Server.Core
-
-```cs
-public class Scope
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → Scope
-
-### Constructors
-
-```cs
-public Scope();
-```
-
-### Properties
-
-```cs
-public string Id { get; set; };
-public string Name { get; set; };
-public IList<Rule> RuleList { get; };
-public IList<Variable> VariableList { get; };
-```
-
-## ScopeBuilderBase Class
-
-- Namespace: Aras.Server.Core.Configurator
-- Assemblies: Aras.Server.Core
-
-```cs
-public abstract class ScopeBuilderBase
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → ScopeBuilderBase
-
-### Properties
-
-```cs
-public IServerConnection IomConnection { get; };
-public Item ScopeItem { get; set; };
-```
-
-### Methods
-
-```cs
-public abstract Scope BuildScope();
-public abstract ArrayList GetCustomKey();
-public abstract string[] GetGuidsItemDependsOn();
-public abstract List<String> GetItemTypeNamesItemDependsOn();
-public void Init(Item scopeItem, IServerConnection iomConnection);
-```
-
-## TermFlyweightFactory Class
-
-- Namespace: Aras.Server.Core.Configurator
-- Assemblies: Aras.Server.Core
-
-```cs
-public class TermFlyweightFactory : Aras.Server.Core.Configurator.ITermFlyweightFactory
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → TermFlyweightFactory
-
-Implements ITermFlyweightFactory
-
-### Properties
-
-```cs
-public int Count { get; };
-public IEnumerable<ITerm> TermEntities { get; };
-```
-
-### Methods
-
-```cs
-public void Clear();
-public ITerm GetTerm(TermOperator termOperator, ITermOperand operandLeft, ITermOperand operandRight);
-public bool RemoveTerm(ITerm term);
-public bool RemoveTerm(TermOperator termOperator, ITermOperand operandLeft, ITermOperand operandRight);
-```
-
-## TermOperandConstant\<T> Class
-
-- Namespace: Aras.Server.Core.Configurator
-- Assemblies: Aras.Server.Core
-
-```cs
-public class TermOperandConstant<T> : Aras.Server.Core.Configurator.ITermOperand
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → TermOperandConstant\<T>
-
-Implements ITermOperand
-
-### Constructors
-
-```cs
-public TermOperandConstant<T>(Constant<T> constant);
-```
-
-### Properties
-
-```cs
-public TermOperandType OperandType { get; };
-```
-
-### Methods
-
-```cs
-public bool Equals(ITermOperand other);
-public int GetHashCode();
-public string GetId();
-public object GetValue();
-```
-
-## TermOperandNamedConstant Class
-
-- Namespace: Aras.Server.Core.Configurator
-- Assemblies: Aras.Server.Core
-
-```cs
-public class TermOperandNamedConstant : Aras.Server.Core.Configurator.ITermOperand
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → TermOperandNamedConstant
-
-Implements ITermOperand
-
-### Constructors
-
-```cs
-public TermOperandNamedConstant(string namedConstantId);
-```
-
-### Properties
-
-```cs
-public TermOperandType OperandType { get; };
-```
-
-### Methods
-
-```cs
-public bool Equals(ITermOperand other);
-public int GetHashCode();
-public string GetId();
-public object GetValue();
-```
-
-## TermOperandType Enum
-
-- Namespace: Aras.Server.Core.Configurator
-- Assemblies: Aras.Server.Core
-
-```cs
-public enum TermOperandType
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → [ValueType](https://docs.microsoft.com/en-us/dotnet/api/system.valuetype) → [Enum](https://docs.microsoft.com/en-us/dotnet/api/system.enum) → TermOperandType
-
-Attributes [SuppressMessageAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.diagnostics.codeanalysis.suppressmessageattribute), [SuppressMessageAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.diagnostics.codeanalysis.suppressmessageattribute), [FlagsAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.flagsattribute)
-
-### Fields
-
-```cs
-{
-  Constant = 1,
-  NamedConstant = 2,
-  Variable = 4,
-}
-```
-
-## TermOperandVariable Class
-
-- Namespace: Aras.Server.Core.Configurator
-- Assemblies: Aras.Server.Core
-
-```cs
-public class TermOperandVariable : Aras.Server.Core.Configurator.ITermOperand
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → TermOperandVariable
-
-Implements ITermOperand
-
-### Constructors
-
-```cs
-public TermOperandVariable(string variableId);
-```
-
-### Properties
-
-```cs
-public TermOperandType OperandType { get; };
-```
-
-### Methods
-
-```cs
-public bool Equals(ITermOperand other);
-public int GetHashCode();
-public string GetId();
-public object GetValue();
-```
-
-## TermOperator Enum
-
-- Namespace: Aras.Server.Core.Configurator
-- Assemblies: Aras.Server.Core
-
-```cs
-public enum TermOperator
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → [ValueType](https://docs.microsoft.com/en-us/dotnet/api/system.valuetype) → [Enum](https://docs.microsoft.com/en-us/dotnet/api/system.enum) → TermOperator
-
-Attributes [SuppressMessageAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.diagnostics.codeanalysis.suppressmessageattribute), [SuppressMessageAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.diagnostics.codeanalysis.suppressmessageattribute), [FlagsAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.flagsattribute)
-
-### Fields
-
-```cs
-{
-  Equal = 1,
-  GreaterThanOrEqual = 2,
-  LessThanOrEqual = 4,
-}
-```
-
-## Variable Class
-
-- Namespace: Aras.Server.Core.Configurator
-- Assemblies: Aras.Server.Core
-
-```cs
-public class Variable
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → Variable
-
-### Constructors
-
-```cs
-public Variable(Nullable<DataType> dataType);
-```
-
-### Properties
-
-```cs
-public Nullable<DataType> DataType { get; };
-public Enum Enum { get; set; };
-public string Id { get; set; };
-public string Name { get; set; };
-```
-
-# Aras.Server.Core.EnterpriseSearch
-
-## DiscoveryPathParsingException Class
-
-- Namespace: Aras.Server.Core.EnterpriseSearch
-- Assemblies: Aras.Server.Core
-
-```cs
-public class DiscoveryPathParsingException : System.Exception
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → [Exception](https://docs.microsoft.com/en-us/dotnet/api/system.exception) → DiscoveryPathParsingException
-
-Attributes [SerializableAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.serializableattribute)
-
-### Constructors
-
-```cs
-public DiscoveryPathParsingException();
-public DiscoveryPathParsingException(string message);
-public DiscoveryPathParsingException(string message, Exception ex);
-```
-
-## InconsistentEsConfigException Class
-
-- Namespace: Aras.Server.Core.EnterpriseSearch
-- Assemblies: Aras.Server.Core
-
-```cs
-public class InconsistentEsConfigException : System.Exception
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → [Exception](https://docs.microsoft.com/en-us/dotnet/api/system.exception) → InconsistentEsConfigException
-
-Attributes [SerializableAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.serializableattribute)
-
-### Constructors
-
-```cs
-public InconsistentEsConfigException();
-public InconsistentEsConfigException(string message);
-public InconsistentEsConfigException(string message, Exception ex);
-```
-
-# Aras.Server.Core.GraphNavigation
-
-## KeyGetterBase Class
-
-- Namespace: Aras.Server.Core.GraphNavigation
-- Assemblies: Aras.Server.Core
-
-```cs
-public abstract class KeyGetterBase
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → KeyGetterBase
-
-### Methods
-
-```cs
-public abstract IDictionary<String, String> GetKey(IList<Item> items);
-```
-
-## NodePropertiesGetterBase Class
-
-- Namespace: Aras.Server.Core.GraphNavigation
-- Assemblies: Aras.Server.Core
-
-```cs
-public abstract class NodePropertiesGetterBase
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → NodePropertiesGetterBase
-
-### Methods
-
-```cs
-public abstract IDictionary<String, String> GetPropertyValues(IList<Item> items, IReadOnlyList<TypeProperty> properties, ItemTypeInfo itemType);
-```
-
-## PropertyGetterBase Class
-
-- Namespace: Aras.Server.Core.GraphNavigation
-- Assemblies: Aras.Server.Core
-
-```cs
-public abstract class PropertyGetterBase
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → PropertyGetterBase
-
-### Methods
-
-```cs
-public static string GetItemIcon(Item item, ItemTypeInfo itemType);
-public static string GetItemTypeName(Item item, ItemTypeInfo itemType);
-public static string GetTypeOrAlias(Item item);
-public abstract string GetValue(IList<Item> items, string propertyName, string valueTemplate, ItemTypeInfo itemType);
-```
-
-## TypeProperty Class
-
-- Namespace: Aras.Server.Core.GraphNavigation
-- Assemblies: Aras.Server.Core
-
-```cs
-public class TypeProperty
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → TypeProperty
-
-### Properties
-
-```cs
-public string Name { get; };
-public string ValueBuilderMethodId { get; };
-public string ValueTemplate { get; };
-```
-
-### Methods
-
-```cs
-public IList<String> GetListOfBoundItemsProperties();
-public string GetValue(IList<Item> items, ItemTypeInfo itemType);
-```
-
-# Aras.Server.Core.ObjectModel.ExceptionTypes
-
-## BaseItemObjectException Class
-
-- Namespace: Aras.Server.Core.ObjectModel.ExceptionTypes
-- Assemblies: Aras.Server.Core
-
-```cs
-public class BaseItemObjectException : System.Exception
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → [Exception](https://docs.microsoft.com/en-us/dotnet/api/system.exception) → BaseItemObjectException
-
-Attributes [SerializableAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.serializableattribute)
-
-### Constructors
-
-```cs
-public BaseItemObjectException();
-public BaseItemObjectException(string message);
-public BaseItemObjectException(string message, Exception exception);
-```
-
-## InvalidExpressionException Class
-
-- Namespace: Aras.Server.Core.ObjectModel.ExceptionTypes
-- Assemblies: Aras.Server.Core
-
-```cs
-public class InvalidExpressionException : Aras.Server.Core.ObjectModel.ExceptionTypes.BaseItemObjectException
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → [Exception](https://docs.microsoft.com/en-us/dotnet/api/system.exception) → BaseItemObjectException → InvalidExpressionException
-
-Attributes [SerializableAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.serializableattribute)
-
-### Constructors
-
-```cs
-public InvalidExpressionException();
-public InvalidExpressionException(string message);
-public InvalidExpressionException(string message, Exception exception);
-```
-
-## PropertyAlreadyExistsException Class
-
-- Namespace: Aras.Server.Core.ObjectModel.ExceptionTypes
-- Assemblies: Aras.Server.Core
-
-```cs
-public class PropertyAlreadyExistsException : Aras.Server.Core.ObjectModel.ExceptionTypes.BaseItemObjectException
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → [Exception](https://docs.microsoft.com/en-us/dotnet/api/system.exception) → BaseItemObjectException → PropertyAlreadyExistsException
-
-Attributes [SerializableAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.serializableattribute)
-
-### Constructors
-
-```cs
-public PropertyAlreadyExistsException();
-public PropertyAlreadyExistsException(string message);
-public PropertyAlreadyExistsException(string message, Exception exception);
-```
-
-## PropertyIsNotNullableException Class
-
-- Namespace: Aras.Server.Core.ObjectModel.ExceptionTypes
-- Assemblies: Aras.Server.Core
-
-```cs
-public class PropertyIsNotNullableException : Aras.Server.Core.ObjectModel.ExceptionTypes.BaseItemObjectException
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → [Exception](https://docs.microsoft.com/en-us/dotnet/api/system.exception) → BaseItemObjectException → PropertyIsNotNullableException
-
-Attributes [SerializableAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.serializableattribute)
-
-### Constructors
-
-```cs
-public PropertyIsNotNullableException();
-public PropertyIsNotNullableException(string message);
-public PropertyIsNotNullableException(string message, Exception exception);
-```
-
-## PropertyIsUnknownException Class
-
-- Namespace: Aras.Server.Core.ObjectModel.ExceptionTypes
-- Assemblies: Aras.Server.Core
-
-```cs
-public class PropertyIsUnknownException : Aras.Server.Core.ObjectModel.ExceptionTypes.BaseItemObjectException
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → [Exception](https://docs.microsoft.com/en-us/dotnet/api/system.exception) → BaseItemObjectException → PropertyIsUnknownException
-
-Attributes [SerializableAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.serializableattribute)
-
-### Constructors
-
-```cs
-public PropertyIsUnknownException();
-public PropertyIsUnknownException(string message);
-public PropertyIsUnknownException(string message, Exception exception);
-```
-
-# Aras.Server.FileExchange
-
-## FileExchangeServiceFactory Class
-
-- Namespace: Aras.Server.FileExchange
-- Assemblies: Aras.Server.Core
-
-```cs
-public class FileExchangeServiceFactory
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → FileExchangeServiceFactory
-
-### Methods
-
-```cs
-public IFileExchangeService CreateExchangeService(string featureName);
-```
-
-## FileExchangeServiceProvider Enum
-
-- Namespace: Aras.Server.FileExchange
-- Assemblies: Aras.Server.Core
-
-```cs
-public enum FileExchangeServiceProvider
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → [ValueType](https://docs.microsoft.com/en-us/dotnet/api/system.valuetype) → [Enum](https://docs.microsoft.com/en-us/dotnet/api/system.enum) → FileExchangeServiceProvider
-
-### Fields
-
-```cs
-{
-  SameService = 0,
-}
-```
-
-# Aras.Server.Licensing
-
-## FeatureHasNoLicensesException Class
-
-- Namespace: Aras.Server.Licensing
-- Assemblies: Aras.Server.Core
-
-```cs
-public class FeatureHasNoLicensesException : Aras.Server.Core.InnovatorServerException
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → [Exception](https://docs.microsoft.com/en-us/dotnet/api/system.exception) → InnovatorServerException → FeatureHasNoLicensesException
-
-Attributes [SerializableAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.serializableattribute)
-
-### Constructors
-
-```cs
-public FeatureHasNoLicensesException();
-public FeatureHasNoLicensesException(string faultMessage);
-public FeatureHasNoLicensesException(string message, Exception innerException);
-```
-
-## FeatureLicenseDecryptException Class
-
-- Namespace: Aras.Server.Licensing
-- Assemblies: Aras.Server.Core
-
-```cs
-public class FeatureLicenseDecryptException : Aras.Server.Core.InnovatorServerException
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → [Exception](https://docs.microsoft.com/en-us/dotnet/api/system.exception) → InnovatorServerException → FeatureLicenseDecryptException
-
-Attributes [SerializableAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.serializableattribute)
-
-### Constructors
-
-```cs
-public FeatureLicenseDecryptException();
-public FeatureLicenseDecryptException(string faultString);
-public FeatureLicenseDecryptException(string message, Exception innerException);
-```
-
-## FeatureLicenseIsNotUniqueException Class
-
-- Namespace: Aras.Server.Licensing
-- Assemblies: Aras.Server.Core
-
-```cs
-public class FeatureLicenseIsNotUniqueException : Aras.Server.Core.InnovatorServerException
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → [Exception](https://docs.microsoft.com/en-us/dotnet/api/system.exception) → InnovatorServerException → FeatureLicenseIsNotUniqueException
-
-Attributes [SerializableAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.serializableattribute)
-
-### Constructors
-
-```cs
-public FeatureLicenseIsNotUniqueException();
-public FeatureLicenseIsNotUniqueException(string faultMessage);
-public FeatureLicenseIsNotUniqueException(string message, Exception innerException);
-```
-
-## FeatureLicenseValidationException Class
-
-- Namespace: Aras.Server.Licensing
-- Assemblies: Aras.Server.Core
-
-```cs
-public class FeatureLicenseValidationException : Aras.Server.Core.InnovatorServerException
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → [Exception](https://docs.microsoft.com/en-us/dotnet/api/system.exception) → InnovatorServerException → FeatureLicenseValidationException
-
-Attributes [SerializableAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.serializableattribute)
-
-### Constructors
-
-```cs
-public FeatureLicenseValidationException();
-public FeatureLicenseValidationException(string message);
-public FeatureLicenseValidationException(string message, Exception innerException);
-```
-
-## FeatureLicenseVerificationException Class
-
-- Namespace: Aras.Server.Licensing
-- Assemblies: Aras.Server.Core
-
-```cs
-public class FeatureLicenseVerificationException : Aras.Server.Core.InnovatorServerException
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → [Exception](https://docs.microsoft.com/en-us/dotnet/api/system.exception) → InnovatorServerException → FeatureLicenseVerificationException
-
-Attributes [SerializableAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.serializableattribute)
-
-### Constructors
-
-```cs
-public FeatureLicenseVerificationException();
-public FeatureLicenseVerificationException(string faultMessage);
-public FeatureLicenseVerificationException(string message, Exception innerException);
-```
-
-## FeatureNotFoundException Class
-
-- Namespace: Aras.Server.Licensing
-- Assemblies: Aras.Server.Core
-
-```cs
-public class FeatureNotFoundException : Aras.Server.Core.InnovatorServerException
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → [Exception](https://docs.microsoft.com/en-us/dotnet/api/system.exception) → InnovatorServerException → FeatureNotFoundException
-
-Attributes [SerializableAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.serializableattribute)
-
-### Constructors
-
-```cs
-public FeatureNotFoundException();
-public FeatureNotFoundException(string faultMessage);
-public FeatureNotFoundException(string message, Exception innerException);
-```
-
-## FeatureTreeDecryptException Class
-
-- Namespace: Aras.Server.Licensing
-- Assemblies: Aras.Server.Core
-
-```cs
-public class FeatureTreeDecryptException : Aras.Server.Core.InnovatorServerException
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → [Exception](https://docs.microsoft.com/en-us/dotnet/api/system.exception) → InnovatorServerException → FeatureTreeDecryptException
-
-Attributes [SerializableAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.serializableattribute)
-
-### Constructors
-
-```cs
-public FeatureTreeDecryptException();
-public FeatureTreeDecryptException(string faultMessage);
-public FeatureTreeDecryptException(string message, Exception innerException);
-```
-
-## LicenseWasNotConsumedException Class
-
-- Namespace: Aras.Server.Licensing
-- Assemblies: Aras.Server.Core
-
-```cs
-public class LicenseWasNotConsumedException : Aras.Server.Core.InnovatorServerException
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → [Exception](https://docs.microsoft.com/en-us/dotnet/api/system.exception) → InnovatorServerException → LicenseWasNotConsumedException
-
-Attributes [SerializableAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.serializableattribute)
-
-### Constructors
-
-```cs
-public LicenseWasNotConsumedException();
-public LicenseWasNotConsumedException(string faultMessage);
-public LicenseWasNotConsumedException(string message, Exception innerException);
-```
-
-# Aras.Server.Replication
-
-## Queue Class
-
-- Namespace: Aras.Server.Replication
-- Assemblies: Aras.Server.Core
-
-```cs
-public class Queue
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → Queue
-
-### Methods
-
-```cs
-public static void Process(XmlDocument inDom, ref XmlDocument outDom);
-```
-
-## QueueProcessingCycle Class
-
-- Namespace: Aras.Server.Replication
-- Assemblies: Aras.Server.Core
-
-```cs
-public class QueueProcessingCycle
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → QueueProcessingCycle
-
-### Methods
-
-```cs
-public void ProcessManual(ref XmlDocument outDom);
-```
-
-# Aras.Server.Security
-
-## Identity Class
-
-- Namespace: Aras.Server.Security
-- Assemblies: Aras.Server.Core
-
-```cs
-public class Identity
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → Identity
-
-### Properties
-
-```cs
-public string Id { get; };
-```
-
-### Methods
-
-```cs
-public static Identity GetById(string id);
-public static Identity GetByName(string name);
-public static Identity GetByName(string name, ICachePublicAPI cache);
-```
-
-## Permissions Class
-
-- Namespace: Aras.Server.Security
-- Assemblies: Aras.Server.Core
-
-```cs
-public class Permissions
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → Permissions
-
-Attributes [SerializableAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.serializableattribute)
-
-### Properties
-
-```cs
-public string AliasIdentitiesList { get; };
-public Permissions Current { get; };
-public string IdentitiesList { get; };
-```
-
-### Methods
-
-```cs
-public static string[] GetAncestorIdentityIds(IInnovatorDatabase innovatorDatabase, string[] identityIds);
-public static string[] GetDescendantIdentityIds(IInnovatorDatabase innovatorDatabase, string[] identityIds);
-public static string GetIdentitiesList(IInnovatorDatabase innovatorDatabase, string userId);
-public static bool GrantIdentity(Identity identity);
-public static bool RevokeIdentity(Identity identity);
-```
-
-# Aras.Server.SSVC
-
-## AggregationData Class
-
-- Namespace: Aras.Server.SSVC
-- Assemblies: Aras.Server.Core
-
-```cs
-public class AggregationData
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → AggregationData
-
-Attributes [DataContractAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.runtime.serialization.datacontractattribute)
-
-### Constructors
-
-```cs
-public AggregationData();
-```
-
-### Fields
-
-```cs
-public XmlNode ItemNode;
-```
-
-### Properties
-
-```cs
-public Collection<FeedListItem> FeedList { get; set; };
-public Collection<FileselectorItem> FileSelectors { get; set; };
-```
-
-## FeedListItem Class
-
-- Namespace: Aras.Server.SSVC
-- Assemblies: Aras.Server.Core
-
-```cs
-public class FeedListItem
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → FeedListItem
-
-Attributes [DataContractAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.runtime.serialization.datacontractattribute)
-
-### Constructors
-
-```cs
-public FeedListItem();
-```
-
-### Properties
-
-```cs
-public string FeedId { get; set; };
-public string FeedType { get; set; };
-```
-
-## FileselectorItem Class
-
-- Namespace: Aras.Server.SSVC
-- Assemblies: Aras.Server.Core
-
-```cs
-public class FileselectorItem
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → FileselectorItem
-
-Attributes [DataContractAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.runtime.serialization.datacontractattribute)
-
-### Constructors
-
-```cs
-public FileselectorItem();
-```
-
-### Properties
-
-```cs
-public string FileSelectorId { get; set; };
-public string FileSelectorType { get; set; };
-```
-
-## MarkupHolder Class
-
-- Namespace: Aras.Server.SSVC
-- Assemblies: Aras.Server.Core
-
-```cs
-public class MarkupHolder
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → MarkupHolder
-
-### Constructors
-
-```cs
-public MarkupHolder();
-```
-
-### Fields
-
-```cs
-public XmlNode FileNode;
-public string Reference;
-```
-
-### Properties
-
-```cs
-public string MarkupHolderConfigId { get; set; };
-public string MarkupHolderId { get; set; };
-public string MarkupHolderItemTypeName { get; set; };
-public string MarkupHolderKeyedName { get; set; };
-public string MarkupHolderVersion { get; set; };
-```
-
-# Aras.TDF.Base
-
-## BaseContentGenerator Class
-
-- Namespace: Aras.TDF.Base
-- Assemblies: Aras.TDF.Base
-
-```cs
-public class BaseContentGenerator : Aras.TDF.Base.ContentGenerator
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → ContentGenerator → BaseContentGenerator
-
-### Constructors
-
-```cs
-public BaseContentGenerator(SchemaElementFactory factory);
-```
-
-### Methods
-
-```cs
-public void GenerateContent(DocumentSchemaElement targetElement, SchemaElementExecutionContext executionContext);
-```
-
-## BlockDocumentElement Class
-
-- Namespace: Aras.TDF.Base
-- Assemblies: Aras.TDF.Base
-
-```cs
-public class BlockDocumentElement : Aras.TDF.Base.ExternalDocumentElement
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → DocumentSchemaNode → DocumentSchemaElement → ExternalDocumentElement → BlockDocumentElement
-
-### Constructors
-
-```cs
-public BlockDocumentElement(SchemaElementFactory factory, XmlNode nodeOrigin);
-public BlockDocumentElement(SchemaElementFactory factory, XmlNode nodeOrigin, string externalBlockId);
-```
-
-### Properties
-
-```cs
-public string BlockId { get; set; };
-public bool IsExternal { get; };
-public TextDocumentElement TextContainer { get; set; };
-```
-
-### Methods
-
-```cs
-public void SetExternalBlock(string referenceBlockId);
-```
-
-## ContentGenerator Class
-
-- Namespace: Aras.TDF.Base
-- Assemblies: Aras.TDF.Base
-
-```cs
-public class ContentGenerator
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → ContentGenerator
-
-### Constructors
-
-```cs
-public ContentGenerator(SchemaElementFactory factory);
-```
-
-### Properties
-
-```cs
-public Dictionary<String, Object> GenerationParameters { get; };
-```
-
-### Methods
-
-```cs
-public void GenerateContent(DocumentSchemaElement targetElement, SchemaElementExecutionContext executionContext);
-```
-
-## ContentGeneratorController Class
-
-- Namespace: Aras.TDF.Base
-- Assemblies: Aras.TDF.Base
-
-```cs
-public class ContentGeneratorController
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → ContentGeneratorController
-
-### Constructors
-
-```cs
-public ContentGeneratorController(SchemaElementFactory factory, string methodId, string elementName, bool isContentDynamic);
-public ContentGeneratorController(SchemaElementFactory factory, string methodId, string elementName, bool isContentDynamic, string generatorParameters);
-```
-
-### Properties
-
-```cs
-public string ElementName { get; };
-public bool IsDynamic { get; };
-```
-
-### Methods
-
-```cs
-public void GenerateContent(DocumentSchemaElement targetElement);
-public void GenerateContent(DocumentSchemaElement targetElement, SchemaElementExecutionContext executionContext);
-```
-
-## DocumentationUtilities Class
-
-- Namespace: Aras.TDF.Base
-- Assemblies: Aras.TDF.Base
-
-```cs
-public class DocumentationUtilities
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → DocumentationUtilities
-
-### Fields
-
-```cs
-public const string ArasPrefix = @"aras";
-public const string BlockIdAttribute = @"blockId";
-public const string BlockReferenceName = @"aras:block";
-public const string ConditionAttribute = @"aras:condition";
-public const string FileLocalPrefix = @"../";
-public const string ImageIdAttribute = @"imageId";
-public const string ImageItemTypeName = @"tp_Image";
-public const string ImageLocalPrefix = @"../Images/";
-public const string ImageReferenceName = @"aras:image";
-public const string ImageSrcAttribute = @"src";
-public const string ItemReferenceName = @"aras:item";
-public const string LinkAttributeName = @"link";
-public const string LinkBlockAttribute = @"targetBlock";
-public const string LinkElementAttribute = @"targetElement";
-public const string LinkIdAttribute = @"linkId";
-public const string LinkPathAttribute = @"path";
-public const string LinkReferenceName = @"aras:link";
-public const string LinkTypeAttribute = @"linktype";
-public const string LinkUrlAttribute = @"url";
-public const string ListTypeAttribute = @"type";
-public const string LocalhostUrlPart = @"//localhost/";
-public const string MergeMatrixAttribute = @"MergeMatrix";
-public const string ReferenceAttribute = @"ref-id";
-public const string ReferenceTypeAttribute = @"by-reference";
-public const string ResourceDirectoryName = @"Resources";
-public const string ResourcePathAttribute = @"ResourcePath";
-public const string UidAttribute = @"aras:id";
-public const string UrlSeparator = @"/";
-public const string VaultPrefix = @"vault:///?fileId=";
-```
-
-### Methods
-
-```cs
-public static void CopyAttributes(XmlNode sourceNode, XmlNode targetNode, bool replaceExisting);
-public static XmlNamespaceManager CreateNamespaceManager(XmlDocument contentDocument);
-public static string ExtractFileIdFromVaultUrl(string targetUrl);
-public static bool IsDefaultNamespaceAttribute(XmlAttribute elementAttribute, XmlNamespaceManager nsManager);
-public static bool IsLocalUrl(string targetUrl);
-public static bool IsNamespaceAttribute(XmlAttribute elementAttribute);
-public static bool IsVaultUrl(string targetUrl);
-public static string NewGuid();
-public static void RemoveDocumentAttributesByPrefix(XmlDocument targetDocument, string attributePrefix, XmlNamespaceManager nsManager);
-public static void RemoveNodeAttributesByPrefix(XmlNode targetNode, string attributePrefix, XmlNamespaceManager namespaceManager);
-```
-
-## DocumentSchemaElement Class
-
-- Namespace: Aras.TDF.Base
-- Assemblies: Aras.TDF.Base
-
-```cs
-public class DocumentSchemaElement : Aras.TDF.Base.DocumentSchemaNode
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → DocumentSchemaNode → DocumentSchemaElement
-
-### Constructors
-
-```cs
-public DocumentSchemaElement(SchemaElementFactory factory, XmlNode elementOrigin);
-```
-
-### Properties
-
-```cs
-public string Condition { get; set; };
-public ElementContentType ContentType { get; };
-public bool IsBlocked { get; };
-public bool IsEmpty { get; };
-public string Uid { get; };
-```
-
-### Methods
-
-```cs
-public int AddChild(DocumentSchemaNode targetElement);
-public void ClearChilds();
-public string GetAttribute(string attributeName);
-public int InsertChild(DocumentSchemaNode targetElement, int insertPosition);
-public void OnChange();
-public void RemoveAttribute(string attributeName);
-public void RemoveChild(DocumentSchemaNode schemaNode);
-public void SetAttribute(string attributeName, string attributeValue);
-```
-
-## DocumentSchemaNode Class
-
-- Namespace: Aras.TDF.Base
-- Assemblies: Aras.TDF.Base
-
-```cs
-public abstract class DocumentSchemaNode
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → DocumentSchemaNode
-
-### Properties
-
-```cs
-public IList<DocumentSchemaNode> Childs { get; };
-public string Id { get; };
-public string NodeName { get; };
-public XmlNode Origin { get; };
-public DocumentSchemaElement Parent { get; set; };
-public SchemaNodeDataTypes SchemaType { get; };
-```
-
-### Methods
-
-```cs
-public DocumentSchemaNode Clone();
-public IEnumerable<DocumentSchemaNode> GetAllChildren();
-```
-
-## DocumentTextNode Class
-
-- Namespace: Aras.TDF.Base
-- Assemblies: Aras.TDF.Base
-
-```cs
-public class DocumentTextNode : Aras.TDF.Base.DocumentSchemaNode
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → DocumentSchemaNode → DocumentTextNode
-
-### Constructors
-
-```cs
-public DocumentTextNode(SchemaElementFactory factory, XmlNode nodeOrigin);
-```
-
-### Properties
-
-```cs
-public string Text { get; set; };
-```
-
-## ElementContentType Enum
-
-- Namespace: Aras.TDF.Base
-- Assemblies: Aras.TDF.Base
-
-```cs
-public enum ElementContentType
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → [ValueType](https://docs.microsoft.com/en-us/dotnet/api/system.valuetype) → [Enum](https://docs.microsoft.com/en-us/dotnet/api/system.enum) → ElementContentType
-
-### Fields
-
-```cs
-{
-  Common = 0,
-  Static = 1,
-  Dynamic = 2,
-}
-```
-
-## ExternalDocumentElement Class
-
-- Namespace: Aras.TDF.Base
-- Assemblies: Aras.TDF.Base
-
-```cs
-public abstract class ExternalDocumentElement : Aras.TDF.Base.DocumentSchemaElement
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → DocumentSchemaNode → DocumentSchemaElement → ExternalDocumentElement
-
-### Properties
-
-```cs
-public bool IsBlocked { get; };
-public string ReferenceId { get; };
-```
-
-### Methods
-
-```cs
-public string GetExternalAttribute(string attributeName);
-public string GetReferenceProperty(string propertyName);
-public void RemoveExternalAttribute(string attributeName);
-public void RemoveReference();
-public void SetExternalAttribute(string attributeName, string attributeValue);
-public void SetReferenceProperty(string propertyName, string propertyValue);
-```
-
-## ImageDocumentElement Class
-
-- Namespace: Aras.TDF.Base
-- Assemblies: Aras.TDF.Base
-
-```cs
-public class ImageDocumentElement : Aras.TDF.Base.ExternalDocumentElement
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → DocumentSchemaNode → DocumentSchemaElement → ExternalDocumentElement → ImageDocumentElement
-
-### Constructors
-
-```cs
-public ImageDocumentElement(SchemaElementFactory factory, XmlNode elementOrigin);
-```
-
-### Properties
-
-```cs
-public string ImageId { get; set; };
-public bool IsEmpty { get; };
-public string Src { get; set; };
-```
-
-### Methods
-
-```cs
-public void SetImage(Item imageItem);
-```
-
-## ItemDocumentElement Class
-
-- Namespace: Aras.TDF.Base
-- Assemblies: Aras.TDF.Base
-
-```cs
-public class ItemDocumentElement : Aras.TDF.Base.ExternalDocumentElement
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → DocumentSchemaNode → DocumentSchemaElement → ExternalDocumentElement → ItemDocumentElement
-
-### Constructors
-
-```cs
-public ItemDocumentElement(SchemaElementFactory factory, XmlNode elementOrigin);
-```
-
-### Properties
-
-```cs
-public bool IsEmpty { get; };
-public string ItemId { get; };
-public string ItemType { get; };
-public string ItemTypeId { get; };
-```
-
-### Methods
-
-```cs
-public string GetItemProperty(string propertyName);
-public string GetItemProperty(string propertyName, string defaultValue);
-public void SetItem(Item referenceItem);
-```
-
-## LinkTypes Enum
-
-- Namespace: Aras.TDF.Base
-- Assemblies: Aras.TDF.Base
-
-```cs
-public enum LinkTypes
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → [ValueType](https://docs.microsoft.com/en-us/dotnet/api/system.valuetype) → [Enum](https://docs.microsoft.com/en-us/dotnet/api/system.enum) → LinkTypes
-
-Attributes [FlagsAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.flagsattribute)
-
-### Fields
-
-```cs
-{
-  None = 0,
-  ExternalDocument = 1,
-  InternalElement = 2,
-  Url = 3,
-}
-```
-
-## ListDocumentElement Class
-
-- Namespace: Aras.TDF.Base
-- Assemblies: Aras.TDF.Base
-
-```cs
-public class ListDocumentElement : Aras.TDF.Base.DocumentSchemaElement
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → DocumentSchemaNode → DocumentSchemaElement → ListDocumentElement
-
-### Constructors
-
-```cs
-public ListDocumentElement(SchemaElementFactory factory, XmlNode elementOrigin);
-public ListDocumentElement(SchemaElementFactory factory, XmlNode elementOrigin, int requiredItemsCount);
-```
-
-### Properties
-
-```cs
-public int ItemCount { get; };
-public IList<ListItemDocumentElement> Items { get; };
-public string ListType { get; set; };
-```
-
-### Methods
-
-```cs
-public void AddItem();
-public void AddItem(int itemIndex);
-public void ClearChilds();
-public void OnChange();
-public void RegisterItem(DocumentSchemaElement targetElement);
-public void RemoveItem();
-public void RemoveItem(int itemIndex);
-public void UnregisterItem(DocumentSchemaElement targetElement);
-```
-
-## ListItemDocumentElement Class
-
-- Namespace: Aras.TDF.Base
-- Assemblies: Aras.TDF.Base
-
-```cs
-public class ListItemDocumentElement : Aras.TDF.Base.DocumentSchemaElement
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → DocumentSchemaNode → DocumentSchemaElement → ListItemDocumentElement
-
-### Constructors
-
-```cs
-public ListItemDocumentElement(SchemaElementFactory factory, XmlNode elementOrigin);
-```
-
-### Properties
-
-```cs
-public int Index { get; set; };
-public ListDocumentElement List { get; set; };
-public DocumentSchemaElement Parent { get; set; };
-```
-
-## ListTypes Class
-
-- Namespace: Aras.TDF.Base
-- Assemblies: Aras.TDF.Base
-
-```cs
-public abstract class ListTypes
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → ListTypes
-
-### Fields
-
-```cs
-public const string Alpha = @"alpha";
-public const string Bullet = @"bullet";
-public const string Numeric = @"numeric";
-```
-
-## MergeDirection Enum
-
-- Namespace: Aras.TDF.Base
-- Assemblies: Aras.TDF.Base
-
-```cs
-public enum MergeDirection
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → [ValueType](https://docs.microsoft.com/en-us/dotnet/api/system.valuetype) → [Enum](https://docs.microsoft.com/en-us/dotnet/api/system.enum) → MergeDirection
-
-### Fields
-
-```cs
-{
-  Up = 0,
-  Right = 1,
-  Down = 2,
-  Left = 3,
-}
-```
-
-## SchemaElementExecutionContext Class
-
-- Namespace: Aras.TDF.Base
-- Assemblies: Aras.TDF.Base
-
-```cs
-public class SchemaElementExecutionContext
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → SchemaElementExecutionContext
-
-### Constructors
-
-```cs
-public SchemaElementExecutionContext(string documentId);
-public SchemaElementExecutionContext(string documentId, string documentItemType);
-public SchemaElementExecutionContext(string documentId, string documentItemType, string contentBuilderMethod);
-```
-
-### Properties
-
-```cs
-public string ContentBuilderMethod { get; };
-public string DocumentId { get; };
-public string DocumentItemType { get; };
-```
-
-## SchemaElementFactory Class
-
-- Namespace: Aras.TDF.Base
-- Assemblies: Aras.TDF.Base
-
-```cs
-public class SchemaElementFactory
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → SchemaElementFactory
-
-### Constructors
-
-```cs
-public SchemaElementFactory(Innovator innovatorInstance, string schemaId);
-public SchemaElementFactory(IServerConnection serverConnection, string schemaId);
-public SchemaElementFactory(Innovator innovatorInstance, string schemaId, SchemaElementExecutionContext executionContext);
-public SchemaElementFactory(IServerConnection serverConnection, string schemaId, SchemaElementExecutionContext executionContext);
-```
-
-### Properties
-
-```cs
-public bool CustomContentEnabled { get; set; };
-public string DefaultLanguageCode { get; set; };
-public Innovator InnovatorInstance { get; };
-public bool IsInitialized { get; };
-public JavaScriptSerializer JSONSerializer { get; };
-public Evaluator MethodEvaluator { get; };
-public string SchemaId { get; };
-public XmlSchemaValidatorHelper ValidationHelper { get; };
-```
-
-### Methods
-
-```cs
-public void AddReference(XmlNode referenceNode);
-public void AddReference(string referenceXml);
-public XmlNode ConstructElementOrigin(string elementName);
-public XmlNode CreateNewReferenceNode(SchemaNodeDataTypes schemaType);
-public XmlNode CreateNewReferenceNode(SchemaNodeDataTypes schemaType, string referenceId);
-public DocumentSchemaNode CreateTextNode();
-public DocumentSchemaNode CreateTextNode(XmlNode originNode);
-public string ExportElementsToXml(IList<DocumentSchemaNode> elementsList);
-public string ExportElementToXml(DocumentSchemaNode targetElement);
-public void GenerateBaseContent(DocumentSchemaElement targetElement);
-public void GenerateCustomContent(DocumentSchemaElement targetElement);
-public XmlNode GetDynamicContent(DocumentSchemaNode schemaNode);
-public ElementContentType GetElementContentType(DocumentSchemaNode schemaNode);
-public static string GetElementReferenceNodeName(SchemaNodeDataTypes schemaType);
-public SchemaNodeDataTypes GetElementTypeByNodeName(string nodeName);
-public string[] GetExpectedChildNames(DocumentSchemaElement targetElement);
-public string[] GetExpectedChildNames(XmlNode targetNode);
-public string[] GetExpectedChildNames(DocumentSchemaElement targetElement, SchemaNodeDataTypes schemaType);
-public string[] GetExpectedChildNames(XmlNode targetNode, SchemaNodeDataTypes schemaType);
-public XmlNode GetExternalBlockReferenceNode(string referenceBlockId);
-public XmlNode GetReferenceNodeByAttribute(string attributeName, string attributeValue);
-public XmlNode GetReferenceNodeById(string referenceId);
-public bool IsCustomGeneratorExists(DocumentSchemaNode targetElement);
-public bool IsDynamicGeneratorExists(string elementName);
-public bool IsDynamicGeneratorExists(DocumentSchemaNode targetNode);
-public DocumentSchemaNode NewBlock();
-public DocumentSchemaNode NewBlock(string elementName);
-public DocumentSchemaNode NewBlock(string elementName, string externalBlockId);
-public DocumentSchemaNode NewElement(string elementName);
-public DocumentSchemaNode NewElement(XmlNode originNode);
-public DocumentSchemaNode NewList();
-public DocumentSchemaNode NewList(string elementName);
-public DocumentSchemaNode NewList(string elementName, int itemCount);
-public DocumentSchemaNode NewTable();
-public DocumentSchemaNode NewTable(string elementName);
-public DocumentSchemaNode NewTable(string elementName, int rowCount, int cellCount);
-public DocumentSchemaNode NewText();
-public DocumentSchemaNode NewText(string elementName);
-public DocumentSchemaNode NewText(string elementName, string initialText);
-public DocumentSchemaNode ParseDocument(XmlDocument targetDocument);
-public DocumentSchemaNode ParseElement(XmlNode originNode);
-public DocumentSchemaNode ParseElement(string xmlContent);
-public Dictionary<String, XmlNode> SearchGeneratedContentNodesRecursively(DocumentSchemaNode targetElement);
-public Dictionary<String, XmlNode> SearchGeneratedContentNodesRecursively(DocumentSchemaNode targetElement, Dictionary<String, XmlNode> targetDictionary);
-public Dictionary<String, XmlNode> SearchReferenceNodesRecursively(DocumentSchemaNode targetElement);
-public Dictionary<String, XmlNode> SearchReferenceNodesRecursively(DocumentSchemaNode targetElement, Dictionary<String, XmlNode> targetDictionary);
-public XmlNode StringToXmlNode(string nodeXml);
-```
-
-## SchemaNodeDataTypes Enum
-
-- Namespace: Aras.TDF.Base
-- Assemblies: Aras.TDF.Base
-
-```cs
-public enum SchemaNodeDataTypes
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → [ValueType](https://docs.microsoft.com/en-us/dotnet/api/system.valuetype) → [Enum](https://docs.microsoft.com/en-us/dotnet/api/system.enum) → SchemaNodeDataTypes
-
-Attributes [FlagsAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.flagsattribute)
-
-### Fields
-
-```cs
-{
-  None = 0,
-  SystemElement = 1,
-  InteractiveElement = 2,
-  Text = 4,
-  String = 8,
-  Block = 16,
-  Mixed = 32,
-  List = 64,
-  ListItem = 128,
-  Image = 256,
-  Item = 512,
-  Table = 1024,
-  TableRow = 2048,
-  TableCell = 4096,
-}
-```
-
-## StringDocumentElement Class
-
-- Namespace: Aras.TDF.Base
-- Assemblies: Aras.TDF.Base
-
-```cs
-public class StringDocumentElement : Aras.TDF.Base.ExternalDocumentElement
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → DocumentSchemaNode → DocumentSchemaElement → ExternalDocumentElement → StringDocumentElement
-
-### Constructors
-
-```cs
-public StringDocumentElement(SchemaElementFactory factory, XmlNode nodeOrigin);
-```
-
-### Properties
-
-```cs
-public int Index { get; set; };
-public bool IsLink { get; };
-public int Length { get; };
-public LinkTypes LinkType { get; };
-public DocumentSchemaElement Parent { get; set; };
-public string Text { get; set; };
-public TextDocumentElement TextContainer { get; set; };
-```
-
-### Methods
-
-```cs
-public void RemoveAllStyles();
-public void RemoveLink();
-public void RemoveStyle(string textStyle);
-public void SetLink(string targetUrl);
-public void SetLink(LinkTypes requiredLinkType, string linkData);
-public void SetLink(string targetDocumentId, string targetElementId);
-public void SetStyle(string textStyle);
-public void SetStyle(string textStyle, int startRange, int endRange);
-```
-
-## TableCellDocumentElement Class
-
-- Namespace: Aras.TDF.Base
-- Assemblies: Aras.TDF.Base
-
-```cs
-public class TableCellDocumentElement : Aras.TDF.Base.DocumentSchemaElement
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → DocumentSchemaNode → DocumentSchemaElement → TableCellDocumentElement
-
-### Constructors
-
-```cs
-public TableCellDocumentElement(SchemaElementFactory factory, XmlNode elementOrigin);
-```
-
-### Properties
-
-```cs
-public int Index { get; set; };
-public TableCellMergeInfo MergeInfo { get; set; };
-public DocumentSchemaElement Parent { get; set; };
-public TableRowDocumentElement Row { get; set; };
-```
-
-### Methods
-
-```cs
-public static int CalculateMergeId(TableRowDocumentElement rowElement, TableCellDocumentElement cellElement);
-public bool IsMergeOrigin();
-```
-
-## TableCellMergeInfo Class
-
-- Namespace: Aras.TDF.Base
-- Assemblies: Aras.TDF.Base
-
-```cs
-public class TableCellMergeInfo
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → TableCellMergeInfo
-
-### Constructors
-
-```cs
-public TableCellMergeInfo();
-public TableCellMergeInfo(int widthValue, int heightValue, int mergeId);
-```
-
-### Properties
-
-```cs
-public int Height { get; set; };
-public int Id { get; set; };
-public int Width { get; set; };
-```
-
-## TableDocumentElement Class
-
-- Namespace: Aras.TDF.Base
-- Assemblies: Aras.TDF.Base
-
-```cs
-public class TableDocumentElement : Aras.TDF.Base.DocumentSchemaElement
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → DocumentSchemaNode → DocumentSchemaElement → TableDocumentElement
-
-### Constructors
-
-```cs
-public TableDocumentElement(SchemaElementFactory factory, XmlNode elementOrigin);
-public TableDocumentElement(SchemaElementFactory factory, XmlNode elementOrigin, int requiredRowCount, int requiredCellCount);
-```
-
-### Properties
-
-```cs
-public int CellCount { get; };
-public int RowCount { get; };
-public IList<TableRowDocumentElement> Rows { get; };
-```
-
-### Methods
-
-```cs
-public void AddColumn();
-public void AddColumn(int columnIndex);
-public void AddRow();
-public void AddRow(int rowIndex);
-public void ClearChilds();
-public TableCellDocumentElement GetCell(int rowIndex, int cellIndex);
-public void MergeCells(TableCellDocumentElement sourceCell, int mergeDirection);
-public void MergeCells(TableCellDocumentElement sourceCell, MergeDirection mergeDirection);
-public void MergeCells(int rowIndex, int cellIndex, MergeDirection mergeDirection);
-public void MergeCells(int rowIndex, int cellIndex, int mergeDirection);
-public void OnChange();
-public void RegisterRow(DocumentSchemaElement targetElement);
-public void RemoveChild(DocumentSchemaNode schemaNode);
-public void RemoveColumn();
-public void RemoveColumn(int columnIndex);
-public void RemoveRow();
-public void RemoveRow(int rowIndex);
-public void UnmergeCells(TableCellDocumentElement sourceCell);
-public void UnmergeCells(int rowIndex, int cellIndex);
-public void UnregisterRow(DocumentSchemaElement targetElement);
-```
-
-## TableRowDocumentElement Class
-
-- Namespace: Aras.TDF.Base
-- Assemblies: Aras.TDF.Base
-
-```cs
-public class TableRowDocumentElement : Aras.TDF.Base.DocumentSchemaElement
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → DocumentSchemaNode → DocumentSchemaElement → TableRowDocumentElement
-
-### Constructors
-
-```cs
-public TableRowDocumentElement(SchemaElementFactory factory, XmlNode elementOrigin);
-```
-
-### Properties
-
-```cs
-public int CellCount { get; };
-public IList<TableCellDocumentElement> Cells { get; };
-public int Index { get; set; };
-public DocumentSchemaElement Parent { get; set; };
-public TableDocumentElement Table { get; set; };
-```
-
-### Methods
-
-```cs
-public void ClearChilds();
-public bool IsValid();
-public void RegisterCell(DocumentSchemaElement targetElement);
-public void UnregisterCell(DocumentSchemaElement targetElement);
-```
-
-## TextDocumentElement Class
-
-- Namespace: Aras.TDF.Base
-- Assemblies: Aras.TDF.Base
-
-```cs
-public class TextDocumentElement : Aras.TDF.Base.DocumentSchemaElement
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → DocumentSchemaNode → DocumentSchemaElement → TextDocumentElement
-
-### Constructors
-
-```cs
-public TextDocumentElement(SchemaElementFactory factory, XmlNode elementOrigin);
-public TextDocumentElement(SchemaElementFactory factory, XmlNode elementOrigin, string initialText);
-```
-
-### Properties
-
-```cs
-public int Length { get; };
-public int StringCount { get; };
-public IList<StringDocumentElement> Strings { get; };
-public string Text { get; set; };
-```
-
-### Methods
-
-```cs
-public void AddString(string textContent);
-public void AddString(string textContent, string textStyle);
-public void AddString(string textContent, int itemIndex);
-public void AddString(string textContent, int itemIndex, string textStyle);
-public void ClearChilds();
-public void OnChange();
-public void RegisterString(DocumentSchemaElement targetElement);
-public void RemoveString();
-public void RemoveString(int itemIndex);
-```
-
-## TextStyles Class
-
-- Namespace: Aras.TDF.Base
-- Assemblies: Aras.TDF.Base
-
-```cs
-public abstract class TextStyles
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → TextStyles
-
-### Fields
-
-```cs
-public const string Bold = @"bold";
-public const string Italic = @"italic";
-public const string Strikeout = @"strike";
-public const string Sub = @"sub";
-public const string Sup = @"sup";
-public const string Underline = @"under";
-```
-
-## XmlSchemaAttributeExtended Class
-
-- Namespace: Aras.TDF.Base
-- Assemblies: Aras.TDF.Base
-
-```cs
-public class XmlSchemaAttributeExtended
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → XmlSchemaAttributeExtended
-
-### Constructors
-
-```cs
-public XmlSchemaAttributeExtended(XmlSchemaAttribute attr);
-```
-
-### Properties
-
-```cs
-public string Default { get; };
-public string Fixed { get; };
-public string Name { get; };
-public IList<String> Restriction { get; };
-public XmlTokenizedType TokenizedType { get; };
-public string Use { get; };
-```
-
-## XmlSchemaValidatorHelper Class
-
-- Namespace: Aras.TDF.Base
-- Assemblies: Aras.TDF.Base
-
-```cs
-public class XmlSchemaValidatorHelper
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → XmlSchemaValidatorHelper
-
-### Properties
-
-```cs
-public XmlNamespaceManager XmlNamespaceManager { get; set; };
-```
-
-### Methods
-
-```cs
-public IList<XmlSchemaAttributeExtended> GetNodeAttributesExByNodeName(XmlQualifiedName nodeName);
-public IList<XmlSchemaElement> GetSchemaElementsByType(SchemaNodeDataTypes schemaType);
-public XmlQualifiedName GetXmlQualifiedNameByNodeName(string nodeNameWithPrefix);
-public XmlSchemaElement GetXmlSchemaElementByName(XmlQualifiedName nodeName);
-public XmlSchemaElement GetXmlSchemaElementByName(string nodeNameWithPrefix);
-public SchemaNodeDataTypes GetXmlSchemaTypeByNodeName(XmlQualifiedName nodeName);
-public SchemaNodeDataTypes GetXmlSchemaTypeByNodeName(string nodeNameWithPrefix);
-public bool IsSchemaContains(string nodeNameWithPrefix);
-```
-
-# Aras.Workflow
-
-## ActivityAssignment Class
-
-- Namespace: Aras.Workflow
-- Assemblies: Aras.Server.Core
-
-```cs
-public class ActivityAssignment
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → ActivityAssignment
-
-### Properties
-
-```cs
-public string Id { get; };
-public string Path { get; };
-```
-
-## IOnActivateServerMethod Interface
-
-- Namespace: Aras.Workflow
-- Assemblies: Aras.Server.Core
-
-```cs
-public interface IOnActivateServerMethod
-```
-
-### Methods
-
-```cs
-public void FNCMethod(IServerConnection innovatorObjectArg, XmlDocument inDom, OnActivateEventArgs eventData, XmlDocument outDom);
-```
-
-## IOnAssignServerMethod Interface
-
-- Namespace: Aras.Workflow
-- Assemblies: Aras.Server.Core
-
-```cs
-public interface IOnAssignServerMethod
-```
-
-### Methods
-
-```cs
-public void FNCMethod(IServerConnection innovatorObjectArg, XmlDocument inDom, OnAssignEventArgs eventData, XmlDocument outDom);
-```
-
-## IOnCloseServerMethod Interface
-
-- Namespace: Aras.Workflow
-- Assemblies: Aras.Server.Core
-
-```cs
-public interface IOnCloseServerMethod
-```
-
-### Methods
-
-```cs
-public void FNCMethod(IServerConnection innovatorObjectArg, XmlDocument inDom, OnCloseEventArgs eventData, XmlDocument outDom);
-```
-
-## IOnDelegateServerMethod Interface
-
-- Namespace: Aras.Workflow
-- Assemblies: Aras.Server.Core
-
-```cs
-public interface IOnDelegateServerMethod
-```
-
-### Methods
-
-```cs
-public void FNCMethod(IServerConnection innovatorObjectArg, XmlDocument inDom, OnDelegateEventArgs eventData, XmlDocument outDom);
-```
-
-## IOnDueServerMethod Interface
-
-- Namespace: Aras.Workflow
-- Assemblies: Aras.Server.Core
-
-```cs
-public interface IOnDueServerMethod
-```
-
-### Methods
-
-```cs
-public void FNCMethod(IServerConnection innovatorObjectArg, XmlDocument inDom, OnDueEventArgs eventData, XmlDocument outDom);
-```
-
-## IOnEscalateServerMethod Interface
-
-- Namespace: Aras.Workflow
-- Assemblies: Aras.Server.Core
-
-```cs
-public interface IOnEscalateServerMethod
-```
-
-### Methods
-
-```cs
-public void FNCMethod(IServerConnection innovatorObjectArg, XmlDocument inDom, OnEscalateEventArgs eventData, XmlDocument outDom);
-```
-
-## IOnRefuseServerMethod Interface
-
-- Namespace: Aras.Workflow
-- Assemblies: Aras.Server.Core
-
-```cs
-public interface IOnRefuseServerMethod
-```
-
-### Methods
-
-```cs
-public void FNCMethod(IServerConnection innovatorObjectArg, XmlDocument inDom, OnRefuseEventArgs eventData, XmlDocument outDom);
-```
-
-## IOnRemindServerMethod Interface
-
-- Namespace: Aras.Workflow
-- Assemblies: Aras.Server.Core
-
-```cs
-public interface IOnRemindServerMethod
-```
-
-### Methods
-
-```cs
-public void FNCMethod(IServerConnection innovatorObjectArg, XmlDocument inDom, OnRemindEventArgs eventData, XmlDocument outDom);
-```
-
-## IOnVoteServerMethod Interface
-
-- Namespace: Aras.Workflow
-- Assemblies: Aras.Server.Core
-
-```cs
-public interface IOnVoteServerMethod
-```
-
-### Methods
-
-```cs
-public void FNCMethod(IServerConnection innovatorObjectArg, XmlDocument inDom, OnVoteEventArgs eventData, XmlDocument outDom);
-```
-
-## OnActivateEventArgs Class
-
-- Namespace: Aras.Workflow
-- Assemblies: Aras.Server.Core
-
-```cs
-public class OnActivateEventArgs : Aras.Workflow.WorkflowEventArgs
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → WorkflowEventArgs → OnActivateEventArgs
-
-## OnAssignEventArgs Class
-
-- Namespace: Aras.Workflow
-- Assemblies: Aras.Server.Core
-
-```cs
-public class OnAssignEventArgs : Aras.Workflow.WorkflowEventArgs
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → WorkflowEventArgs → OnAssignEventArgs
-
-## OnCloseEventArgs Class
-
-- Namespace: Aras.Workflow
-- Assemblies: Aras.Server.Core
-
-```cs
-public class OnCloseEventArgs : Aras.Workflow.WorkflowEventArgs
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → WorkflowEventArgs → OnCloseEventArgs
-
-### Properties
-
-```cs
-public ActivityAssignment CurrentAssignment { get; };
-```
-
-## OnDelegateEventArgs Class
-
-- Namespace: Aras.Workflow
-- Assemblies: Aras.Server.Core
-
-```cs
-public class OnDelegateEventArgs : Aras.Workflow.WorkflowEventArgs
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → WorkflowEventArgs → OnDelegateEventArgs
-
-### Properties
-
-```cs
-public ActivityAssignment CurrentAssignment { get; };
-public ActivityAssignment NewAssignment { get; };
-```
-
-## OnDueEventArgs Class
-
-- Namespace: Aras.Workflow
-- Assemblies: Aras.Server.Core
-
-```cs
-public class OnDueEventArgs : Aras.Workflow.WorkflowEventArgs
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → WorkflowEventArgs → OnDueEventArgs
-
-### Properties
-
-```cs
-public ActivityAssignment CurrentAssignment { get; };
-```
-
-## OnEscalateEventArgs Class
-
-- Namespace: Aras.Workflow
-- Assemblies: Aras.Server.Core
-
-```cs
-public class OnEscalateEventArgs : Aras.Workflow.OnDelegateEventArgs
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → WorkflowEventArgs → OnDelegateEventArgs → OnEscalateEventArgs
-
-## OnRefuseEventArgs Class
-
-- Namespace: Aras.Workflow
-- Assemblies: Aras.Server.Core
-
-```cs
-public class OnRefuseEventArgs : Aras.Workflow.OnDelegateEventArgs
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → WorkflowEventArgs → OnDelegateEventArgs → OnRefuseEventArgs
-
-## OnRemindEventArgs Class
-
-- Namespace: Aras.Workflow
-- Assemblies: Aras.Server.Core
-
-```cs
-public class OnRemindEventArgs : Aras.Workflow.WorkflowEventArgs
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → WorkflowEventArgs → OnRemindEventArgs
-
-### Properties
-
-```cs
-public ActivityAssignment CurrentAssignment { get; };
-```
-
-## OnVoteEventArgs Class
-
-- Namespace: Aras.Workflow
-- Assemblies: Aras.Server.Core
-
-```cs
-public class OnVoteEventArgs : Aras.Workflow.WorkflowEventArgs
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → WorkflowEventArgs → OnVoteEventArgs
-
-### Properties
-
-```cs
-public ActivityAssignment CurrentAssignment { get; };
-public IList<WorkflowProcessPath> VotePaths { get; };
-```
-
-## WorkflowEventArgs Class
-
-- Namespace: Aras.Workflow
-- Assemblies: Aras.Server.Core
-
-```cs
-public class WorkflowEventArgs
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → WorkflowEventArgs
-
-## WorkflowProcessPath Class
-
-- Namespace: Aras.Workflow
-- Assemblies: Aras.Server.Core
-
-```cs
-public class WorkflowProcessPath
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → WorkflowProcessPath
-
-### Properties
-
-```cs
-public string Name { get; };
-```
-
-# Enums
-
-## LicenseType Enum
-
-- Namespace: Enums
-- Assemblies: Aras.Server.Core
-
-```cs
-public enum LicenseType
-```
-
-Inheritance [object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → [ValueType](https://docs.microsoft.com/en-us/dotnet/api/system.valuetype) → [Enum](https://docs.microsoft.com/en-us/dotnet/api/system.enum) → LicenseType
-
-### Fields
-
-```cs
-{
-  Unlimited = 0,
-  Verified = 1,
-}
 ```
