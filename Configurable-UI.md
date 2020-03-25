@@ -5,6 +5,7 @@
   - cssStyle (object)
   - clickEventType (string): `mousedown`, `click`
   - disabled (boolean)
+  - hidden (boolean)
   - id
   - image
   - label
