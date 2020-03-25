@@ -81,10 +81,13 @@
 - options
   - control (see `control` above)
   - currentTarget (see `target` above)
-  - itemId
-  - itemTypeName
-  - item_classification
+  - itemId: string (id)
+  - itemTypeId: string (id)
+  - itemTypeName: string
+  - item_classification: string
   - target (see `target` above)
+  - rowId: string (id)
+  - selectedRowsIds: array[string (id)]
 
 # Version 11
 
