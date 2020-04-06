@@ -9,4 +9,5 @@
 - [Aras.TreeGridView](Server-APIs-–-Aras.TreeGridView)
 - [Aras.TreeGridView.Model](Server-APIs-–-Aras.TreeGridView.Model)
 - [Aras.TreeGridView.Model.CellView](Server-APIs-–-Aras.TreeGridView.Model.CellView)
+- [Aras.Web.Configuration](Server-APIs-–-Aras.Web.Configuration)
 - [Aras.Workflow](Server-APIs-–-Aras.Workflow)
