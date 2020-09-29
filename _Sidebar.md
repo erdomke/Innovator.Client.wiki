@@ -15,3 +15,4 @@
   * [[Javascript How To]]
   * [[Configurable UI]]
 * [[Server APIs]]
+* [[Transform URL Pattern Variables]]
