@@ -1,0 +1,1761 @@
+```ts
+interface Window {
+  aras: arasObj
+  ArasModules : {
+    Dialog : {
+      show : (type : string, args : object) => Dialog
+    },
+    MaximazableDialog : {
+      show : (type : string, args : object) => Dialog
+    }
+  }
+}
+
+interface Dialog {
+  promise : Promise
+  contentNode : Element
+}
+
+interface arasObj {
+  /**
+   * Adds id to a list of ids which are being processed in async operation.
+   * Parameters are item id and operation description.
+   * @param id
+   * @param operationDescription
+   */
+  addIdBeingProcessed(id : string, operationDescription : string)
+  addItem(itemID)
+  addItemToPackageDef(strArrOfId, itemTypeName)
+  addToCache(item)
+  AlertAbout()
+  AlertAboutSession()
+  /**
+   * @param errorMessage client-facing error message
+   * @param technicalErrorMessage the technical error message
+   * @param stackTrace the stack trace
+   * @param options the object with settings
+   */
+  AlertError(errorMessage : string, technicalErrorMessage? : string, stackTrace? : string, options? : { window : Window }) : void
+  AlertSuccess(msg : string, argwin? : Window)
+  AlertWarning(msg : string)
+  /**
+   * Method to apply an item on the server side.
+   * @param body the message body for the item
+   */
+  applyItem(body) : string
+  applyItemWithFilesCheck(itemNd, win, statusMsg, XPath2ReturnedNd)
+  applyItemWithFilesCheckAsync(itemNd, win, statusMsg, XPath2ReturnedNd, isGridUpdate)
+  /**
+   * Method to invoke an Innovator Method on the server side.
+   * @param action the server action to be performed
+   * @param body the message body for the action
+   */
+  applyMethod(action : string, body : string)
+  applySortOrder(relationshipsArray)
+  /**
+   * Method to transform a dom using the XSLT style sheet passed as string.
+   */
+  applyXsltString(domObj : Document, xslStr : string)
+  /**
+   * Method to transform a dom using the XSLT style sheet passed as a URL.
+   */
+  applyXsltFile(domObj : Document, xslFile : string)
+  areClassPathsEqual(class_path1, class_path2)
+  arrayToMVListPropertyValue(arr)
+  /**
+   * Method to get list of identity IDs for those current user is a member.
+   * The list is a string and has following format:
+   * identityID, identityID,...,identityID
+   */
+  buildIdentityList(identityListSoapResults : string)
+  calcMD5(s : string) : string
+  canInvokeAction(actionId)
+  canInvokeActionImpl(methodName, location)
+  checkItem(itemNd, win, exclusion, itemType)
+  checkItemForErrors(itemNd, exclusion, itemType, breakOnFirstError, emptyPropertyWithDefaultValueCallback)
+  checkItemType(itemNd, win)
+  /**
+   * Method to clear the server cache
+   */
+  clearCache()
+  clearClientMetadataCache()
+  /**
+   * Method to set the clear status bar value.
+   */
+  clearStatus(statID)
+  clearStatusMessage(messageID)
+  clientItemValidation(itemTypeName, itemNd, breakOnFirstError, emptyPropertyCb)
+  cloneForm(formID, newFormName)
+  CommonPropertyValue(action, propertyName, propertyValue, propertyDescription)
+  /**
+   * Displays a confirmation dialog box which contains a message and OK and Cancel buttons.
+   * @param message Message to display in a dialog.
+   * @param ownerWindow parent window for the dialog.
+   * @returns true - if a user clicked the OK button. false - if a user clicked Cancel button.
+   */
+  confirm(message : string, ownerWindow : Window) : boolean
+  Confirm_PurgeAndDeleteItem(itemId, keyedName, purgeORdelete)
+  /**
+   * This function is a wrapper for IomInnovator.ConsumeLicense to handle exсeptions in case when LicenseService has returned "500" http response.
+   * Our IOM controls are hosted in the main window and are shared between other windows. So, if tearoff window calls IomInnovator.ConsumeLicense inside of try catch block and exception is occured then it appears in the main window as script error and only after that will be handled by "catch" block of tearoff window.
+   */
+  ConsumeLicense(featureName)
+  /**
+   * converts val from neutral format if need
+   */
+  convertFromNeutral(val, data_type, dotNetPattern4Date)
+  convertFromNeutralAllValues(itmNd)
+  /**
+   * converts localValue to neutral format if need
+   */
+  convertToNeutral(localValue, dataType, dotNetPattern)
+  copyItem(itemTypeName, itemID)
+  copyItemEx(itemNd, action, do_add)
+  copyRelationship(relationshipType, relationshipID)
+  /**
+   * @deprecated Use this.MetadataCache.CreateCacheKey()
+   */
+  CreateCacheKey() : array
+  /**
+   * provide simple way to create xml documents without specifying needed attributes each time
+   */
+  createXMLDocument() : Document
+  decorateForMultipleGrids(fn)
+  deleteItem(itemTypeName, itemID, silentMode)
+  deleteItemEx(itemNd, silentMode)
+  deletePreferences(preferenceIDs)
+  deletePropertyFromObject(obj, key)
+  deleteSavedSearchesByPreferenceIDs(preferenceIDs)
+  dirtyItemsHandler()
+  doCacheUpdate(prepare, itemNd, tempArray)
+  doesClassPath1StartWithClassPath2(class_path1, class_path2)
+  downloadFile(fileNd, preferredName)
+  downloadItemFiles(itemNd)
+  EscapeSpecialChars(str)
+  EscapeXPathStringCriteria(str)
+  /**
+   * Method to evaluate the JavaScript code in the Aras object space.
+   */
+  evalJavaScript(jsCode)
+  /**
+   * Method to evaluate JavaScript stored as a Method item on the client side.
+   * @param methodName the name of the Method item
+   * @param itemDom the item dom
+   * @param addArgs Object with any additional parameters.
+   */
+  evalItemMethod(methodName : string, itemNode : Element, addArgs? : object)
+  /**
+   * Method to evaluate JavaScript stored as a Method item on the client side.
+   * @param methodNameOrNd the name or id of the Method item or Method Node
+   * @param XMLinput inDom or XML string that is loaded into the _top.inDom
+   * @param inArgs arguments for method(can not be changed the object in evalMethod)
+   */
+  evalMethod(methodNameOrNd : string|Object, XMLinput : object, inArgs : object)
+  export2Office(gridXmlCallback, toTool, itemNd, itemTypeName, tabName)
+  /**
+   * Returns a pointer to the main Aras object (from the main window)
+   */
+  findMainArasObject()
+  fireUnitTestsForSelectPropNdsByClassPath()
+  /**
+   * fires event in all windows
+   * supported events:
+   * "VariableChanged": {varName, varValue}
+   * "ItemLock": {itemID, itemNd, newLockedValue}
+   * "ItemSave": {itemID, itemNd}
+   * @param eventName
+   * @param params
+   */
+  fireEvent(eventName : 'VariableChanged'|'ItemLock'|'ItemSave', params)
+  fixLiquidContainerHeight(doc, el, obj)
+  generateExceptionDetails(err, func)
+  /**
+   * Method to generate a new ID by getting it from the server
+   */
+  generateNewGUID() : string
+  /**
+   * @param url location of new document if window with nameForNewWindow hasn't defined. Created for IR-008617 "One Window (Main) Service report gives Access Denied"
+   */
+  getActionTargetWindow(nameForNewWindow : string, url? : string) : Window
+  getAffectedItems(itemTypeName, itemId)
+  getAuthenticationType()
+  getBaseURL(additionalPath : string) : string
+  getCacheObject()
+  getClassWhereUsed(typeId, classId, scanTypes, detailed)
+  getClippedDateFormat(dateFormat)
+  getCommonPropertyValue(propertyName, propertyDescription)
+  getCorporateToLocalOffset()
+  /**
+   * Returns login name to communicate with Server (logged user login name)
+   * @returns login name of current user
+   */
+  getCurrentLoginName() : string
+  /**
+   * Returns User id to communicate with Server (logged user id)
+   * @returns User ID
+   */
+  getCurrentUserID() : string
+  getCurrentWindow()
+  getDatabase()
+  getDateFormatByPattern(pattern)
+  getDecimalPattern(precision, scale)
+  getDirtyItems()
+  getDocumentBodySize(document)
+  getDotNetDatePattern(innovatorDatePattern)
+  getElementsByClass(searchClass, node)
+  getElementsById(doc, tag, id)
+  getEmptySoapResult()
+  /**
+   * get text with faultactor (contains stack trace)
+   * @param xmlDom xml document with soap message
+   */
+  getFaultActor(xmlDom) : string
+  /**
+   * get text with fault details
+   * @param xmlDom xml document with soap message
+   */
+  getFaultDetails(xmlDom) : string
+  /**
+   * Get text with faultstring
+   * @param xmlDom xml document with soap message
+   */
+  getFaultString(xmlDom) : string
+  getFieldTextWidth(field)
+  /**
+   * @deprecated
+   */
+  getFile(value, fileSelect)
+  getFileItemTypeID()
+  getFileText(fileUrl)
+  getFileURLEx(itemNd)
+  getFormForDisplay(id, mode)
+  getFormId(name)
+  getFromCache(itemID)
+  getHistoryItems(typeName, id)
+  /**
+   * Returns set of "header name" -> "header value" pairs. The headers are used to send request to server.
+   * @returns set of "header name" -> "header value" pairs. The headers are used to send request to server.
+   */
+  getHttpHeadersForSoapMessage(soapAction? : string) : object
+  getI18NXMLResource(resourceFileNm : string, parentUrl4XmlFolder? : string, resourceId? : string) : string
+  getIdentityList() : string
+  getInnovatorUrl() : string
+  getIomSessionContext() : Aras.IOM.I18NSessionContext
+  getIsAliasIdentityIDForLoggedUser() : string
+  getItem(itemTypeName, xpath, body, levels, configPath, select)
+  /**
+   * Method to load all the versions of an item
+   * @param typeName the ItemType name
+   * @param id the id for the item
+   */
+  getItemAllVersions(typeName : string, id : string) : Element[]
+  /**
+   * Method to load an item by id
+   * @param typeName the ItemType name
+   * @param id the id for the item
+   * @param levels the levels deep for the returned item configuration
+   * @param configPath the RelationshipType names to include in the item configuration returned
+   * @param select the list of properties to return
+   */
+  getItemById(typeName : string, id : string, levels = 1, configPath = "", select = "") : Element
+  /**
+   * Method to load an item by id
+   * @param typeName the ItemType name
+   * @param keyed_name the keyed_name for the item
+   * @param levels the levels deep for the returned item configuration
+   * @param configPath the RelationshipType names to include in the item configuration returned
+   * @param select the list of properties to return
+   */
+  getItemByKeyedName(typeName : string, keyed_name : string, levels = 1, configPath = "", select = "") : Element
+  /**
+   * Method to load an item by id
+   * @param typeName the ItemType name
+   * @param name the name for the item
+   * @param levels the levels deep for the returned item configuration
+   * @param configPath the RelationshipType names to include in the item configuration returned
+   * @param select the list of properties to return
+   */
+  getItemByName(typeName : string, name : string, levels = 1, configPath = "", select = "") : Element
+  getItemFromServer(itemTypeName, id, selectAttr, related_expand, language)
+  getItemFromServerByName(itemTypeName, name, selectAttr, related_expand)
+  getItemFromServerWithRels(itemTypeName, id, itemSelect, reltypeName, relSelect, related_expand)
+  /**
+   * Method to load the latest version for the item
+   * @param itemTypeName the ItemType name
+   * @param itemId the id for the item
+   *
+   */
+  getItemLastVersion(typeName : string, itemId : string, preventDefaultErrorMessage = false) : Element
+  getItemLastVersionEx(itemNd : Element)
+  getItemNextStates(typeName, id)
+  /**
+   * Method to get the value of an element on the node.
+   * The item is the node and the property is the element.
+   * @param node the item object
+   * @param element the property to set
+   */
+  getItemProperty(node : Element, element : string, defaultVal? : string) : string
+  /**
+   * Method to get the value of an attribute on an element on the node.
+   * The item is the node and the property is the element.
+   * @param node the item object
+   * @param element the property to get
+   * @param attribute the name of the attribute
+   */
+  getItemPropertyAttribute(node : Element, element : string, attribute : string) : string
+  getItemPropertyTranslations(item, property)
+  getItemRelationship(item, relTypeName, relID, useServer)
+  getItemRelationships(itemTypeName, itemId, relsName, pageSize, page, body, forceReplaceByItemFromServer)
+  getItemRelationshipsEx(itemNd, relsName, pageSize, page, body, forceReplaceByItemFromServer)
+  getItemTranslation(srcNode, mlPropNm, lang, defaultVal, foundNodeCb)
+  getItemTranslation(srcNode, mlPropNm, lang, defaultVal, foundNodeCb)
+  getItemTranslationAttribute(srcNode, mlPropNm, lang, attribute, defaultVal)
+  getItemTranslationAttribute(srcNode, mlPropNm, lang, attribute, defaultVal)
+  getItemTypeColor(criteriaValue, criteriaName)
+  /**
+   * Search item by specific criteria.
+   * @deprecated Use getItemTypeForClient() instead.
+   * @param criteriaValue Value of criteria.
+   * @param criteriaName Name of criteria for search. Can be 'id' or 'name'. 'name' by default.
+   */
+  getItemTypeDictionary(criteriaValue : string, criteriaName : 'id'|'name' = "name") : object
+  getItemTypeDictionaryJson(criteriaValue, criteriaName)
+  /**
+   * Search item by specific criteria.
+   * @param criteriaValue Value of criteria.
+   * @param criteriaName Name of criteria for search. Can be 'id' or 'name'. 'name' by default.
+   */
+  getItemTypeForClient(criteriaValue : string, criteriaName : 'id'|'name' = "name") : Aras.IOM.Item
+  getItemTypeForClientFromCache(criteriaValue, criteriaName)
+  getItemTypeId(name)
+  getItemTypeName(id)
+  getItemTypeNodeForClient(criteriaValue, criteriaName)
+  getItemTypeProperties(itemType)
+  /**
+   * Method to load an item by id
+   * @param typeName the ItemType name
+   * @param id the id for the item
+   * @param levels the levels deep for the returned item configuration
+   * @param configPath the RelationshipType names to include in the item configuration returned
+   * @param select the list of properties to return
+   */
+  getItemUsingIdAsParameter(typeName : string, id : string, levels = 1, configPath = "", select = "") : Element
+  getItemWhereUsed(typeName, id)
+  getItemsOfFileProperties(itemNode, ItemTypeNode, eachFileCallback)
+  /**
+   * Method to get key field values for an item
+   * @param id the id for the item
+   */
+  getKeyedName(id : string, itemTypeName = "") : string
+  getKeyedNameAttribute(node, element)
+  getKeyedNameAttribute(node, element)
+  getKeyedNameEx(itemNd)
+  getLCStateLabel(currentStateId, soapSendCaller, callback)
+  getLanguageDirection(languageCode)
+  getLanguagesResultNd()
+  getLessStrictDateFormat(dateFormat)
+  /**
+   * Method to get the Filter Value for a List item
+   * @param listID the id for the List
+   * @param is_bgrequest
+   */
+  getListFilterValues(listID : string, is_bgrequest : boolean)
+  getListId(name)
+  /**
+   * Method to get the Values for a List item
+   * @param listId the id for the List
+   * @param is_bgrequest
+   */
+  getListValues(listID : string, is_bgrequest? : boolean) : Element[]
+  getLocalesResultNd()
+  /**
+   * User item representing the user logged in is a special item
+   * and thus is stored in the separate DOM.
+   */
+  getLoggedUserItem() : boolean|Element
+  getLoginName() : string
+  getMainArasObject() : arasObj
+  getMainWindow() : Window
+  /**
+   * @param xmlDom xml document with soap message
+   */
+  getMessageNode(xmlDom : object)
+  getMorphaeList(itemType)
+  getMostTopWindowWithAras(windowObj : Window) : Window
+  /**
+   * Method to get the value of an element on the node.
+   * The item is the node and the property is the element.
+   * @param node the item object
+   * @param element the property to set
+   */
+  getNodeElement(node : Element, element : string, defaultVal? : string) : string
+  /**
+   * Method to get the value of an attribute on an element on the node.
+   * The item is the node and the property is the element.
+   * @param node the item object
+   * @param element the property to get
+   * @param attribute the name of the attribute
+   */
+  getNodeElementAttribute(node : Element, element : string, attribute : string) : string
+  getNodeTranslationElement(srcNode, mlPropNm, lang, defaultVal, foundNodeCb)
+  getNodeTranslationElementAttribute(srcNode, mlPropNm, lang, attribute, defaultVal)
+  getNotifyByContext(wnd : Window) : (message : string, options : {
+    timeout : number,
+    position : 'top-right'|'bottom-left'|'bottom-right'|'top-left',
+    type : 'info'|'warning'|'success'|'error'
+  }) => void
+  getOpenedWindowsCount(closeAllDuringLooping)
+  GetOperationName_PurgeAndDeleteItem(purgeORdelete)
+  getPermissions(access_type, itemID, typeID, typeName)
+  getPolymorphicsWhereUsedAsPolySource(itemTypeId)
+  getPreferenceItem(prefITName, specificITorRTId)
+  getPreferenceItemProperty(prefITName, specificITorRTId, propNm, defaultVal)
+  getPropertiesOfTypeFile(ItemTypeNd)
+  getRealPropertyForForeignProperty(foreignProperty, currentItemType)
+  getRelatedItem(item)
+  getRelationshipType(id : string) : Aras.IOM.Item
+  getRelationshipTypeId(name : string) : string
+  getRelationshipTypeName(id : string) : string
+  /**
+   * Method to get the Relationships for an item
+   * @param item the item
+   * @param typeName the ItemType name for the Relationships
+   */
+  getRelationships(item : Element, typeName : string) : boolean | Element[]
+  getResource()
+  getResources(solution, keys)
+  getSavedSearches(itemTypeName, location, autoSavedOnly, savedSearchId2Return)
+  getScriptsURL(additionalPath : string) : string
+  getSearchMode(searchModeId)
+  /**
+   * @returns Array of all SearchMode items or with particular item if {searchModeId} was passed
+   */
+  getSearchModes(searchModeId : string) : Array
+  getSelectCriteria(itemTypeId, isForRelationshipsGrid, xProperties)
+  getServerBaseURL() : string
+  getServerURL() : string
+  getSessionContextLanguageCode()
+  getSessionContextLocale()
+  getSeveralListsValues(listsArray, is_bgrequest? : boolean, readyResponseIfNeed? : boolean)
+  getTopHelpUrl() : string
+  getUnlockEditStateItemsXml()
+  getUpdatedPreferenceItemsXml()
+  getUpdatedSavedSearchesXml()
+  getUserID() : string
+  getUserReportServiceBaseUrl() : string
+  /**
+   * @returns return "admin" if logged user has Administrators or SuperUser Identity
+   * otherwise return "user"
+   */
+  getUserType() : "admin"|"user"
+  getVariable(varName)
+  /**
+   * Get Vault Server ID for current User
+   * @returns id of Vault Server
+   */
+  getVaultServerID() : string
+  /**
+   * Return Vault Server url for current User
+   */
+  getVaultServerURL() : string
+  getVisiblePropertiesXPath(itemTypeName, getForRelshipGrid)
+  getXmlPreferenceItemWithUpdatedLayoutItem(layoutPreferenceItem)
+  getvisiblePropsForItemType(currItemType)
+  /**
+   * check if xmldom (soap message) contains Fault
+   * @param xmlDom xml document with soap message
+   * @param ignoreZeroFault ignore zero faultcode or not
+   */
+  hasFault(xmlDom, ignoreZeroFault : boolean) : boolean
+  /**
+   * Check if xmldom (soap message) contains Message
+   * @param xmlDom xml document with soap message
+   */
+  hasMessage(xmlDom : object)
+  /**
+   * Invoke the Method associated with an action.
+   * @param action the the Action item
+   * @param itemTypeID
+   * @param thisSelectedItemID
+   */
+  invokeAction(action : string, itemTypeID : string, thisSelectedItemID : string)
+  isAdminUser() : boolean
+  isClItemCompatibleWithIT(clipboardItem, itemTypeID)
+  isClItemCompatibleWithRT(clipboardItem, targetRelatedTN)
+  isClassPathRoot(class_path)
+  isDirtyItems()
+  isDirtyEx(itemNd)
+  isEditStateEx(itemNd)
+  /**
+   * Checks if id is being processed in async operation.
+   * @param id
+   */
+  isIdBeingProcessed(id : string) : boolean
+  isInCache(itemID)
+  isInteger(propertyValue)
+  isLCNCompatibleWithIT(itemTypeID)
+  isLCNCompatibleWithRT(targetRelatedTN)
+  isLCNCompatibleWithRTOnly(targetRelationshipTN)
+  isLocalAuthenticationType()
+  isLocked(itemNd : Element) : boolean
+  isLockedByUser(itemNd : Element) : boolean
+  isNeedToDisplaySSVCSidebar(itemNd, formType)
+  isNegativeInteger(propertyValue)
+  isNew(itemNd : Element) : boolean
+  isPolymorphic(itemType)
+  isPositiveInteger(propertyValue)
+  isPropFilledOnServer(propName)
+  isPropertyValueValid(propertyDef, propertyValue, inputLocale)
+  isTempEx(itemNd)
+  /**
+   * Method to test ID value to be temporary.
+   * @param id ID to test.
+   * @returns is ID temporary.
+   */
+  isTempID(id : string) : boolean
+  /**
+   * Indicate whether window is closed.
+   * Supposition: sometimes invoking of property window.closed launch exception "Permission denied". (After applying patch KB918899)
+   */
+  isWindowClosed(window)
+  loadItems(typeName, body, levels, pageSize, page, configPath, select)
+  lockItem(itemID, itemTypeName)
+  lockItemEx(itemNode)
+  login()
+  /**
+   * Method to logoff the Innovator Server and close the session.
+   */
+  logout()
+  makeItemsGridBlank(saveSetups)
+  mergeItem(oldItem, newItem)
+  mergeItemRelationships(oldItem, newItem)
+  mergeItemsSet(oldSet, newSet)
+  mvListPropertyValueToArray(val)
+  newArray()
+  newFileItem(fileNameOrObject)
+  newIOMInnovator(contextAras? : arasObj) : Aras.IOM.Innovator
+  newIOMItem(itemTypeName? : string, action? : string) : Aras.IOM.Item
+  newItem(itemTypeName : string, itemTypeNdOrSpecialArg? : any) : Element
+  /**
+   * Method to create a new element (property) for the item node and set the value of an attribute on an element on the node.
+   * The item is the node and the property is the element.
+   * @param node the item object
+   * @param element the property to set
+   * @param attribute the name of the attribute
+   * @param value the value for the attribute
+   */
+  newItemPropertyAttribute(node : Element, element : string, attribute : string, value : string)
+  newObject()
+  newQryItem(itemTypeName)
+  newRelationship(relTypeId, srcItem, searchDialog, wnd, relatedItem, relatedTypeName, bTestRelatedItemArg, bIsDoGetItemArg, descByTypeName)
+  newUIResource(solution)
+  parse2NeutralEndOfDayStr(dtObj)
+  pasteRelationship(parentItem, clipboardItem, as_is, as_new, targetRelationshipTN, targetRelatedTN, showConfirmDlg)
+  populateRelationshipsGrid(bodyStr)
+  populateRelationshipsTables(bodyStr)
+  prepareItem4Save(itemNd)
+  /**
+   * Method to print the frame
+   * @param frame the frame object
+   */
+  printFrame(frame : object)
+  promote(itemTypeName, itemID, stateName, comments)
+  promoteEx(itemNd, stateName, comments, soapController)
+  promoteItem_implementation(promoteParams, soapController)
+  prompt(msg, defValue, argwin)
+  PurgeAndDeleteItem_CommonPart(ItemTypeName, ItemId, silentMode, purgeORdelete)
+  PurgeAndDeleteItem_CommonPartEx(itemNd, silentMode, purgeORdelete)
+  purgeItem(itemTypeName, itemID, silentMode)
+  purgeItemEx(itemNd, silentMode)
+  rebuildView(viewId)
+  RefillWindow(itemNd, win, isReloadFrm)
+  refreshItemsGrid(itemTypeName, itemID, updatedItem, itemsGrid)
+  refreshWindows(message, results, saveChanges)
+  /**
+   * Register Handler for event by win
+   * see fireEvent description for details
+   */
+  registerEventHandler(eventName, win, handler)
+  removeFromCache(item)
+  RemoveGarbage_PurgeAndDeleteItem(ItemTypeName, ItemId, DeletedItemTypeName, relationship_id)
+  /**
+   * Removes id from a list of ids which are being processed in async operation.
+   * @param id
+   */
+  removeIdBeingProcessed(id : string)
+  removeItemPropertyAttribute(node : Element, element : string, attribute : string)
+  removeItemTranslation(srcNode, mlPropNm, lang)
+  removeItemTranslationAttribute(srcNode, mlPropNm, lang, attribute)
+  removeItemTranslationAttribute(srcNode, mlPropNm, lang, attribute)
+  removeNodeElementAttribute(node : Element, element : string, attribute : string)
+  removeNodeTranslationElementAttribute(srcNode, mlPropNm, lang, attribute)
+  removeVariable(varName)
+  replacePolyItemNodeWithNativeItem(ritem)
+  resetAllItemsAccess(itemTypeName)
+  resetItemAccess(itemTypeName, itemId)
+  resetLifeCycle(itemTypeName, itemID)
+  resetUserPreferences()
+  /**
+   * Invoke the Method associated with a report.
+   * @param report the the Report item
+   * @param itemTypeID is ignored
+   */
+  runClientReport(report, itemTypeID, item)
+  runReport(report, itemTypeID, item)
+  runServerReport(report, itemTypeID, item)
+  saveItem(itemID, confirmSuccess)
+  saveItemEx(itemNd, confirmSuccess, doVersion)
+  saveItemExAsync(itemNd, confirmSuccess, doVersion, isGridUpdate)
+  savePreferenceItems()
+  saveString2File(contentCallback, extension, fileName)
+  saveUICommandHistoryIfNeed(itemTypeValue, itemNd, uiCmd, formName)
+  SelectFileFromPackage(methodName, isMultiselect)
+  selectPropNdsByClassPath(class_path, itemTypeNd, excludePropsWithThisClassPath, ignoreProps2Delete)
+  sendFilesWithVaultApplet(itemNd, statusMsg, XPath2ReturnedNd)
+  sendFilesWithVaultAppletAsync(itemNd, statusMsg, XPath2ReturnedNd)
+  SendSoap_PurgeAndDeleteItem(ItemTypeName, ItemId, purgeORdelete)
+  setActionTargetWindow(win)
+  setCommonPropertyValue(propertyName, propertyValue, propertyDescription)
+  setDatabase(database)
+  setDefaultLifeCycle(itemTypeName, itemID)
+  setDefaultMessage(id, infoOrText, imgURL)
+  setIdentityList(identityList)
+  setItemEditStateEx(itemNd, state)
+  /**
+   * Method to set the value of an element on the node.
+   * The item is the node and the property is the element.
+   * @param srcNode the item object
+   * @param propertyName the property to set
+   * @param value the value for the property
+   * @param applyTheChangeToAllFound flag to signal if the change must be common or local
+   * @param itemTypeNd node representing itemType of srcNode
+   * @return always true.
+   */
+  setItemProperty(srcNode : Element, propertyName : string, value : *, applyTheChangeToAllFound = true, itemTypeNd : * = undefined) : boolean
+  /**
+   * Method to set the value of an attribute on an element on the node.
+   * The item is the node and the property is the element.
+   * @param node the item object
+   * @param element the property to set
+   * @param attribute the name of the attribute
+   * @param value the value for the attribute
+   */
+  setItemPropertyAttribute(node : Element, element : string, attribute : string, value : string)
+  setItemPropertyTranslations(item, property, translations, applyChanges2All)
+  setItemTranslation(srcNode, mlPropNm, value, lang)
+  setItemTranslation(srcNode, mlPropNm, value, lang)
+  setItemTranslationAttribute(srcNode, mlPropNm, lang, attribute, value)
+  setItemTranslationAttribute(srcNode, mlPropNm, lang, attribute, value)
+  setLoginName(loginName)
+  /**
+   * Method to set the value of an element on the node.
+   * The item is the node and the property is the element.
+   * @param srcNode the item object
+   * @param propertyName the property to set
+   * @param value the value for the property
+   * @param applyTheChangeToAllFound flag to signal if the change must be common or local
+   * @param itemTypeNd node representing itemType of srcNode
+   * @return always true.
+   */
+  setNodeElement(srcNode : Element, propertyName : string, value : *, applyTheChangeToAllFound = true, itemTypeNd : * = undefined) : boolean
+  /**
+   * Method to set the value of an attribute on an element on the node.
+   * The item is the node and the property is the element.
+   * @param node the item object
+   * @param element the property to set
+   * @param attribute the name of the attribute
+   * @param value the value for the attribute
+   */
+  setNodeElementAttribute(node : Element, element : string, attribute : string, value : string)
+  /**
+   * Method to set the value of an element on the node
+   * and set action attribute on the node, if it is absent.
+   * The item is the node and the property is the element.
+   * @param srcNode the item object
+   * @param element the property to set
+   * @param value the value for the property
+   * @param apply_the_change_to_all_found flag to signal if the change must be common or local
+   * @param action action attribute to be set on the node. By default, if action is not defined
+   * and node action attribute != 'add' or != 'create' we set action 'update'
+   */
+  setNodeElementWithAction(srcNode : *, element : string, value : *, apply_the_change_to_all_found = true, action = "update")
+  setNodeTranslationElement(srcNode, mlPropNm, value, lang)
+  setNodeTranslationElementAttribute(srcNode, mlPropNm, lang, attribute, value)
+  setPreferenceItemProperties(prefITName, specificITorRTId, varsHash)
+  setStatus(text, image)
+  setStatusEx(text, id, image)
+  SetupURLs(startURL, options)
+  setUserID(userID)
+  setUserType(usertype)
+  setUserReportServiceBaseUrl(url)
+  setVariable(varName, varValue)
+  setVarsStorage(varsStorage)
+  setWindowLangAttribute(window)
+  setWindowTitle(window, title)
+  showExceptionDetails(err)
+  showColorDialog(oldColor)
+  ShowContextHelp(itemTypeName)
+  showStatusMessage(id, text, imgURL, imgPosition)
+  showValidationMsg(ownerWindow)
+  /**
+   * send xml to InovatorServer and return result.
+   * @param methodName - string with Innovator Server method name (ApplyItem, GetItem, ...)
+   * @param xmlBody - xml string to send
+   * @param url - url of Innovator Server (by default url is built from this.parent.baseURL)
+   * @param saveChanges 
+   * @param soapController  - an instance of SoapController
+   */
+  soapSend(methodName : string, xmlBody : string, url? : string, saveChanges? : any, soapController? : any) : SOAPResults
+  sortProperties(ndsCollection)
+  TransformVaultServerURL(url)
+  uiCloseWindowEx(itemID)
+  uiDrawFieldEx(fieldNd, propNd, mode, itemTypeNd)
+  uiDrawFormEx(formNd, mode, itemTypeNd, listItems)
+  uiDrawItemInfoTable(itemTypeNd, propsHelper, propertiesArray)
+  uiDrawItemInfoTable4ItemsGrid(itemTypeNd, propertiesHelper)
+  uiDrawItemInfoTableImpl(itemTypeNd, propertiesHelper)
+  uiFieldGetValue(uiField)
+  uiFindAndSetFocusWindowEx(itemID)
+  uiFindWindowEx(itemID)
+  uiFindWindowEx2(itemNd)
+  uiGenerateGridXML(inDom, Dprops, Rprops, typeID, params, getCached)
+  uiGenerateGridXSLT(DescByProps_Arr, RelatedProps_Arr, params, typeID)
+  uiGenerateItemsGridXML(inDom, props, itemtypeID, params)
+  uiGenerateParametersGrid(itemTypeName, classification)
+  uiGenerateRelationshipsGridXML(inDom, Dprops, Rprops, itemTypeId, params, getCached)
+  uiGenerateRelationshipsTabbar(itemTypeName, itemID)
+  uiGenerateRelationshipsTable(itemTypeName, itemID, relationshiptypeID)
+  uiGetElementCoordinates(oNode)
+  uiGetFieldType4Property(propertyNd)
+  uiGetFilteredListEx(fValueNds, filter)
+  uiGetFilteredObject4Grid(itemTypeID, filteredPropName, filterValue)
+  uiGetForm4ItemEx(itemNd, formType)
+  uiGetFormID4ItemEx(itemNd, formType)
+  /**
+   * Case insensitive check whether exists such keyed_name in the ItemType.
+   * Checks if there is an instance of the specified type with a specified keyed name in the DB.
+   * The check is case insensitive if the DB was setup properly.
+   * If instance cannot be defined uniquely - the first matched is used.
+   * If instance doesn't exists in DB then boolean false is returned.
+   * @param itemTypeName - the ItemType name
+   * @param keyed_name - the keyed name
+   * @param skipDialog - skip showing the dialog (default value undefined (false))
+   */
+  uiGetItemByKeyedName(itemTypeName : string, keyed_name : string, skipDialog = false) : boolean|Object
+  uiGetItemInfoTable(itemTypeNd, itemNd, makeTableForItm, appendIdToItmTable, widthsHash, propsArr)
+  uiGetRectangleToShowWindowNearElement(element, windowSize, rectangleInsideElement, eventObject, isGrid)
+  uiGetRelationshipView4ItemTypeEx(itemType : Element) : Element
+  uiGetTOCView4ItemTypeEx(itemType : Element) : Element
+  uiInitItemsGridSetups(currItemType, visibleProps)
+  uiInitRelationshipsGridSetups(relationshiptypeID, Dprops, Rprops, grid_view)
+  uiIsCheckOutPossible(fileItems, ItemCanBeLockedByUser, ItemIsLockedByUser)
+  uiIsCopyFilePossible(fileItems)
+  uiIsParamTabVisible(itemNd, itemTypeName)
+  uiIsParamTabVisibleEx(itemNd, itemTypeName)
+  uiItemCanBeLockedByUser(itemNd, isRelationship, useSrcAccess)
+  uiItemTypeSelectionDialog(itemTypesList, wnd, callback)
+  uiMergeForeignPropertyWithSource(foreignProperty, returnSource)
+  uiNewItemEx(itemTypeName)
+  uiNewItemExAsync(itemTypeId)
+  uiOpenEmptyWindowEx(itemNd)
+  uiOpenWindowEx(itemID, params, alertErrorWin)
+  uiPopulateFormWithItemEx(form, itemNd, itemTypeNd, isEditMode)
+  uiPopulateInfoTableWithItem(sourceItm, doc, sendThumbnailRequestHandler, sendLCStateRequestHandler)
+  uiPopulatePropertiesOnWindow(hostWindow, itemNd, itemTypeNd, formNd, isEditMode, mode, userChangeHandler)
+  uiPrepareDOM4GridXSLT(dom)
+  uiPrepareDOM4XSLT(inDom, itemTypeID, RTorITPrefix, colWidths, colOrder)
+  uiPrepareTableWithColumns(inDom, columnObjects)
+  /**
+   * @param oldItemId- old id of item to be shown
+   * @param itemId   - id of item to be shown //usually itemId==oldItemId
+   * @param editMode - 'view' or 'edit'
+   * @param viewMode - 'tab view', ' or 'openFile'
+   */
+  uiReShowItem(oldItemId : string, itemId : string, editMode? : "view"|"edit", viewMode : "tab view"|"openFile" = "tab view") : boolean | any
+  /**
+   * @param oldItemID - old id of item to be shown
+   * @param itemNd - item to be shown //usually itemId==oldItemId
+   * @param viewMode - "tab view" or "openFile"
+   */
+  uiReShowItemEx(oldItemID : string, itemNd : Element, viewMode : "tab view"|"openFile" = "tab view") : boolean | any
+  uiRegWindowEx(itemID, win)
+  uiShowControlsApiReferenceCommand(isJavaScript)
+  uiShowDialogNearElement(element, dialogUrl, dialogParameters, dialogOptions, dialogSize, rectangleInsideElement, eventObject, isGrid)
+  /**
+   * @param itemTypeName - may be empty string if item is in client cache
+   * @param itemID - obligatory
+   * @param viewMode - 'tab view' or 'openFile' if not specified aras.getVariable('viewMode') is used
+   * @param isTearOff - true or false, if not specified aras.getVariable('TearOff') is used
+   */
+  uiShowItem(itemTypeName : string, itemID : string, viewMode? : 'tab view'|'openFile', isUnfocused : boolean)
+  uiShowItemEx(itemNd, viewMode, isOpenInTearOff, isUnfocused)
+  uiShowItemInFrameEx(frame, itemNd, formType, nestedLevel, formNd4Display, itemTypeNd4Form, userChangeHandler, listItems)
+  uiShowItemLastVersion(itemTypeName, itemId)
+  uiToggleCheckbox(uiField)
+  uiUnregWindowEx(itemID)
+  uiViewXMLInFrame(frame, xmldoc, expandNodes)
+  uiViewXMLstringInFrame(frame, string, expandNodes)
+  uiWriteObject(doc, objectHTML)
+  unlockItem(itemID : string, itemTypeName : string)
+  unlockItemEx(itemNode : Element, saveChanges : boolean) : Element
+  /**
+   * UnRegister Handler for event by win
+   */
+  unregisterEventHandler(eventName : string, win : Window, handler : () => void)
+  updateDomSelectLabel(domSelect)
+  UpdateFeatureTreeIfNeed()
+  updateFilesInCache(itemNd)
+  updateInCache(item)
+  updateInCacheEx(oldItm, newItm)
+  updateItem(itemID)
+  ValidateXml(schemas, xml)
+  versionItem(itemTypeName, itemID)
+  XPathResult(str)
+  XPathFault(str)
+  XPathMessage(str)
+
+  MetadataCache : any
+  IomInnovator : Aras.IOM.Innovator
+}
+
+interface SOAPResults {
+  arasableObj : arasObj
+  results : Document
+  resultsXML : string
+  getResponseText() : string
+  getParseError() : string
+  isFault() : boolean | string
+  getFaultCode() : number | string
+  getFaultString() : string
+  getFaultActor() : string
+  getFaultDetails() : string
+  getServerMessage() : string
+  getResultsBody() : string
+  getResult() : Element
+  getMessage() : Element
+  getMessageValue(key : string) : string
+}
+
+namespace Aras.IOM {
+  interface IServerConnection{
+    /**
+     * Send a request with the specified action and AML to Innovator server and write the obtained response into the outDOM.
+     * @param actionName - Action name (e.g. "ApplyAML", etc.)
+     * @param inDom - AML that has to be sent to the server
+     * @param outDom - Output parameter: empty XmlDocument that is filled with the server response.
+     */
+    CallAction(actionName : string, inDom : Element, outDom : Element)
+    /**
+     * The method is not supported by the class.
+     * @param reason - Reason
+     * @param msg - Message
+     */
+    DebugLog(reason : string, msg : any)
+    /**
+     * The method is not supported by the class.
+     */
+    DebugLogP() : boolean
+    /**
+     * Returns name of the current database in use.
+     */
+    GetDatabaseName() : string
+    /**
+     * Returns all configured databases
+     */
+    GetDatabases() : string[]
+    /**
+     * Returns file full file url. In some cases with AuthenticationBroker's token.
+     */
+    getFileUrl(fileId : string, type : Aras.IOM.UrlType) : string
+    getFileUrls(fileIds : string[], type : Aras.IOM.UrlType) : string[]
+    /**
+     * Returns information about subscription and specified add-on's
+     * @param issuer - Select addons by issuer. Skip if null or empty.
+     * @param addonName - Select add-ons by the add-on name. Skip if null or empty.
+     * @returns subscription info with add-ons in xml format, null if failed
+     */
+    GetLicenseInfo(issuer : string, addonName : string) : string
+    /**
+     * The method is not supported by the class.
+     * @param name - Server operating parameter.
+     * @param defaultvalue - Default value of the parameter.
+     * @returns The default value passed to the method.
+     */
+    GetOperatingParameter(name : string, defaultvalue : any) : any
+    /**
+     * The method is not supported by the class.
+     * @returns null
+     */
+    GetSrvContext() : any
+    /**
+     * If Login() was already called, returns id of the user assosiated with the connection; otherwise throws an exception.
+     * @returns User ID
+     */
+    getUserID() : string
+    GetValidateUserXmlResult() : string
+    /**
+     * Login into Innovator server.
+     * @returns "error" item if login failed; otherwise item representing logged-in user.
+     */
+    Login() : Aras.IOM.Item
+    /**
+     * Logout from Innovator.
+     * @param unlockOnLogout - Pass 'true' if want to unlock locked objects on logout; 'false' otherwise
+     */
+    Logout(unlockOnLogout : boolean)
+    /**
+     * Logout from Innovator (do not unlock locked Items).
+     */
+    Logout()
+    /**
+     * Logout from Innovator.
+     */
+    Logout(unlockOnLogout : boolean)
+  }
+  interface I18NSessionContext {
+    /**
+     * Converts from neutral format into the format specific for the session locale.
+     * @param svalue - Locale specific string representation of a value that has to be converted.
+     * @param vtype - Type of the value; only the following types are considered to be locale specific - 'date' | 'float' | 'decimal'
+     * @param datePtrn - The parameter is taken into consideration only if vtype='date'. In this case the parameter can have one the following values: short_datelong_dateshort_date_timelong_date_timeshort_timelong_time
+     * @returns Locale specific string representation of the svalue.
+     */
+    ConvertFromNeutral(svalue : string, vtype : string, datePtrn : string) : string
+    /**
+     * Converts a date-time in the time zone of the session in neutral format to a string that represents the same moment of time in UTC.
+     * @param neutralStr - A string that represent a date-time in the time zone of the session in neutral format.
+     * @param outPattern - Invariant culture date time format.
+     * @returns The convertation result.
+     */
+    ConvertNeutralToUtcDateTime(neutralStr : string, outPattern : string) : string
+    /**
+     * Convert svalue that is a string representation of value of type vtype into the neutral format. It is assumed that svalue has a format that is a valid format for the session locale.
+     * @param svalue - Locale specific string representation of a value that has to be converted.
+     * @param vtype - Type of the value; only the following types are considered to be locale specific - 'date' | 'float' | 'decimal'
+     * @param datePtrn - The parameter is taken into consideration only if vtype='date'. In this case user can specify the exact format that is used in the string representation of a date in svalue. In case vtype='date' but the parameter is not specified or passed as null or empty string then an attempt is made to parse the svalue assuming that it has a valid format for the session locale.
+     */
+    ConvertToNeutral(svalue : string, vtype : string, datePtrn : string) : string
+    /**
+     * Converts utcStr date to string representing the same moment of time in the time zone of the session in neutral format.
+     * @param utcStr - If utcStr doesn't have an offset it's interpreted as UTC date/time; i.e. as it would have offset +0000. If the parameter has an offset then it's interpreted as the exact moment of time that is specified by the parameter.
+     * @param inPattern - Invariant culture date time format.
+     * @returns The convertation result.
+     */
+    ConvertUtcDateTimeToNeutral(utcStr : string, inPattern : string) : string
+    /**
+     * Returns offset in minutes between corporate time zone and the local time zone of the client. If the corporate time zone is not defined by the Innovator then '0' is returned.
+     * @returns Offset in minutes
+     */
+    GetCorporateToLocalOffset() : number
+    /**
+     * Returns code of the default language.
+     * @returns Language code, e.g. "en"
+     */
+    GetDefaultLanguageCode() : string
+    /**
+     * Returns suffix of the default language.
+     * @returns Language suffix, e.g. "_en"
+     */
+    GetDefaultLanguageSuffix() : string
+    /**
+     * Returns Innovator language code for the session language.
+     * @returns Language code, e.g. "en"
+     */
+    GetLanguageCode() : string
+    /**
+     * Returns suffix of the language for the session language.
+     * @returns Language suffix, e.g. "_en"
+     */
+    GetLanguageSuffix() : string
+    /**
+     * Returns locale of the current session.
+     * @returns Locale, e.g. "en-US"
+     */
+    GetLocale() : string
+    /**
+     * Returns time zone of the session.
+     * @returns Time zone, e.g. "US Eastern Standard Time". The value is one of keys from the registry entry: HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Time Zones
+     */
+    GetTimeZone() : string
+    /**
+     * Returns locale specific date-time pattern that corresponds to the passed Innovator pattern (e.g. 'short_date').
+     * @param innovatorDatePattern - One of possible values: short_datelong_dateshort_date_timelong_date_timeshort_timelong_time
+     * @returns Date-time pattern, e.g. "yyyy-MM-dd"
+     */
+    GetUIDatePattern(innovatorDatePattern : string) : string
+  }
+  interface Innovator {
+    /**
+     * Sends request to Innovator server and returns server response as an item.
+     * @param AML - AML script to be sent to Innovator server.
+     * @returns Server response.
+     */
+    applyAML(AML : string) : Aras.IOM.Item
+    /**
+     * Apply a method by name, passing a string value as its body.
+     * @param methodName - Name of the method.
+     * @param body - Context for the method (method item).
+     */
+    applyMethod(methodName : string, body : string) : Aras.IOM.Item
+    /**
+     * Sends SQL request to Innovator server and returns server response as an Item.
+     * @param sql - SQL to be sent to Innovator server.
+     * @returns Server response.
+     */
+    applySQL(sql : string) : Aras.IOM.Item
+    /**
+     * Computes the MD5 hash value for the specified string.
+     * @returns MD5 hash value.
+     */
+    calcMD5(val : string) : string
+    /**
+     * Consumes license for feature
+     * @param featureName - the name on the feature
+     * @returns Returns id of consumed license
+     */
+    ConsumeLicense(featureName : string) : string
+    /**
+     * Returns an Item where the nodeList property of the Item contains Activity Items.
+     * @param state - InBaseket view mode; possible values - "Active" | "Pending" | "Both".
+     * @param userId - User ID.
+     */
+    getAssignedActivities(state : string, userId : string) : Aras.IOM.Item
+    /**
+     * Returns the server connection set on the instance.
+     * @returns Server connection object that implements IServerConnection interface. The real type of the server connection object depends on what was passed to the IomFactory.CreateInnovator(IServerConnection) when the instance of the Innovator class was created.
+     */
+    getConnection() : Aras.IOM.IServerConnection
+    /**
+     * Returns file full file url. In some cases with AuthenticationBroker's token.
+     */
+    getFileUrl(fileId : string, type : Aras.IOM.UrlType) : string
+    getFileUrls(fileIds : System.Collections.ArrayList, type : Aras.IOM.UrlType) : System.Collections.ArrayList
+    /**
+     * Returns current internationalization context. Aras.IOM.I18NSessionContext
+     * @returns Current I18NSessionContext of the session.
+     */
+    getI18NSessionContext() : Aras.IOM.I18NSessionContext
+    /**
+     * Returns an Item object that matches the ItemType name and ID for the Item. Aras.IOM.Innovator.getItemByKeyedName(System.String,System.String)
+     * @param itemTypeName - Name of the ItemType.
+     * @param id - Item's ID.
+     * @returns If request to the server failed the method returns an "error" item; if no item with specified type and id found in the database the method returns 'null'; otherwise the method returns the found item.
+     */
+    getItemById(itemTypeName : string, id : string) : Aras.IOM.Item
+    /**
+     * Returns an Item object that matches the ItemType name and keyed name for the Item. Aras.IOM.Innovator.getItemById(System.String,System.String)
+     * @param itemTypeName - Name of the ItemType.
+     * @param keyedName - Keyed name for the searched item.
+     * @returns If request to the server failed the method returns an "error" item; if no item with specified type and id found in the database the method returns 'null'; otherwise the method returns the found item.
+     */
+    getItemByKeyedName(itemTypeName : string, keyedName : string) : Aras.IOM.Item
+    /**
+     * Returns an Item with the node property referencing the first found <Item> node from the passed ArasXmlDocument.
+     * @param dom - Instance of ArasXmlDocument.
+     * @returns null if passed ArasXmlDocument doesn't have an <Item> node; new Item otherwise.
+     */
+    getItemInDom(dom : Element) : Aras.IOM.Item
+    /**
+     * A new 32 character hex string based on a GUID.
+     * @returns New GUID.
+     */
+    getNewID() : string
+    /**
+     * Returns the next sequence value by sequence name.
+     * @param sequenceName - Sequence name.
+     * @returns New sequence value if request to the server succeeded, null otherwise.
+     */
+    getNextSequence(sequenceName : string) : string
+    /**
+     * Returns aliases of the logged-in user.
+     * @returns Comma delimited string of Identity ID's; if request to the server failed or no aliases were found the return value is an empty string.
+     */
+    getUserAliases() : string
+    /**
+     * Returns id of the user assosiated with a given instance of Innovator if this user is currently logged in, otherwise throws "Not logged in" exception.
+     * @returns User id.
+     */
+    getUserID() : string
+    /**
+     * Returns a new "error" item.
+     * @param explanation - Is used to populate the <faultstring> tag inside <Fault> node. According to the SOAP 1.1 specification the faultstring element is intended to provide a human readable explanation of the fault and is not intended for algorithmic processing. Note, that passed message is set as InnerText on the <faultstring> element without any pre-processing, so symbols like '<', '>', etc. will be escaped.
+     * @returns Created "error" item.
+     */
+    newError(explanation : string) : Aras.IOM.Item
+    /**
+     * Returns a new Item. Aras.IOM.Item.newItem
+     * @returns Newly created instance of Item.
+     */
+    newItem() : Aras.IOM.Item
+    /**
+     * Returns a new Item with the specified type. Aras.IOM.Item.newItem(System.String)
+     * @param itemTypeName - Name of the ItemType.
+     * @returns Newly created instance of Item.
+     */
+    newItem(itemTypeName : string) : Aras.IOM.Item
+    /**
+     * Returns a new Item with the specified type and action. Aras.IOM.Item.newItem(System.String,System.String)
+     * @param itemTypeName - Name of the ItemType.
+     * @param action - Name of action (e.g. "get", "update", etc.)
+     * @returns Newly created instance of Item.
+     */
+    newItem(itemTypeName : string, action : string) : Aras.IOM.Item
+    /**
+     * Returns an Item where the text passed in as the argument is the body for the <Result> tag.
+     * @param resultBody - Text to be set as the body for the <Result> tag.
+     * @returns Created item.
+     */
+    newResult(resultBody : string) : Aras.IOM.Item
+    /**
+     * Creates new ArasXmlDocument.
+     * @returns Instance of System.Xml.ArasXmlDocument
+     */
+    newXMLDocument() : Element
+  }
+  
+  interface Item {
+    /**
+     * Add specified item as a relationship item to the instance.
+     * @param item - Items to be added to item's relationships.
+     */
+    addRelationship(item : Aras.IOM.Item)
+    /**
+     * Appends passed item to this.nodeList.
+     * @param item - Item to append
+     */
+    appendItem(item : Aras.IOM.Item)
+    /**
+     * Sets action attribute on the item and applies the AML, which is the XML of this.dom.
+     * @param action - Action name. Overwrites current action set on the item. Note, that action can also be set when item is created or by Item.setAction(...) method. 
+     * @returns Returns an Item where the dom property is the XML returned from the server. The dom may contain an Item, a forest of Items (i.e. a disjoint union of AML trees), or an error.
+     */
+    apply(action : string) : Aras.IOM.Item
+    /**
+     * Sets specified properties and applies the AML, which is the XML of this.dom.
+     * @param argsObject - A collection of name-value pairs where 'name' is interpreted as 'property name' and 'value' as the property value. Specified in the collection properties are set on the item prior to applying its AML. 
+     * @returns Returns an Item where the dom property is the XML returned from the server. The dom may contain an Item, a forest of Items (i.e. a disjoint union of AML trees), or an error.
+     */
+    apply(argsObject : object) : Aras.IOM.Item
+    /**
+     * Applies the AML, which is the XML of this.dom.
+     * @returns Returns an Item where the dom property is the XML returned from the server. The dom may contain an Item, a forest of Items (i.e. a disjoint union of AML trees), or an error.
+     */
+    apply() : Aras.IOM.Item
+    /**
+     * Sets action attribute on the item; sets specified properties and applies the AML, which is the XML of this.dom.
+     * @param action - Action name. Overwrites current action set on the item. Note, that action can also be set when item is created or by Item.setAction(...) method. 
+     * @param argsObject - A collection of name-value pairs where 'name' is interpreted as 'property name' and 'value' as the property value. Specified in the collection properties are set on the item prior to applying its AML. 
+     * @returns Returns an Item where the dom property is the XML returned from the server. The dom may contain an Item, a forest of Items (i.e. a disjoint union of AML trees), or an error.
+     */
+    apply(action : string, argsObject : object) : Aras.IOM.Item
+    /**
+     * Applies the AML, which is the XML of 'this.dom'.
+     * @param action - The action argument is optional and if passed is assigned to the action attribute. The action can be assigned when the Item was created or by the setAction() method.
+     * @param argsObject - A collection of name-value pairs where 'name' is interpreted as 'property name' and 'value' as the property value. Specified in the collection properties are set on the item prior to applying its AML. 
+     * @param location - The location argument value is either client or server and is only meaningful on the client side. The location is optional and defaults to server. If location is client the Method specified by the action attribute value is loaded into the client and is evaluated as an anonymous function for the Item object so the code is evaluated with the context object.
+     * @returns Returns an Item where the dom property is the XML returned from the server. The dom may contain an Item, a forest of Items (i.e. a disjoint union of AML trees), or an Error.
+     */
+    apply(action : string, argsObject : object, location : string) : Aras.IOM.Item
+    /**
+     * Performs XSL transformation of the item's DOM and returns the result of the transformation. IMPORTANT: Be very carefull when using slylesheets from untrusted urls, there's a possibility to use scripts in the stylesheets with the code that can cause damage. Make sure that the stylesheet doesn't contain intrader's script code before using.
+     * @param xslStylesheet - If type='text' then it's XML text for the stylesheet; if type='url' then it's URL of a stylesheet file.
+     * @param type - The type argument is either 'text' or a 'url' (case insensitive).
+     * @returns String that represents XML of the item's DOM after XSL transformation.
+     */
+    applyStylesheet(xslStylesheet : string, type : string) : string
+    /**
+     * Attach physical file to the item. Calling the method means that the physical will be streamed to the server when apply() is called on the item.
+     * @param filePath - Path to the physical file.
+     */
+    attachPhysicalFile(filePath : string)
+    /**
+     * Attach physical file to the item. Calling the method means that the physical will be streamed to the server when apply() is called on the item.
+     * @param filePath - Path to the physical file.
+     * @param vaultServerId - Vault server id.
+     */
+    attachPhysicalFile(filePath : string, vaultServerId : string)
+    /**
+     * Cancels the workflow process. Item's type must be "Workflow Process".
+     */
+    cancelWorkflow()
+    /**
+     * Checkout physical file from the vault to the specified local directory.
+     * @param dir - Path to the directory to which the file will be checked out. The path can be either relative to the location of the client executable or absolute.
+     * @returns If checkout has failed the method returns an "error" item; otherwise this is returned.
+     */
+    checkout(dir : string) : Aras.IOM.Item
+    /**
+     * Clones the item.
+     * @param cloneRelationships - If true, all relationships of the item are cloned as well.
+     * @returns Cloned item.
+     */
+    clone(cloneRelationships : boolean) : Aras.IOM.Item
+    /**
+     * Closes the workflow process. Item's type must be "Workflow Process".
+     */
+    closeWorkflow()
+    /**
+     * Creates an item with the specified type and action and sets it as the specified property of this item.
+     * @param propName - Name of property.
+     * @param type - Type of the item property.
+     * @param action - Name of the action that will be set on the item property.
+     * @returns Created item with the specified type and action.
+     */
+    createPropertyItem(propName : string, type : string, action : string) : Aras.IOM.Item
+    /**
+     * Creates an item with the specified type and action and sets it as the related item on this item.
+     * @param type - Type of the related item.
+     * @param action - Name of the action that will be set on created related item.
+     * @returns Created related item with specified type and action.
+     */
+    createRelatedItem(type : string, action : string) : Aras.IOM.Item
+    /**
+     * Creates new <Item> node with specified 'type' and 'action' under <Relationships> node inside this.node.
+     * @param type - Value of attribute 'type' that will be set on the created <Item> node.
+     * @param action - Value of attribute 'action' that will be set on the created <Item> node.
+     * @returns Item that reference newly created <Item> node. Returned item shares it's DOM with this item, i.e. both items reference the same instance of ArasXmlDocument throught their dom properties.
+     */
+    createRelationship(type : string, action : string) : Aras.IOM.Item
+    /**
+     * A reference to the instance of ArasXmlDocument that holds the data for the Item in the AML format. ArasXmlDocument is an alias that represents System.Xml.XmlDocument when IOM namespace is used from .NET (C#, VBScript) and MSXML2.IXMLDOMDocument when it used from COM (JavaScript).
+     */
+    dom : Element
+    /**
+     * Send e-mail to the specified identity. In order to do so, the method sends a special request to the Innovator server.
+     * @param emailItem - Item of type "EMail Message"
+     * @param identityItem - Item of type "Identity"
+     * @returns 'true' if mail was successfully sent, 'false' otherwise
+     */
+    email(emailItem : Aras.IOM.Item, identityItem : Aras.IOM.Item) : boolean
+    /**
+     * Fetches from server default values for all properties of the item's ItemType and sets them on the item.
+     * @param overwrite_current - If 'true', overwrite existing property values.
+     * @returns If fetching failed, returns "error" item that contains information about the failure. Otherwise, returns this with set property values.
+     */
+    fetchDefaultPropertyValues(overwrite_current : boolean) : Aras.IOM.Item
+    /**
+     * Downloads a file to target path.
+     * @param propertyName - Name of property of type File for which physical file needs to be downloaded
+     * @param targetPath - Path to folder or file to which physical file should be downloaded. Here is examples of possible values: - Folder path, example: C:/temp/ - Full file path, example: C:/temp/1.txt
+     * @param mode - Responsible for reflecting in which mode operation should be completed. 
+     * @returns Item of type File. Property "checkedout_path" of item will be populated by the path to which file was downloaded.
+     */
+    fetchFileProperty(propertyName : string, targetPath : string, mode : Aras.IOM.FetchFileMode) : Aras.IOM.Item
+    /**
+     * Fetches from the server the locked status of the item using the item's ID.
+     * @returns  -1 - failed to fetch item's lock status from server  0 not locked  1 locked by user  2 locked by other 
+     */
+    fetchLockStatus() : number
+    /**
+     * Fetches relationships of specified type from the server and sets them on the item.
+     * @param relationshipTypeName - Name of the relationship type.
+     * @returns If server request failed the method returns an "error" item; otherwise it returns this.
+     */
+    fetchRelationships(relationshipTypeName : string) : Aras.IOM.Item
+    /**
+     * Fetches relationships of specified type from the server and sets them on the item. Specified select list will be set on the request AML.
+     * @param relationshipTypeName - Name of the relationship type.
+     * @param selectList - Select list that is set on attribute 'select' of the request (see "Programmer's Guide" for more info on format of select list).
+     * @returns If server request failed the method returns an "error" item; otherwise it returns this.
+     */
+    fetchRelationships(relationshipTypeName : string, selectList : string) : Aras.IOM.Item
+    /**
+     * Fetches relationships of specified type from the server and sets them on the item. Specified select list and order are set on the request AML.
+     * @param relationshipTypeName - Name of the relationship type.
+     * @param selectList - Select list that is set on attribute 'select' of the request (see "Programmer's Guide" for more info on format of select list).
+     * @param orderBy - The value is set on attribute 'order_by' of the request (see "Programmer's Guide" for more info on format of 'order_by').
+     * @returns If server request failed the method returns an "error" item; otherwise it returns this.
+     */
+    fetchRelationships(relationshipTypeName : string, selectList : string, orderBy : string) : Aras.IOM.Item
+    /**
+     * Returns the 'action' attribute from the Item node. Aras.IOM.Item.getAttribute(System.String)
+     * @returns Value of the 'action' attribute if the attribute exists, empty string otherwise
+     */
+    getAction() : string
+    /**
+     * Returns value of the attribute with the specified name on the item's node.
+     * @param attributeName - The qualified name of the attribute.
+     * @returns Attribute value or null if the attribute doesn't exist
+     */
+    getAttribute(attributeName : string) : string
+    /**
+     * Returns value of the attribute with the specified name on the item's node.
+     * @param attributeName - The qualified name of the attribute.
+     * @param defaultValue - Default value of the attribute.
+     * @returns Attribute value if the attribute exists, default value otherwise
+     */
+    getAttribute(attributeName : string, defaultValue : string) : string
+    /**
+     * Gets error code of the "error" item. Aras.IOM.Item.getErrorCode
+     * @returns Value of <faultcode>. If the item is not an "error" item, empty string is returned.
+     */
+    getErrorCode() : string
+    /**
+     * Returns details of the error item.
+     * @returns If the instance is not an error item an empty string is retured.
+     */
+    getErrorDetail() : string
+    /**
+     * Returns the content of the <faultactor> element of SOAP Fault element.
+     * @returns If the instance is not an error item, an empty string is returned.
+     */
+    getErrorSource() : string
+    /**
+     * Returns the error message. Aras.IOM.Item.setErrorString(System.String)
+     * @returns The returned value is obtained from the <faultstring> tag of <Fault>. If the instance is not an error item an emtpy string is returned.
+     */
+    getErrorString() : string
+    /**
+     * Same as getErrorCode(). Aras.IOM.Item.getErrorCode
+     * @returns Value of <faultcode>.
+     */
+    getErrorWho() : string
+    /**
+     * Returns the filename for the attached file. This is only is meaningful if the type="File", otherwise throws an exception.
+     * @returns Name of the physical file attached to the Item of type "File".
+     */
+    getFileName() : string
+    /**
+     * Returns ID of the Item node. According to AML standard ID could be set on <Item> either as the attribute with name 'id' or as a sub-tag <id> (i.e. item property) or both.
+     * @returns ID of the item or empty string if ID was not found.
+     */
+    getID() : string
+    /**
+     * Returns instance of Innovator this Item "belongs" to.
+     */
+    getInnovator() : Aras.IOM.Innovator
+    /**
+     * Gets an item by index.
+     * @param index - 0 based index
+     * @returns Found item. Returned item shares its dom with this item (i.e. returned item and this item dom property reference the same instance of ArasXmlDocument).
+     */
+    getItemByIndex(index : number) : Aras.IOM.Item
+    /**
+     * Returns the number of items that the instance represents.
+     * @returns '0' if the item is an error with error code 0 (No Items Found).'-1' if the item is an error of any other type N (where N is a positive integer for number of items that the instance represents) if the item is not an error 
+     */
+    getItemCount() : number
+    /**
+     * Gets an item (single or collection) resolving xpath specified.
+     * @param xpath - XPath for selecting <Item> nodes
+     * @returns Instance of the class that represents either a single item or a collection of items. The collection could be empty. The returned item shares its dom with this item, i.e. returned item dom and this.dom reference the same instance of ArasXmlDocument.
+     */
+    getItemsByXPath(xpath : string) : Aras.IOM.Item
+    /**
+     * Gets item's lock status based on the property locked_by_id.
+     * @returns  0 not locked  1 locked by user  2 locked by other 
+     */
+    getLockStatus() : number
+    /**
+     * Returns Item object with the nodeList containing logical nodes that are children of the this.node. Aras.IOM.Item.isLogicalAras.IOM.Item.newANDAras.IOM.Item.newORAras.IOM.Item.newNOT
+     * @returns Item object with the nodeList containing logical nodes that are direct children of the this.node. The returned item shares its dom with this item.
+     */
+    getLogicalChildren() : Aras.IOM.Item
+    /**
+     * Returns the Item object with the nodeList containing all logical nodes of this.node. Aras.IOM.Item.isLogicalAras.IOM.Item.newANDAras.IOM.Item.newORAras.IOM.Item.newNOT
+     * @returns Item object with the nodeList containing all logical nodes of this.node. The returned item shares its dom with this item.
+     */
+    getLogicalItems() : Aras.IOM.Item
+    /**
+     * Generate new 32 character hex string globally unique identifier.
+     * @returns GUID as a string
+     */
+    getNewID() : string
+    /**
+     * Returns a parent item of the instance.
+     * @returns If this.node doesn't have an ancestor::Item, null is returned.
+     */
+    getParentItem() : Aras.IOM.Item
+    /**
+     * Gets value of the property with the specified name.
+     * @param propertyName - Property name.
+     * @returns If the property is an item-property, ID of the item-property is returned. If the property doesn't exist or it's an item-property without ID, null is returned ( in JavaScript undefined is return) ; otherwise the method returns value of the specified property.
+     */
+    getProperty(propertyName : string) : string
+    /**
+     * Gets value of the property with the specified name.
+     * @param propertyName - Property name.
+     * @param defaultValue - Default value of the property.
+     * @returns If the property is an item-property, ID of the item-property is returned. If the property doesn't exist or it's an item-property without ID, the default value is returned; otherwise the method returns value of the specified property. Note, that if the property has attribute is_null set to 1 and the property value is empty string (e.g. <p1 is_null='1'/> or <p1 is_null='1'></p1>) then the property value is interpreted as null.
+     */
+    getProperty(propertyName : string, defaultValue : string) : string
+    /**
+     * Gets value of the property with the specified name.
+     * @param propertyName - Property name.
+     * @param defaultValue - Default value of the property.
+     * @param lang - Language for which the property value has to be returned. If null value is passed, the language of the current session is assumed.
+     * @returns If the property is an item-property, ID of the item-property is returned. If the property doesn't exist or it's an item-property without ID, the default value is returned; otherwise the method returns value of the specified property name for the specified language.
+     */
+    getProperty(propertyName : string, defaultValue : string, lang : string) : string
+    /**
+     * Gets the specified attribute of the property with the specified name. Aras.IOM.Item.getPropertyCondition(System.String)
+     * @param propertyName - Property name.
+     * @param attributeName - Attribute name
+     * @returns If either property with the specified name or the specified attribute on the property doesn't exist, returns null ( in JavaScript, returns undefined.)
+     */
+    getPropertyAttribute(propertyName : string, attributeName : string) : string
+    /**
+     * Gets the specified attribute of the property with the specified name. Aras.IOM.Item.getPropertyCondition(System.String)
+     * @param propertyName - Property name.
+     * @param attributeName - Attribute name
+     * @param defaultValue - Attribute default value
+     * @returns If either property with the specified name or the specified attribute on the property doesn't exist, returns the default value.
+     */
+    getPropertyAttribute(propertyName : string, attributeName : string, defaultValue : string) : string
+    /**
+     * Gets the specified attribute of the property with the specified name and language. Aras.IOM.Item.getPropertyCondition(System.String)
+     * @param propertyName - Property name.
+     * @param attributeName - Attribute name
+     * @param defaultValue - Attribute default value
+     * @param lang - Language for which the property attribute has to be returned. If null value is passed, the language of the current session is assumed.
+     * @returns If either property with the specified name or the specified attribute on the property doesn't exist, returns the default value; otherwise returns value of the property attribute for the specified language.
+     */
+    getPropertyAttribute(propertyName : string, attributeName : string, defaultValue : string, lang : string) : string
+    /**
+     * Gets the 'condition' attribute of the property with the specified name. Aras.IOM.Item.getPropertyAttribute(System.String,System.String)
+     * @param propertyName - Property name.
+     * @returns If either property with the specified name or attribute 'condition' on the property doesn't exist, returns null ( in JavaScript, returns undefined.)
+     */
+    getPropertyCondition(propertyName : string) : string
+    /**
+     * Gets the 'condition' attribute of the property with the specified name and language. Aras.IOM.Item.getPropertyAttribute(System.String,System.String)
+     * @param propertyName - Property name.
+     * @param lang - Language for which the property condition has to be returned. If null value is passed, the language of the current session is assumed.
+     * @returns If either property with the specified name or attribute 'condition' on the property doesn't exist, returns null.
+     */
+    getPropertyCondition(propertyName : string, lang : string) : string
+    /**
+     * Gets item-property by name.
+     * @param propertyName - Property name.
+     * @returns Found item-property. If by some reason an item can't be returned (e.g. 'this.dom' doesn't have a property with the specified name or the property contains just id but type of the item-property is unknown), the method returns null. NOTE: If specified property name is 'id' then the method returns this item.
+     */
+    getPropertyItem(propertyName : string) : Aras.IOM.Item
+    /**
+     * Gets related item of the relationship.
+     * @returns Related item. If by some reason the related item can't be returned (e.g. 'this.dom' doesn't have 'related_id' property or type of the related item is unknown), the method returns null.
+     */
+    getRelatedItem() : Aras.IOM.Item
+    /**
+     * Tries to find related item (xpath: "./related_id") on item's node and returns its ID. Aras.IOM.Item.getRelatedItem
+     * @returns ID of the related item. If related item not found, return empty string.
+     */
+    getRelatedItemID() : string
+    /**
+     * Returns an item that is a collection of relationship item with specified type; each relationship item has only properties specified in the select list.
+     * @param itemTypeName - Type of relationship.
+     * @param selectAttr - Select list for relations items.
+     * @returns Item that is a collection of relationship items with specified name. If this doesn't have any relationship of this type, the returned item nodeList will be empty.
+     */
+    getRelationships(itemTypeName : string, selectAttr : string) : Aras.IOM.Item
+    /**
+     * Returns an item that is a collection of relationship item with specified type; each relationship item has only properties specified in the select list.
+     * @param itemTypeName - Type of relationship.
+     * @param selectAttr - Select list for relations items.
+     * @param orderByAttr - Comma delimited list of property names used to set the SQL "ORDER BY" clause.
+     * @returns Item that is a collection of relationship items with specified name. If this doesn't have any relationship of this type, the returned item nodeList will be empty.
+     */
+    getRelationships(itemTypeName : string, selectAttr : string, orderByAttr : string) : Aras.IOM.Item
+    /**
+     * Returns an item that is a collection of all relationships items available on the instance.
+     * @returns Item that is a collection of all relationships items available on the instance. If this doesn't have relationships, the returned item nodeList will be empty.
+     */
+    getRelationships() : Aras.IOM.Item
+    /**
+     * Returns an item that is a collection of relationships item with specified type available on the instance.
+     * @param itemTypeName - Type of relationship.
+     * @returns Item that is a collection of relationships items with specified name available on the instance. If this doesn't have any relationships of this type, the returned item nodeList will be empty.
+     */
+    getRelationships(itemTypeName : string) : Aras.IOM.Item
+    /**
+     * Returns 'InnerText' property of ArasXmlNode with xpath = Item.XPathResult from the item's dom.
+     * @returns If this.dom is null or node with xpath = Item.XPathResult was not found, the method returns an empty string.
+     */
+    getResult() : string
+    /**
+     * Returns value of the 'type' attribute of the Item node.
+     * @returns Value of 'type' attribute if the attribute exists, empty string otherwise.
+     */
+    getType() : string
+    /**
+     * Instantiates workflow for the item using specified workflow map.
+     * @param workflowMapID - ID of a WorkflowMap.
+     * @returns Returns a Workflow Process item created by this method or an "error" item.
+     */
+    instantiateWorkflow(workflowMapID : string) : Aras.IOM.Item
+    /**
+     * Checks if the instance represents a set of items and not a single item.
+     * @returns 'true' if this.nodeList != null AND this.node == null, 'false' otherwise
+     */
+    isCollection() : boolean
+    /**
+     * This is the replacement for the old hasFault() function with the Boolean argument of false to indicate to ignore the zero based faults.
+     * @returns 'true' if the item is an error but has faultcode="0", 'false' otherwise.
+     */
+    isEmpty() : boolean
+    /**
+     * Checks if the item is an "error item".
+     * @returns 'true' if the item is an "error item" (i.e. this.dom has a top_level tag Item.XPathFault), 'false' otherwise
+     */
+    isError() : boolean
+    /**
+     * Fetches from the server the locked status of the item using the item's ID.
+     * @returns  0 not locked  1 locked by user  2 locked by other 
+     */
+    isLocked() : number
+    /**
+     * Find out if the item's node is a "logical" node ("AND", "OR", "NOT").
+     * @returns true if the this.node != null and this.node.LocalName is "AND" | "OR" | "NOT" (case insensitive); false otherwise.
+     */
+    isLogical() : boolean
+    /**
+     * Checks the attribute 'isNew' on the item.
+     * @returns 'true' if the Item has the attribute 'isNew' set to '1', 'false' otherwise
+     */
+    isNew() : boolean
+    /**
+     * Checks if this.node is the root item in this.dom.
+     * @returns 'true' if this.node is the top 'Item' node in this.dom, 'false' otherwise
+     */
+    isRoot() : boolean
+    /**
+     * This loads the dom property for the Item object with the passed AML. The method will also set the node and nodeList properties for the Item object according to the content of the loaded AML.
+     * @param AML - String with AML script. For more details on format of AML please read "Innovator Programmer's Guide".
+     */
+    loadAML(AML : string)
+    /**
+     * Applies the 'lock' action on the item and returns the server response.
+     * @returns Response item from the server.
+     */
+    lockItem() : Aras.IOM.Item
+    /**
+     * Inserts logical node with tag <and> under the parent node, which can be Item or Logical, and returns an Item Object that represents a newly inserted logical node.
+     * @returns Logical "AND" item. Returned item shares dom with this item.
+     */
+    newAND() : Aras.IOM.Item
+    /**
+     * Creates a new Innovator object.
+     * @returns New instance of Innovator.
+     */
+    newInnovator() : Aras.IOM.Innovator
+    /**
+     * Returns a new Item. Aras.IOM.Item.newItem(System.String)
+     * @returns Newly created instance of Item.
+     */
+    newItem() : Aras.IOM.Item
+    /**
+     * Returns a new Item with the specified type. Aras.IOM.Item.newItem(System.String)
+     * @param itemTypeName - Name of the ItemType.
+     * @returns Newly created instance of Item.
+     */
+    newItem(itemTypeName : string) : Aras.IOM.Item
+    /**
+     * Returns a new Item with the specified type and action. Aras.IOM.Item.newItem(System.String,System.String)
+     * @param itemTypeName - Name of the ItemType.
+     * @param action - Name of action (e.g. "get", "update", etc.)
+     * @returns Newly created instance of Item.
+     */
+    newItem(itemTypeName : string, action : string) : Aras.IOM.Item
+    /**
+     * Inserts logical node with tag <not> under the parent node, which can be Item or Logical, and returns an Item Object that represents a newly inserted logical node.
+     * @returns Logical "NOT" item. Returned item shares dom with this item.
+     */
+    newNOT() : Aras.IOM.Item
+    /**
+     * Inserts logical node with tag <or> under the parent node, which can be Item or Logical, and returns an Item Object that represents a newly inserted logical node.
+     * @returns Logical "OR" item. Returned item shares dom with this item.
+     */
+    newOR() : Aras.IOM.Item
+    /**
+     * Creates new ArasXmlDocument.
+     * @returns Instance of System.Xml.ArasXmlDocument
+     */
+    newXMLDocument() : Element
+    /**
+     * A reference to the <Item> node in the dom for this Item instance. The type of node is System.Xml.XmlElement when IOM namespace is used from .NET (C#, VBScript) and MSXML2.IXMLDOMElement when it used from COM (JavaScript).
+     */
+    node : Element
+    /**
+     * List of <Item> nodes from the dom for this Item instance. The type of nodeList is System.Xml.XmlNodeList when IOM namespace is used from .NET (C#, VBScript) and MSXML2.IXMLDOMNodeList when it used from COM (JavaScript).
+     */
+    nodeList : Element[]
+    /**
+     * Promote item to the specified state.
+     * @param state - State to promote.
+     * @param comments - If ItemType of the item is configured to log "history" records when items of the ItemType are created\promoted\etc., (i.e. if the ItemType's property "save_history" is set to "1") then the comments will be used as a comment for the "history" record about the promote event.
+     * @returns "Result" item with inner text "Ok" in case of success. Otherwise "error" item (if promote failed).
+     */
+    promote(state : string, comments : string) : Aras.IOM.Item
+    /**
+     * Removes the specified attribute if the attribute exist; does nothing otherwise.
+     * @param attributeName - The name of the attribute to remove.This is a qualified name.
+     */
+    removeAttribute(attributeName : string)
+    /**
+     * Remove specified item from the this.dom
+     * @param item - Item to be removed.
+     */
+    removeItem(item : Aras.IOM.Item)
+    /**
+     * Removes logical node referenced by the passed item from this.node.
+     * @param logicalItem - Logical item to be removed.
+     */
+    removeLogical(logicalItem : Aras.IOM.Item)
+    /**
+     * Removes the property tag with the specified name from the item's dom.
+     * @param propertyName - Property name.
+     */
+    removeProperty(propertyName : string)
+    /**
+     * Removes the property tag with the specified name and language from the item's dom.
+     * @param propertyName - Property name.
+     * @param lang - Language for which the property needs to be removed. If null value is passed, the language of the current session is assumed.
+     */
+    removeProperty(propertyName : string, lang : string)
+    /**
+     * Modifies item's node by removing attribute on the specified property.
+     * @param propertyName - Name of the property
+     * @param attributeName - Name of the attribute
+     */
+    removePropertyAttribute(propertyName : string, attributeName : string)
+    /**
+     * Modifies item's node by removing attribute on the specified property with the specified xml:lang attribute.
+     * @param propertyName - Name of the property
+     * @param attributeName - Name of the attribute
+     * @param lang - Language for which the property attribute needs to be removed. If null value is passed, the language of the current session is assumed.
+     */
+    removePropertyAttribute(propertyName : string, attributeName : string, lang : string)
+    /**
+     * Removes the passed item's node from the 'Relationships' node of the item.
+     * @param item - The relationship item to be removed.
+     */
+    removeRelationship(item : Aras.IOM.Item)
+    /**
+     * Set the 'action' attribute on this.node. Aras.IOM.Item.setAttribute(System.String,System.String)
+     * @param action - Action name
+     */
+    setAction(action : string)
+    /**
+     * Set the value of the attribute with the specified name on the item's node.
+     * @param attributeName - The name of the attribute to create or alter. This is a qualified name. If the name contains a colon it is parsed into prefix and local name components.
+     * @param attributeValue - The value to set for the attribute.
+     */
+    setAttribute(attributeName : string, attributeValue : string)
+    /**
+     * Sets error code on the "error" item. Aras.IOM.Item.setErrorCode(System.String)
+     * @param errcode - Error code to set.
+     */
+    setErrorCode(errcode : string)
+    /**
+     * Sets the detailed error message of the error item. Aras.IOM.Item.getErrorDetail
+     * @param detail - Error details that are set as InnerText on <detail> element of <Fault> without any pre-processing, so symbols like '<', '>', etc. will be escaped.
+     */
+    setErrorDetail(detail : string)
+    /**
+     * Sets the <faultactor> of the SOAP Fault element. If the instance is not an error item, the method does nothing.
+     * @param source - Value to be set on 'faultactor' element of SOAP Fault.
+     */
+    setErrorSource(source : string)
+    /**
+     * Sets the error message of the error item.
+     * @param errorMessage - Error message to be set.
+     */
+    setErrorString(errorMessage : string)
+    /**
+     * Same as setErrorCode(). Aras.IOM.Item.setErrorCode(System.String)
+     * @param who - Value to set
+     */
+    setErrorWho(who : string)
+    /**
+     * Set the filename for the attached file. This is only is meaningful if the type="File" and will cause the apply() to submit multipart/form-data to the VaultServer.
+     */
+    setFileName(filePath : string)
+    /**
+     * Set a file to an item reference.
+     * @param propertyName - name of property of type File for which new physical file should be set
+     * @param pathToFile - path to physical file which should be attached to property of the item
+     * @returns Item of type File generated by method
+     */
+    setFileProperty(propertyName : string, pathToFile : string) : Aras.IOM.Item
+    /**
+     * Set the id attribute on the Item node. If the item has the property id as well, the property is set too.
+     * @param id - ID of the item
+     */
+    setID(id : string)
+    /**
+     * Gets new ID by calling getNewID() then passes obtained ID to setID(id). Aras.IOM.Item.getNewIDAras.IOM.Item.setID(System.String)
+     */
+    setNewID()
+    /**
+     * Set the property with the specified name. If property doesn't exist on the item, create it first and then set.
+     * @param propertyName - Property name.
+     * @param propertyValue - Value to be set on the property.
+     */
+    setProperty(propertyName : string, propertyValue : string)
+    /**
+     * Set the property with the specified name and language. If property doesn't exist on the item, create it first and then set. Aras.IOM.Item.setPropertyCondition(System.String,System.String)Aras.IOM.Item.setPropertyAttribute(System.String,System.String,System.String)
+     * @param propertyName - Property name.
+     * @param propertyValue - Value to be set on the property.
+     * @param lang - Language for which the property needs to be set. If null value is passed, the language of the current session is assumed.
+     */
+    setProperty(propertyName : string, propertyValue : string, lang : string)
+    /**
+     * Set the attribute for the specified property.
+     * @param propertyName - Property name
+     * @param attributeName - Attribute name
+     * @param attributeValue - Attribute value to be set
+     */
+    setPropertyAttribute(propertyName : string, attributeName : string, attributeValue : string)
+    /**
+     * Set the attribute for the specified property and language.
+     * @param propertyName - Property name
+     * @param attributeName - Attribute name
+     * @param attributeValue - Attribute value to be set
+     * @param lang - Language for which the property attribute has to be set. If null value is passed, the language of the current session is assumed.
+     */
+    setPropertyAttribute(propertyName : string, attributeName : string, attributeValue : string, lang : string)
+    /**
+     * Sets the attribute 'condition' on the specified property. Aras.IOM.Item.setPropertyAttribute(System.String,System.String,System.String)
+     * @param propertyName - Property name
+     * @param condition - Condition value
+     */
+    setPropertyCondition(propertyName : string, condition : string)
+    /**
+     * Sets the attribute 'condition' on the specified property with the specified language. Aras.IOM.Item.setPropertyAttribute(System.String,System.String,System.String)
+     * @param propertyName - Property name
+     * @param condition - Condition value
+     * @param lang - Language for which the property condition has to be set. If null value is passed, the language of the current session is assumed.
+     */
+    setPropertyCondition(propertyName : string, condition : string, lang : string)
+    /**
+     * Sets a property to an item reference.
+     * @param propertyName - Name of the property
+     * @param item - Instance of Item whose 'node' appends or replaces child <Item> node under the specified property.
+     * @returns Instance of the class that represent the item-property. Returned item shares its 'dom' with this (i.e. dom property of both instances points to the same instance of ArasXmlDocument).
+     */
+    setPropertyItem(propertyName : string, item : Aras.IOM.Item) : Aras.IOM.Item
+    /**
+     * Sets the 'related_id' property to an item reference. Aras.IOM.Item.createRelatedItem(System.String,System.String)
+     * @param ritem - Related item
+     */
+    setRelatedItem(ritem : Aras.IOM.Item)
+    /**
+     * Set the 'type' attribute on the Item node.
+     * @param itemTypeName - Name of the item type
+     */
+    setType(itemTypeName : string)
+    /**
+     * Starts the workflow process. Item's type must be "Workflow Process".
+     */
+    startWorkflow()
+    /**
+     * Returns AML string that represents the current Aras.IOM.Item.
+     */
+    ToString() : string
+    /**
+     * Applies the 'unlock' action on the item and returns the server response.
+     * @returns Response item from the server.
+     */
+    unlockItem() : Aras.IOM.Item
+  }
+}
+```
