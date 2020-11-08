@@ -11,6 +11,10 @@ interface Window {
   }
 }
 
+interface Element {
+  selectSingleNode(xPath : string) : Node
+}
+
 interface Dialog {
   promise : Promise
   contentNode : Element
@@ -18,13 +22,23 @@ interface Dialog {
 
 interface arasObj {
   /**
+   * Method to activate the activity
+   * @param activity the activity to be activated
+   */
+  activateActivity(activity)
+  /**
    * Adds id to a list of ids which are being processed in async operation.
    * Parameters are item id and operation description.
-   * @param id
-   * @param operationDescription
    */
   addIdBeingProcessed(id : string, operationDescription : string)
-  addItem(itemID)
+  /**
+   * Method to add an item
+   * @param itemID the id for the item
+   */
+  addItem(itemID : string)
+  /**
+   * this function add item to packageDefinition
+   */
   addItemToPackageDef(strArrOfId, itemTypeName)
   addToCache(item)
   AlertAbout()
@@ -39,10 +53,31 @@ interface arasObj {
   AlertSuccess(msg : string, argwin? : Window)
   AlertWarning(msg : string)
   /**
+   * Method to to apply the item style to teh grid cell
+   * @param cell the grid cell object
+   * @param style the style for the cell
+   * @param setBg boolean to set the background for the cell
+   */
+  applyCellStyle(cell, style : Object, setBg : boolean)
+  /**
    * Method to apply an item on the server side.
    * @param body the message body for the item
    */
   applyItem(body) : string
+  /**
+   * Method to invoke an action on an item on the server side.
+   * @param action the the server action to be performed, which is the Innovator Method name
+   * @param type the ItemType name
+   * @param body the message body for the action
+   */
+  applyItemMethod(action : string, type : string, body : string)
+  /**
+   * Method to ApplyItem. Checking "do files exist in itemNd" is called before soap send. Returns xml node.
+   * @param itemNd xml node to send in ApplyItem soap action. May contain items with type="File".
+   * @param win item window
+   * @param statusMsg message text to show in status bar. If empty then nothing is shown.
+   * @param XPath2ReturnedNd xpath to select returned node. Default: aras.XPathResult('/Item')
+   */
   applyItemWithFilesCheck(itemNd, win, statusMsg, XPath2ReturnedNd)
   applyItemWithFilesCheckAsync(itemNd, win, statusMsg, XPath2ReturnedNd, isGridUpdate)
   /**
@@ -53,13 +88,13 @@ interface arasObj {
   applyMethod(action : string, body : string)
   applySortOrder(relationshipsArray)
   /**
-   * Method to transform a dom using the XSLT style sheet passed as string.
-   */
-  applyXsltString(domObj : Document, xslStr : string)
-  /**
    * Method to transform a dom using the XSLT style sheet passed as a URL.
    */
   applyXsltFile(domObj : Document, xslFile : string)
+  /**
+   * Method to transform a dom using the XSLT style sheet passed as string.
+   */
+  applyXsltString(domObj : Document, xslStr : string)
   areClassPathsEqual(class_path1, class_path2)
   arrayToMVListPropertyValue(arr)
   /**
@@ -68,6 +103,10 @@ interface arasObj {
    * identityID, identityID,...,identityID
    */
   buildIdentityList(identityListSoapResults : string)
+  /**
+   * Returns an HTML string of the running workflow instance - sign-off History
+   */
+  BuildProcessReport(ProcessId)
   calcMD5(s : string) : string
   canInvokeAction(actionId)
   canInvokeActionImpl(methodName, location)
@@ -87,6 +126,11 @@ interface arasObj {
   clientItemValidation(itemTypeName, itemNd, breakOnFirstError, emptyPropertyCb)
   cloneForm(formID, newFormName)
   CommonPropertyValue(action, propertyName, propertyValue, propertyDescription)
+  /**
+   * Method to compile VB or C# code on the server side to check syntax.
+   * @param body the method item xml
+   */
+  compileMethod(body)
   /**
    * Displays a confirmation dialog box which contains a message and OK and Cancel buttons.
    * @param message Message to display in a dialog.
@@ -109,8 +153,16 @@ interface arasObj {
    * converts localValue to neutral format if need
    */
   convertToNeutral(localValue, dataType, dotNetPattern)
+  /**
+   * Method to copy an item
+   * item = item to be cloned
+   */
   copyItem(itemTypeName, itemID)
-  copyItemEx(itemNd, action, do_add)
+  /**
+   * Method to copy an item
+   * @param itemNd item to be cloned
+   */
+  copyItemEx(itemNd : Element, action : string, do_add : boolean)
   copyRelationship(relationshipType, relationshipID)
   /**
    * @deprecated Use this.MetadataCache.CreateCacheKey()
@@ -120,23 +172,26 @@ interface arasObj {
    * provide simple way to create xml documents without specifying needed attributes each time
    */
   createXMLDocument() : Document
+  /**
+   * Create Xml Element. If parent variable exist, add element as child
+   * @param elName element name to be created
+   * @param parent parent element
+   */
+  createXmlElement(elName : string, parent : Element) : Element
   decorateForMultipleGrids(fn)
-  deleteItem(itemTypeName, itemID, silentMode)
-  deleteItemEx(itemNd, silentMode)
+  deleteItem(itemTypeName : string, itemID : string, silentMode)
+  deleteItemEx(itemNd : Element, silentMode)
   deletePreferences(preferenceIDs)
   deletePropertyFromObject(obj, key)
   deleteSavedSearchesByPreferenceIDs(preferenceIDs)
   dirtyItemsHandler()
-  doCacheUpdate(prepare, itemNd, tempArray)
+  doCacheUpdate(prepare, itemNd : Element, tempArray)
   doesClassPath1StartWithClassPath2(class_path1, class_path2)
-  downloadFile(fileNd, preferredName)
-  downloadItemFiles(itemNd)
-  EscapeSpecialChars(str)
-  EscapeXPathStringCriteria(str)
-  /**
-   * Method to evaluate the JavaScript code in the Aras object space.
-   */
-  evalJavaScript(jsCode)
+  downloadFile(fileNd : Element, preferredName)
+  downloadItemFiles(itemNd : Element)
+  EscapeSpecialChars(str : string)
+  escapeXMLAttribute(strIn : string)
+  EscapeXPathStringCriteria(str : string)
   /**
    * Method to evaluate JavaScript stored as a Method item on the client side.
    * @param methodName the name of the Method item
@@ -145,18 +200,27 @@ interface arasObj {
    */
   evalItemMethod(methodName : string, itemNode : Element, addArgs? : object)
   /**
+   * Method to evaluate the JavaScript code in the Aras object space.
+   */
+  evalJavaScript(jsCode)
+  /**
    * Method to evaluate JavaScript stored as a Method item on the client side.
    * @param methodNameOrNd the name or id of the Method item or Method Node
    * @param XMLinput inDom or XML string that is loaded into the _top.inDom
    * @param inArgs arguments for method(can not be changed the object in evalMethod)
    */
   evalMethod(methodNameOrNd : string|Object, XMLinput : object, inArgs : object)
+  /**
+   * Method to close the activity
+   * activity  = the activity to be closed
+   * path      = path that should be followed
+   */
+  evaluateActivity(body)
   export2Office(gridXmlCallback, toTool, itemNd, itemTypeName, tabName)
   /**
    * Returns a pointer to the main Aras object (from the main window)
    */
   findMainArasObject()
-  fireUnitTestsForSelectPropNdsByClassPath()
   /**
    * fires event in all windows
    * supported events:
@@ -167,6 +231,7 @@ interface arasObj {
    * @param params
    */
   fireEvent(eventName : 'VariableChanged'|'ItemLock'|'ItemSave', params)
+  fireUnitTestsForSelectPropNdsByClassPath()
   fixLiquidContainerHeight(doc, el, obj)
   generateExceptionDetails(err, func)
   /**
@@ -178,10 +243,30 @@ interface arasObj {
    */
   getActionTargetWindow(nameForNewWindow : string, url? : string) : Window
   getAffectedItems(itemTypeName, itemId)
+  /**
+   * Returns the Active and Pending Activity items for the user.
+   * The users Activities are those assigned to an Identity for which the user is a Member
+   */
+  getAssignedActivities(inBasketViewMode)
+  /**
+   * Returns the Active and Pending tasks for the user (Workflow Activities, Project Activities, FMEA Action Items).
+   * The users tasks are those assigned to an Identity for which the user is a Member
+   * @param workflowTasks boolean AML value. 1 or 0
+   * @param projectTasks boolean AML value. 1 or 0
+   * @param actionTasks boolean AML value. 1 or 0
+   */
+  getAssignedTasks(inBasketViewMode : string, workflowTasks : number, projectTasks : number, actionTasks : number)
   getAuthenticationType()
   getBaseURL(additionalPath : string) : string
   getCacheObject()
-  getClassWhereUsed(typeId, classId, scanTypes, detailed)
+  /**
+   * Method to load the where class is referenced
+   * @param typeId the ItemType name
+   * @param classId the id of class node
+   * @param scanTypes for this types dependencies will be tracked
+   * @param detailed if true return detailed result, if false return count of dependencies
+   */
+  getClassWhereUsed(typeId : string, classId : string, scanTypes, detailed : boolean)
   getClippedDateFormat(dateFormat)
   getCommonPropertyValue(propertyName, propertyDescription)
   getCorporateToLocalOffset()
@@ -204,6 +289,9 @@ interface arasObj {
   getDotNetDatePattern(innovatorDatePattern)
   getElementsByClass(searchClass, node)
   getElementsById(doc, tag, id)
+  /**
+   * For internal use only
+   */
   getEmptySoapResult()
   /**
    * get text with faultactor (contains stack trace)
@@ -231,7 +319,12 @@ interface arasObj {
   getFormForDisplay(id, mode)
   getFormId(name)
   getFromCache(itemID)
-  getHistoryItems(typeName, id)
+  /**
+   * Method to load the history items for specified item
+   * @param typeName the ItemType name
+   * @param id the id for the item
+   */
+  getHistoryItems(typeName : string, id : string)
   /**
    * Returns set of "header name" -> "header value" pairs. The headers are used to send request to server.
    * @returns set of "header name" -> "header value" pairs. The headers are used to send request to server.
@@ -242,6 +335,15 @@ interface arasObj {
   getInnovatorUrl() : string
   getIomSessionContext() : Aras.IOM.I18NSessionContext
   getIsAliasIdentityIDForLoggedUser() : string
+  /**
+   * Method to load an item
+   * @param itemTypeName the ItemType name
+   * @param xpath the XPath to teh item in the dom cache
+   * @param body the query message to get the items
+   * @param levels the levels deep for the returned item configuration
+   * @param configPath the RelationshipType names to include inteh item configuration returned
+   * @param select the list of properties to return
+   */
   getItem(itemTypeName, xpath, body, levels, configPath, select)
   /**
    * Method to load all the versions of an item
@@ -283,11 +385,15 @@ interface arasObj {
    * Method to load the latest version for the item
    * @param itemTypeName the ItemType name
    * @param itemId the id for the item
-   *
    */
   getItemLastVersion(typeName : string, itemId : string, preventDefaultErrorMessage = false) : Element
   getItemLastVersionEx(itemNd : Element)
-  getItemNextStates(typeName, id)
+  /**
+   * Method to load the promote values
+   * @param typeName the ItemType name
+   * @param id the id for the item
+   */
+  getItemNextStates(typeName : string, id : string)
   /**
    * Method to get the value of an element on the node.
    * The item is the node and the property is the element.
@@ -307,10 +413,19 @@ interface arasObj {
   getItemRelationship(item, relTypeName, relID, useServer)
   getItemRelationships(itemTypeName, itemId, relsName, pageSize, page, body, forceReplaceByItemFromServer)
   getItemRelationshipsEx(itemNd, relsName, pageSize, page, body, forceReplaceByItemFromServer)
-  getItemTranslation(srcNode, mlPropNm, lang, defaultVal, foundNodeCb)
+  getItemsOfFileProperties(itemNode, ItemTypeNode, eachFileCallback)
+  /**
+   * Method to get the style for the item
+   * @param item dom object for the item
+   */
+  getItemStyles(item)
   getItemTranslation(srcNode, mlPropNm, lang, defaultVal, foundNodeCb)
   getItemTranslationAttribute(srcNode, mlPropNm, lang, attribute, defaultVal)
-  getItemTranslationAttribute(srcNode, mlPropNm, lang, attribute, defaultVal)
+  /**
+   * Method to load a ItemType by Form ID
+   * @param id the id for the Form item
+   */
+  getItemTypeByFormID(id : string, ignoreFault : boolean = false)
   getItemTypeColor(criteriaValue, criteriaName)
   /**
    * Search item by specific criteria.
@@ -330,6 +445,10 @@ interface arasObj {
   getItemTypeId(name)
   getItemTypeName(id)
   getItemTypeNodeForClient(criteriaValue, criteriaName)
+  /**
+   * Method to get the properties for the ItemType
+   * @param itemType the itemType
+   */
   getItemTypeProperties(itemType)
   /**
    * Method to load an item by id
@@ -340,19 +459,22 @@ interface arasObj {
    * @param select the list of properties to return
    */
   getItemUsingIdAsParameter(typeName : string, id : string, levels = 1, configPath = "", select = "") : Element
-  getItemWhereUsed(typeName, id)
-  getItemsOfFileProperties(itemNode, ItemTypeNode, eachFileCallback)
+  /**
+   * Method to load the where used items for an item
+   * @param typeName the ItemType name
+   * @param id the id for the item
+   */
+  getItemWhereUsed(typeName : string, id : string)
   /**
    * Method to get key field values for an item
    * @param id the id for the item
    */
   getKeyedName(id : string, itemTypeName = "") : string
   getKeyedNameAttribute(node, element)
-  getKeyedNameAttribute(node, element)
   getKeyedNameEx(itemNd)
-  getLCStateLabel(currentStateId, soapSendCaller, callback)
   getLanguageDirection(languageCode)
   getLanguagesResultNd()
+  getLCStateLabel(currentStateId, soapSendCaller, callback)
   getLessStrictDateFormat(dateFormat)
   /**
    * Method to get the Filter Value for a List item
@@ -383,6 +505,12 @@ interface arasObj {
   getMorphaeList(itemType)
   getMostTopWindowWithAras(windowObj : Window) : Window
   /**
+   * Method to get the next value from a sequence item
+   * @param id the id for the sequence (optional if seqName is used)
+   * @param seqName the sequence name (optional is the id is used)
+   */
+  getNextSequence(id : string, seqName : string)
+  /**
    * Method to get the value of an element on the node.
    * The item is the node and the property is the element.
    * @param node the item object
@@ -400,29 +528,33 @@ interface arasObj {
   getNodeTranslationElement(srcNode, mlPropNm, lang, defaultVal, foundNodeCb)
   getNodeTranslationElementAttribute(srcNode, mlPropNm, lang, attribute, defaultVal)
   getNotifyByContext(wnd : Window) : (message : string, options : {
-    timeout : number,
-    position : 'top-right'|'bottom-left'|'bottom-right'|'top-left',
-    type : 'info'|'warning'|'success'|'error'
+    timeout? : number,
+    position? : 'top-right'|'bottom-left'|'bottom-right'|'top-left',
+    type? : 'info'|'warning'|'success'|'error'
   }) => void
   getOpenedWindowsCount(closeAllDuringLooping)
   GetOperationName_PurgeAndDeleteItem(purgeORdelete)
-  getPermissions(access_type, itemID, typeID, typeName)
+  getPermissions(access_type : string, itemID : string, typeID : string, typeName : string)
   getPolymorphicsWhereUsedAsPolySource(itemTypeId)
   getPreferenceItem(prefITName, specificITorRTId)
   getPreferenceItemProperty(prefITName, specificITorRTId, propNm, defaultVal)
   getPropertiesOfTypeFile(ItemTypeNd)
   getRealPropertyForForeignProperty(foreignProperty, currentItemType)
+  /**
+   * Method to get related item from relationship
+   * @param item relationship from which related item will be taken
+   */
   getRelatedItem(item)
-  getRelationshipType(id : string) : Aras.IOM.Item
-  getRelationshipTypeId(name : string) : string
-  getRelationshipTypeName(id : string) : string
   /**
    * Method to get the Relationships for an item
    * @param item the item
    * @param typeName the ItemType name for the Relationships
    */
   getRelationships(item : Element, typeName : string) : boolean | Element[]
-  getResource()
+  getRelationshipType(id : string) : Aras.IOM.Item
+  getRelationshipTypeId(name : string) : string
+  getRelationshipTypeName(id : string) : string
+  getResource(solution: string, key : string, ...args : string[])
   getResources(solution, keys)
   getSavedSearches(itemTypeName, location, autoSavedOnly, savedSearchId2Return)
   getScriptsURL(additionalPath : string) : string
@@ -448,6 +580,12 @@ interface arasObj {
    * otherwise return "user"
    */
   getUserType() : "admin"|"user"
+  /**
+   * Method to get the text value for an element by XPath.
+   * @param xpath the APath to the element
+   * @param node the optional node otherwise use the global dom
+   */
+  getValueByXPath(xpath : string, node)
   getVariable(varName)
   /**
    * Get Vault Server ID for current User
@@ -461,6 +599,7 @@ interface arasObj {
   getVisiblePropertiesXPath(itemTypeName, getForRelshipGrid)
   getXmlPreferenceItemWithUpdatedLayoutItem(layoutPreferenceItem)
   getvisiblePropsForItemType(currItemType)
+  getXmlPreferenceItemWithUpdatedLayoutItem(layoutPreferenceItem)
   /**
    * check if xmldom (soap message) contains Fault
    * @param xmlDom xml document with soap message
@@ -473,6 +612,12 @@ interface arasObj {
    */
   hasMessage(xmlDom : object)
   /**
+   * Method to initiate a new workflow process
+   * @param workflowMapID the id for the Workflow Map to be used as a template
+   * @param item the item for which new workflow process should be created
+   */
+  initiateWorkflow(workflowMapID, item)
+  /**
    * Invoke the Method associated with an action.
    * @param action the the Action item
    * @param itemTypeID
@@ -480,11 +625,11 @@ interface arasObj {
    */
   invokeAction(action : string, itemTypeID : string, thisSelectedItemID : string)
   isAdminUser() : boolean
+  isClassPathRoot(class_path)
   isClItemCompatibleWithIT(clipboardItem, itemTypeID)
   isClItemCompatibleWithRT(clipboardItem, targetRelatedTN)
-  isClassPathRoot(class_path)
-  isDirtyItems()
   isDirtyEx(itemNd)
+  isDirtyItems()
   isEditStateEx(itemNd)
   /**
    * Checks if id is being processed in async operation.
@@ -499,13 +644,18 @@ interface arasObj {
   isLocalAuthenticationType()
   isLocked(itemNd : Element) : boolean
   isLockedByUser(itemNd : Element) : boolean
-  isNeedToDisplaySSVCSidebar(itemNd, formType)
+  /**
+   * Function defines is it necessary to display the SSVC sidebar.
+   * @param itemNd xml node of item to find correspondent view
+   * @param formType string, representing mode: 'add', 'view', 'edit' or 'print'
+   */
+  isNeedToDisplaySSVCSidebar(itemNd : Element, formType : 'add'|'view'|'edit'|'print')
   isNegativeInteger(propertyValue)
   isNew(itemNd : Element) : boolean
   isPolymorphic(itemType)
   isPositiveInteger(propertyValue)
-  isPropFilledOnServer(propName)
   isPropertyValueValid(propertyDef, propertyValue, inputLocale)
+  isPropFilledOnServer(propName)
   isTempEx(itemNd)
   /**
    * Method to test ID value to be temporary.
@@ -518,7 +668,25 @@ interface arasObj {
    * Supposition: sometimes invoking of property window.closed launch exception "Permission denied". (After applying patch KB918899)
    */
   isWindowClosed(window)
+  /**
+   * Method to load an item or items
+   * @param typeName the ItemType name
+   * @param body the query message to get the items
+   * @param levels the levels deep for the returned item configuration
+   * @param pageSize the number of rows to return
+   * @param page the page number
+   * @param configPath the RelationshipType names to include in the item configuration returned
+   * @param select the list of properties to return
+   */
   loadItems(typeName, body, levels, pageSize, page, configPath, select)
+  /**
+   * Returns an applet ready XML string of the running workflow instance.
+   */
+  loadProcessInstance(ProcessId, ActivityId)
+  /**
+   * Method to lock the item
+   * id = the id for the item
+   */
   lockItem(itemID, itemTypeName)
   lockItemEx(itemNode)
   login()
@@ -532,9 +700,17 @@ interface arasObj {
   mergeItemsSet(oldSet, newSet)
   mvListPropertyValueToArray(val)
   newArray()
+  /**
+   * Method to create a new item of ItemType File
+   * @param fileNameOrObject the name of the file or FileObject
+   */
   newFileItem(fileNameOrObject)
   newIOMInnovator(contextAras? : arasObj) : Aras.IOM.Innovator
   newIOMItem(itemTypeName? : string, action? : string) : Aras.IOM.Item
+  /**
+   * Method to create a new item
+   * @param itemTypeName the name of the ItemType
+   */
   newItem(itemTypeName : string, itemTypeNdOrSpecialArg? : any) : Element
   /**
    * Method to create a new element (property) for the item node and set the value of an attribute on an element on the node.
@@ -545,28 +721,60 @@ interface arasObj {
    * @param value the value for the attribute
    */
   newItemPropertyAttribute(node : Element, element : string, attribute : string, value : string)
+  /**
+   * Method to create a new element (property) for the item node and set the value of an attribute on an element on the node.
+   * The item is the node and the property is the element.
+   * @param node the item object
+   * @param element the property to set
+   * @param attribute the name of the attribute
+   * @param value the value for the attribute
+   */
+  newNodeElementAttribute(node, element : string, attribute : string, value : string)
   newObject()
   newQryItem(itemTypeName)
-  newRelationship(relTypeId, srcItem, searchDialog, wnd, relatedItem, relatedTypeName, bTestRelatedItemArg, bIsDoGetItemArg, descByTypeName)
+  /**
+   * Method to create a new Relationship for an item
+   * @param relTypeId the RelatinshpType id
+   * @param srcItem the source item in the relationship (may be null:i.e. when created with mainMenu)
+   * @param searchDialog true or false : if search dialog to be displayed
+   * @param wnd the window from which the dialog is opened
+   */
+  newRelationship(relTypeId : string, srcItem, searchDialog : boolean, wnd : Window, relatedItem, relatedTypeName, bTestRelatedItemArg, bIsDoGetItemArg, descByTypeName)
   newUIResource(solution)
+  /**
+   * Method to create a new workflow map
+   */
+  newWorkflowMap()
   parse2NeutralEndOfDayStr(dtObj)
   pasteRelationship(parentItem, clipboardItem, as_is, as_new, targetRelationshipTN, targetRelatedTN, showConfirmDlg)
   populateRelationshipsGrid(bodyStr)
   populateRelationshipsTables(bodyStr)
   prepareItem4Save(itemNd)
+  preserveTags(str)
   /**
    * Method to print the frame
    * @param frame the frame object
    */
   printFrame(frame : object)
-  promote(itemTypeName, itemID, stateName, comments)
-  promoteEx(itemNd, stateName, comments, soapController)
+  /**
+   * Method to promote an item to the next state
+   * @param itemTypeName the ItemType name
+   * @param itemID the id for the item
+   * @param stateName the next state name
+   */
+  promote(itemTypeName : string, itemID : string, stateName : string, comments : string)
+  promoteEx(itemNd : Element, stateName : string, comments : string, soapController)
   promoteItem_implementation(promoteParams, soapController)
   prompt(msg, defValue, argwin)
   PurgeAndDeleteItem_CommonPart(ItemTypeName, ItemId, silentMode, purgeORdelete)
   PurgeAndDeleteItem_CommonPartEx(itemNd, silentMode, purgeORdelete)
   purgeItem(itemTypeName, itemID, silentMode)
   purgeItemEx(itemNd, silentMode)
+  /**
+   * ReAssigns an Activity to a new Identity
+   * Activity ID and the Identity ID must be passed as arguments
+   */
+  ReAssignActivity(ActivityId, IdentityId)
   rebuildView(viewId)
   RefillWindow(itemNd, win, isReloadFrm)
   refreshItemsGrid(itemTypeName, itemID, updatedItem, itemsGrid)
@@ -586,7 +794,6 @@ interface arasObj {
   removeItemPropertyAttribute(node : Element, element : string, attribute : string)
   removeItemTranslation(srcNode, mlPropNm, lang)
   removeItemTranslationAttribute(srcNode, mlPropNm, lang, attribute)
-  removeItemTranslationAttribute(srcNode, mlPropNm, lang, attribute)
   removeNodeElementAttribute(node : Element, element : string, attribute : string)
   removeNodeTranslationElementAttribute(srcNode, mlPropNm, lang, attribute)
   removeVariable(varName)
@@ -603,6 +810,11 @@ interface arasObj {
   runClientReport(report, itemTypeID, item)
   runReport(report, itemTypeID, item)
   runServerReport(report, itemTypeID, item)
+  /**
+   * Method to save an item
+   * @param itemID the id for the item to be saved
+   * @param confirmSuccess
+   */
   saveItem(itemID, confirmSuccess)
   saveItemEx(itemNd, confirmSuccess, doVersion)
   saveItemExAsync(itemNd, confirmSuccess, doVersion, isGridUpdate)
@@ -614,10 +826,10 @@ interface arasObj {
   sendFilesWithVaultApplet(itemNd, statusMsg, XPath2ReturnedNd)
   sendFilesWithVaultAppletAsync(itemNd, statusMsg, XPath2ReturnedNd)
   SendSoap_PurgeAndDeleteItem(ItemTypeName, ItemId, purgeORdelete)
-  setActionTargetWindow(win)
+  setActionTargetWindow(win : Window)
   setCommonPropertyValue(propertyName, propertyValue, propertyDescription)
   setDatabase(database)
-  setDefaultLifeCycle(itemTypeName, itemID)
+  setDefaultLifeCycle(itemTypeName : string, itemID : string)
   setDefaultMessage(id, infoOrText, imgURL)
   setIdentityList(identityList)
   setItemEditStateEx(itemNd, state)
@@ -643,8 +855,6 @@ interface arasObj {
   setItemPropertyAttribute(node : Element, element : string, attribute : string, value : string)
   setItemPropertyTranslations(item, property, translations, applyChanges2All)
   setItemTranslation(srcNode, mlPropNm, value, lang)
-  setItemTranslation(srcNode, mlPropNm, value, lang)
-  setItemTranslationAttribute(srcNode, mlPropNm, lang, attribute, value)
   setItemTranslationAttribute(srcNode, mlPropNm, lang, attribute, value)
   setLoginName(loginName)
   /**
@@ -686,17 +896,23 @@ interface arasObj {
   setStatusEx(text, id, image)
   SetupURLs(startURL, options)
   setUserID(userID)
-  setUserType(usertype)
   setUserReportServiceBaseUrl(url)
+  setUserType(usertype)
+  /**
+   * Method to set the users working directory
+   * @param id the id for the user
+   * @param workingDir the working directory
+   */
+  setUserWorkingDirectory(id : string, workingDir : string)
   setVariable(varName, varValue)
   setVarsStorage(varsStorage)
   setWindowLangAttribute(window)
   setWindowTitle(window, title)
-  showExceptionDetails(err)
   showColorDialog(oldColor)
   ShowContextHelp(itemTypeName)
+  showExceptionDetails(err)
   showStatusMessage(id, text, imgURL, imgPosition)
-  showValidationMsg(ownerWindow)
+  showValidationMsg(ownerWindow : Window)
   /**
    * send xml to InovatorServer and return result.
    * @param methodName - string with Innovator Server method name (ApplyItem, GetItem, ...)
@@ -707,10 +923,38 @@ interface arasObj {
    */
   soapSend(methodName : string, xmlBody : string, url? : string, saveChanges? : any, soapController? : any) : SOAPResults
   sortProperties(ndsCollection)
+  SsrEditorWindowId(window)
+  SsrEditorWindowId(window)
+  /**
+   * Finds the Default Workflow Map for the passed itemType and instance,   and
+   * creates an instance of that Workflow and starts it.
+   */
+  StartDefaultWorkflow(ItemId, ItemType, ItemTypeId)
+  /**
+   * Starts an instance of a Workflow for a specified item
+   * WorkflowMap ID and the Item ID must be passed as arguments
+   */
+  StartNamedWorkflow(ItemId, ItemType, ItemTypeId, WorkflowMapId)
+  /**
+   * Method to start the workflow process
+   * @param workflowProcess the workflow process that should be started
+   */
+  startWorkflow(workflowProcess)
+  /**
+   * Method to stop the workflow process
+   * @param workflowProcess the workflow process that should be stopped
+   */
+  stopWorkflow(workflowProcess)
+  targetReport(report, report_location, url, results, doReturnWindow)
   TransformVaultServerURL(url)
+  uiAddConfigLink2Doc4Assembly()
   uiCloseWindowEx(itemID)
   uiDrawFieldEx(fieldNd, propNd, mode, itemTypeNd)
-  uiDrawFormEx(formNd, mode, itemTypeNd, listItems)
+  /**
+   * @param formNd
+   * @param mode - (add, edit, view, print, view_form, edit_form, search)
+   */
+  uiDrawFormEx(formNd : Element, mode : 'add'|'edit'|'view'|'print'|'view_form'|'edit_form'|'search', itemTypeNd, listItems)
   uiDrawItemInfoTable(itemTypeNd, propsHelper, propertiesArray)
   uiDrawItemInfoTable4ItemsGrid(itemTypeNd, propertiesHelper)
   uiDrawItemInfoTableImpl(itemTypeNd, propertiesHelper)
@@ -726,11 +970,26 @@ interface arasObj {
   uiGenerateRelationshipsTabbar(itemTypeName, itemID)
   uiGenerateRelationshipsTable(itemTypeName, itemID, relationshiptypeID)
   uiGetElementCoordinates(oNode)
-  uiGetFieldType4Property(propertyNd)
+  /**
+   * Returns string: field type 4 specified Property
+   */
+  uiGetFieldType4Property(propertyNd) : string
   uiGetFilteredListEx(fValueNds, filter)
   uiGetFilteredObject4Grid(itemTypeID, filteredPropName, filterValue)
-  uiGetForm4ItemEx(itemNd, formType)
-  uiGetFormID4ItemEx(itemNd, formType)
+  /**
+   * function to get form xml node correspondent to the item (itemNd) and mode
+   * (result depends on current user)
+   * @param itemNd xml node of item to find correspondent form
+   * @param formType string, representing mode: 'add', 'view', 'edit' or 'print'
+   */
+  uiGetForm4ItemEx(itemNd : Element, formType : 'add'|'view'|'edit'|'print')
+  /**
+   * function to get id of form correspondent to the item (itemNd) and mode
+   * (result depends on current user)
+   * @param itemNd xml node of item to find correspondent form
+   * @param formType string, representing mode: 'add', 'view', 'edit' or 'print'
+   */
+  uiGetFormID4ItemEx(itemNd : Element, formType : 'add'|'view'|'edit'|'print')
   /**
    * Case insensitive check whether exists such keyed_name in the ItemType.
    * Checks if there is an instance of the specified type with a specified keyed name in the DB.
@@ -744,7 +1003,17 @@ interface arasObj {
   uiGetItemByKeyedName(itemTypeName : string, keyed_name : string, skipDialog = false) : boolean|Object
   uiGetItemInfoTable(itemTypeNd, itemNd, makeTableForItm, appendIdToItmTable, widthsHash, propsArr)
   uiGetRectangleToShowWindowNearElement(element, windowSize, rectangleInsideElement, eventObject, isGrid)
+  /**
+   * function to get Relationship View of ItemType
+   * (result depends on current user)
+   * @param itemType xml node of ItemType
+   */
   uiGetRelationshipView4ItemTypeEx(itemType : Element) : Element
+  /**
+   * function to get TOC View of ItemType
+   * (result depends on current user)
+   * @param itemType xml node of ItemType
+   */
   uiGetTOCView4ItemTypeEx(itemType : Element) : Element
   uiInitItemsGridSetups(currItemType, visibleProps)
   uiInitRelationshipsGridSetups(relationshiptypeID, Dprops, Rprops, grid_view)
@@ -753,6 +1022,9 @@ interface arasObj {
   uiIsParamTabVisible(itemNd, itemTypeName)
   uiIsParamTabVisibleEx(itemNd, itemTypeName)
   uiItemCanBeLockedByUser(itemNd, isRelationship, useSrcAccess)
+  /**
+   * @param itemTypesList an array of objects like [{id:5, name:'Type5'}]
+   */
   uiItemTypeSelectionDialog(itemTypesList, wnd, callback)
   uiMergeForeignPropertyWithSource(foreignProperty, returnSource)
   uiNewItemEx(itemTypeName)
@@ -765,6 +1037,7 @@ interface arasObj {
   uiPrepareDOM4GridXSLT(dom)
   uiPrepareDOM4XSLT(inDom, itemTypeID, RTorITPrefix, colWidths, colOrder)
   uiPrepareTableWithColumns(inDom, columnObjects)
+  uiRegWindowEx(itemID, win)
   /**
    * @param oldItemId- old id of item to be shown
    * @param itemId   - id of item to be shown //usually itemId==oldItemId
@@ -778,7 +1051,6 @@ interface arasObj {
    * @param viewMode - "tab view" or "openFile"
    */
   uiReShowItemEx(oldItemID : string, itemNd : Element, viewMode : "tab view"|"openFile" = "tab view") : boolean | any
-  uiRegWindowEx(itemID, win)
   uiShowControlsApiReferenceCommand(isJavaScript)
   uiShowDialogNearElement(element, dialogUrl, dialogParameters, dialogOptions, dialogSize, rectangleInsideElement, eventObject, isGrid)
   /**
@@ -788,14 +1060,30 @@ interface arasObj {
    * @param isTearOff - true or false, if not specified aras.getVariable('TearOff') is used
    */
   uiShowItem(itemTypeName : string, itemID : string, viewMode? : 'tab view'|'openFile', isUnfocused : boolean)
-  uiShowItemEx(itemNd, viewMode, isOpenInTearOff, isUnfocused)
-  uiShowItemInFrameEx(frame, itemNd, formType, nestedLevel, formNd4Display, itemTypeNd4Form, userChangeHandler, listItems)
+  /**
+   * @param itemNd item to be shown
+   * @param viewMode 'tab view' or 'openFile'
+   * @param isOpenInTearOff true or false
+   */
+  uiShowItemEx(itemNd, viewMode : 'tab view'|'openFile', isOpenInTearOff : boolean, isUnfocused : boolean)
+  /**
+   * @param frame
+   * @param itemNd
+   * @param formType - 'add', 'view', 'edit', 'default', 'edit_form' (also this parameter defines mode to open item)
+   * @param formNd4Display - if specified then this form is used to display the item
+   */
+  uiShowItemInFrameEx(frame, itemNd, formType : 'add'|'view'|'edit'|'default'|'edit_form', nestedLevel, formNd4Display, itemTypeNd4Form, userChangeHandler, listItems)
   uiShowItemLastVersion(itemTypeName, itemId)
   uiToggleCheckbox(uiField)
   uiUnregWindowEx(itemID)
   uiViewXMLInFrame(frame, xmldoc, expandNodes)
   uiViewXMLstringInFrame(frame, string, expandNodes)
   uiWriteObject(doc, objectHTML)
+  uiWriteObject(doc, objectHTML)
+  /**
+   * Method to unlock the item
+   * id = the id for the item
+   */
   unlockItem(itemID : string, itemTypeName : string)
   unlockItemEx(itemNode : Element, saveChanges : boolean) : Element
   /**
@@ -807,15 +1095,85 @@ interface arasObj {
   updateFilesInCache(itemNd)
   updateInCache(item)
   updateInCacheEx(oldItm, newItm)
+  /**
+   * Method to update an item
+   * @param itemID the id for the item
+   */
   updateItem(itemID)
+  /**
+   * checks either the Password or E-Signature for a user
+   * Arguments are:  MD5 encrypted string +  "password" or esignature"
+   * returns      pass   or     fail
+   */
+  ValidateVote(incoming, mode)
   ValidateXml(schemas, xml)
+  ValidationMsg(ownerWindow)
+  /**
+   * Method to version the item
+   * id = the id for the item
+   */
   versionItem(itemTypeName, itemID)
   XPathResult(str)
   XPathFault(str)
   XPathMessage(str)
 
-  MetadataCache : any
+  MetadataCache : MetadataCache
   IomInnovator : Aras.IOM.Innovator
+}
+
+interface MetadataCache {
+  GetItemType(criteriaValue : string, criteriaName : "id"|"name") : SOAPResults
+  GetRelationshipType(criteriaValue : string, criteriaName : "id"|"name") : SOAPResults
+  GetForm(criteriaValue : string, criteriaName : "id"|"name")
+  GetClientMethod(criteriaValue : string, criteriaName : "id"|"name")
+  GetClientMethodNd(criteriaValue : string, criteriaName : "id"|"name") : Element
+  GetAllClientMethods()
+  GetList(listIds, filterListIds)
+  GetApplicationVersion()
+  GetIdentity(criteriaValue : string, criteriaName : "id"|"name")
+  GetSearchModes()
+  GetAllXClassificationTrees()
+  GetItemTypeName(id)
+  GetRelationshipTypeName(id)
+  GetFormName(id)
+  GetItemTypeId(name)
+  GetRelationshipTypeId(name)
+  GetFormId(name)
+  ExtractDateFromCache(criteriaValue, criteriaType, itemType)
+  DeleteListDatesFromCache()
+  DeleteFormDatesFromCache()
+  DeleteClientMethodDatesFromCache()
+  DeleteAllClientMethodsDatesFromCache()
+  DeleteITDatesFromCache()
+  DeleteRTDatesFromCache()
+  DeleteIdentityDatesFromCache()
+  DeleteConfigurableUiDatesFromCache()
+  DeleteConfigurableUiControlsDatesFromCache()
+  DeletePresentationConfigurationDatesFromCache()
+  DeleteCommandBarSectionDatesFromCache()
+  DeleteXClassificationTreesDates()
+  DeleteContentTypeByDocumentItemTypeDatesFromCache()
+  DeleteSearchModeDatesFromCache()
+  GetItem(key : string)
+  RemoveById(id)
+  SetItem(key, item)
+  GetItemsById(key)
+  ClearCache()
+  CreateCacheKey(...arguments: string[]) : string
+  RemoveItemById(id)
+  GetConfigurableUi(context)
+  GetConfigurableUiAsync(context : {
+    item_type_id : string,
+    item_id : string,
+    location_name : string,
+    item_classification : string   
+  }, isJSON : boolean) : Promise<object>
+  GetConfigurableUIControls(context)
+  GetPresentationConfiguration(id)
+  GetCommandBarSection(id)
+  GetContentTypeByDocumentItemType(id)
+  RefreshMetadata(itemTypeName)
+  UpdatePreloadDates(metadataDates)
 }
 
 interface SOAPResults {
