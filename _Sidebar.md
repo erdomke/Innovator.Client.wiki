@@ -13,6 +13,7 @@
 * [[Innovator Server Config]]
 * Client Development
   * [[Javascript How To]]
+  * [[Javascript APIs (TypeScript definitions)]]
   * [[Configurable UI]]
 * [[Server APIs]]
 * [[Transform URL Pattern Variables]]
