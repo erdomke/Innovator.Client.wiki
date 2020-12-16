@@ -96,6 +96,6 @@
 |`UnlockItem`||
 |[`UpdateItem` :arrow_right:](/erdomke/Innovator.Client/wiki/Action-–-Update)||
 |`ValidateUser`|Used to log in|
-|`ValidateVote`||
+|`ValidateVote`|Validates the password of a vote: `<Item incoming="MD5_String" mode="password\|esignature" />`|
 |`ValidateWorkflowMap`||
 |`VaultApplyAml`, `VaultApplyItem`|(:heavy_plus_sign: Added in Aras v11)|
