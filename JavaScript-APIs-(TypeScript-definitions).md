@@ -1,26 +1,745 @@
 ```ts
 interface Window {
   aras: arasObj
-  ArasModules : {
-    Dialog : {
-      show : (type : string, args : object) => Dialog
-    },
-    MaximazableDialog : {
-      show : (type : string, args : object) => Dialog
+  ArasModules : arasModules
+  Aras : {
+    IOM : {
+      UrlType : {
+        none:0
+        securityToken:1
+      }
     }
   }
+  ArasCore : {
+    Dialogs : {
+      about()
+      createNewPackage(arrayOfPackage)
+      multiLingual(e : Array, t? : {})
+      /**
+       * Display the properties dialog
+       * @param item Item node
+       * @param itemType ItemType node
+       * @param options options object. For example, {aras: this.aras}
+       */
+      properties(item : Element, itemType : Element, options? : {
+        aras? : arasObj
+        title? : string
+      })
+      selectPackageDefinition(arrayOfPackage)
+    }
+    searchConverter : {
+      simpleToAml(criteria, propName, type)
+    }
+    user : {
+      authenticationType : string
+      database : string
+      errorHandlers : {
+        passwordExpired(faultObj, args)
+      }
+      id : string
+      login()
+      loginName : string
+      type: string
+      validate(serverUrl, timezoneName)
+    }
+  }
+}
+
+interface TopWindow extends Window {
+  arasTabs : arasHeaderTabs
+  favorites : FavoriteManager
+}
+
+interface ItemWindow extends Window {
+  item : Element
+  onRefresh() : void
+  /**
+   * Show the revisions window
+   */
+  onRevisionsCommand() : void
+}
+
+interface ItemFormWindow extends Window {
+  document : ItemFormDocument
+  handleItemChange(propNm : string, propVal : string | Element, dataType? : string, datePattern? : string) : void
+}
+
+interface ItemFormDocument extends Document {
+  item : Element
+  thisItem : Aras.IOM.Item
+}
+
+interface RelationshipWindow extends Window {
+  RelType_ID : string
+  RelType_Lbl : string
+  RelType_Nd : Element
+  RelType_Nm : string
+  newRelationship(showSearchDialog : boolean, relatedNode : Element, relationshipCallback : (relationshipNode : Element) => void, relatedOption : "pick"|"create"|"norelated") : void
+  /**
+   * Preload items
+   * @param type The item type name
+   * @param resArray Array of IDs
+   */
+  preloadItems(type : string, resArray : string[]) : Element[]
+}
+
+interface SearchWindow extends Window {
+  currentSearchMode : SearchMode
+  searchContainer : SearchContainer
 }
 
 interface Element {
   selectSingleNode(xPath : string) : Node
 }
 
-interface Dialog {
-  promise : Promise
-  contentNode : Element
+interface arasAccordion {
+  appendChild(child : HTMLElement) : HTMLElement
+  removeChild(child : HTMLElement) : HTMLElement
+  /**
+   * Collapse the accordion
+   */
+  collapse() : Promise
+  /**
+   * Expand the accordion
+   */
+  expand() : Promise
+  toggle(collapsed : boolean) : Promise
 }
 
+interface tabOptions {
+  image : string
+  label : string
+  closable : boolean
+  draggable : boolean
+}
+
+interface arasTabs {
+  selectedTab : string
+  selectTab(id: string) : Promise<boolean>
+  removeTab(id: string) : Promise
+  setTabContent(id : string, options : tabOptions) : Promise
+  addTab(id : string, options : tabOptions) : Promise
+  scrollIntoView(id : string) : void
+}
+
+interface arasHeaderTabs extends arasTabs {
+  openForm(formId : string, icon : string, label : string) : Window
+  openPage(url : string, itemTypeId : string, icon : string, label : string) : Window
+  /**
+   * Open a new search tab
+   * @param itemtypeID ItemType ID
+   * @param favoriteSearchId SavedSearch ID
+   * @returns Content window of the new IFRAME
+   */
+  openSearch(itemtypeID : string, favoriteSearchId? : string) : Window
+  ejectTab(id : string)
+  selectTab(id : string, preventFocus : boolean) : Promise
+  focusTab(id : string)
+  removeTab(id : string, ignorePageCloseHooks = false)
+  clickOpenInTearOff(id : string) : Promise
+  openNonItemWindow(win : {
+    itemId : string
+    itemTypeName : string
+    windowType : "whereUsed"|"structureBrowser"
+  }, id : string)
+  setTitleTabWithFrame(frameWindow)
+  updateTitleTab(id : string, props : {
+    label?: string,
+    image?: string
+  }) : Promise
+  open(src, winName, isUnfocused, className)
+  dropdownTabRender()
+  updateTabInformation(currentID, newID)
+  getSearchGridTabs(id)
+  render()
+  forceCloseAllTabs()
+  closeTabs(tabs : Array) : Promise
+  closeOtherTabs(excludedTabId : string) : Promise
+}
+
+type FavoriteCategory = "Item"|"Search"|"Enterprise Search"|"Graph View"|"ItemType"|"Tree Grid View"
+
+interface Favorite {
+  additional_data : Record<string, string>
+  category : FavoriteCategory
+  contextType : string
+  id: string
+  label : string
+  ownedBy : string
+  quickAccessFlag : "0"|"1"
+}
+
+interface FavoriteManager {
+  add(category : FavoriteCategory, favoriteData : {
+    contextType : string
+    label : string
+    additionalData : object
+    mustViewById? : string
+    quickAccess : "0"|"1"
+  }) : Promise<Favorite>
+  delete(favoriteId : string) : Promise<boolean>
+  removeFromQuickAccess(favoriteId : string) : Promise<Favorite>
+  get(favoriteId : string) : Favorite
+  getDataMap(favoriteCategory : FavoriteCategory, filterCriteria : (favorite : Favorite) => boolean = null) : Map<string, Favorite>
+}
+
+interface checkItemCallback {
+  /**
+   * @param itemNode the item
+   * @param reqName the name of the required property
+   * @param propLabel the label of the required property
+   * @param defVal the default value of the property
+   * @returns `true` for success, `false` for failure with a failure message
+   */
+  (itemNode : Element, reqName : string, propLabel : string, defVal : string): {
+    result : boolean
+    message? : string
+  }
+}
+
+interface arasModules {
+  Dialog : Dialog,
+  MaximazableDialog : Dialog,
+  copyTextToBuffer(text : string, container? : HTMLElement | Window) : void
+  soap(data : string | Element, options : {
+    async? : boolean
+    method? : string
+    headers? : Record<string, string>
+    soapConfig? : object
+    SOAPAction? : string
+    [key : string] : any
+  }) : Promise<Element | string>
+}
+
+interface DialogArgs {
+  title?: string
+  classList?: string
+  content?: string
+  dialogWidth?: number
+  dialogHeight?: number
+  [key: string] : any
+}
+
+interface Dialog {
+  static show(type : "iframe", args? : DialogArgs) : Dialog
+  promise : Promise<any>
+  dialogNode : Element
+  contentNode : Element
+  returnValue : any
+  type : string
+
+  new (type : string, args? : DialogArgs) : Dialog
+  makeMove() : void
+  makeClose() : void
+  makeAutoresize() : void
+  show() : void
+  hide() : void
+  close(data? : any) : void
+  move(left: number, top: number) : void
+  setTitle(title : string) : void
+  resizeContent(width : number, height: number) : void
+  resize(width : number, height: number) : void
+}
+
+interface Utils {
+  /**
+   * Set content, thats stored in clipboard
+   */
+  setClipboardData(dataType : string, value : string, aWindow : Window = window) : void
+  /**
+   * Returns html content, thats stored in clipboard
+   */
+  getClipboardData(dataType? = "Text") : object
+  /**
+   * Checks if clipboard operations are supported
+   */
+  isClipboardSupported() : boolean  
+  /**
+   * Creates instance of XmlHttpRequestManager
+   */
+  createXmlHttpRequestManager() : XmlHttpRequestManager
+  /**
+   * Stops hooking the mouse hit in the window.
+   * @param window DHTML window object
+   * @param name Name of the HTML object for which to stop hooking
+   */
+  stopHookingMouseInputInScript(window : Window, name : string) : void
+  /**
+   * Starts hooking the mouse hit in the window.
+   * @param doHide flag to hide/unhide
+   * @param window DHTML window object
+   * @param name Name of the HTML object for which to start hooking
+   * @param checkFunctionInScript Script function object
+   */
+  startHookingMouseInputInScript(doHide : boolean, window : Window, name : string, checkFunctionInScript : object) : void
+}
+
+/**
+ * Mission of the SearchContainer class is to simplify adding search mechanism to any page in the Innovator.
+ * To use search at the page, a new instance of the class must be created.
+ * Class operates by Aras.Client.JS.SearchMode objects.
+ * @example <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+ * <html>
+ * <head>
+ *   <title></title>
+ *   <link rel="stylesheet" type="text/css" href="../styles/default.css" />
+ * 
+ *   <script type="text/javascript" src="../javascript/include.aspx?classes=ScriptSet6"></script>
+ * 
+ * </head>
+ * <body>
+ * 
+ *   <script type="text/javascript">
+ *     onload = function onload_handler()
+ *     {
+ *       searchContainer = new SearchContainer(itemTypeName, grid, "My Search Location", searchPlaceholder);
+ *       searchContainer.initSearchModesInToolbar();
+ *       searchContainer.initSavedSearchesInToolbar();
+ *       searchContainer.showAutoSavedSearchMode();
+ *     }
+ *   </script>
+ * 
+ *   <table id="main_table" border="0" style="width: 100%; height: 100%; table-layout: fixed;"
+ *     cellspacing="0" cellpadding="0">
+ *     <tr style="height: 28px;">
+ *       <td>
+ *         <object id="toolbar">
+ *         </object>
+ *       </td>
+ *     </tr>
+ *     <tr id="searchPlaceholder" style="display: none; height: 0px;">
+ *     </tr>
+ *     <!-- IE has bug not allowing to set rows height in % when standards turned on. //
+ *     tr_IE_fix_bug_with_height - special style from styles\default.css that helps to
+ *     solve this problem.
+ *     -->
+ *     <tr class="tr_IE_fix_bug_with_height">
+ *       <td>
+ *         <object id="grid">
+ *         </object>
+ *       </td>
+ *     </tr>
+ *   </table>
+ * </body>
+ * </html>
+ */
+interface SearchContainer
+{
+  /**
+   * 
+   * @param itemTypeName Name of the ItemType which items you want to search for.
+   * @param gridInfo Grid to display search results. Also can be used by search mode for generating query (like "Simple" search mode do).
+	 * Instance of the Aras.Client.Controls.GridContainer. Must be loaded before passing into SearchContainer.
+   * @param menuInfo Menu to operate by search.
+	 * Instance of the Aras.Client.Controls.MainMenu. Must be loaded before passing into SearchContainer.
+   * @param searchLocation Name of the place where search will be used.
+	 * This parameter has sence because search behaviour can be different in different search locations.
+	 * See "SearchLocations" list for all possible search location values.
+   * @param searchPlaceholder Object at the page which will contain search modes.
+   * @param requiredProperties Name:Value collection of properties that must be applied to every quiery.
+   * @param searchToolbar Toolbar that will be used to operate by search.
+	 * Instance of the Aras.Client.Controls.Toolbar. Must be loaded before passing into SearchContainer.
+   */
+  constructor(itemTypeName : string,
+    gridInfo,
+    menuInfo,
+    searchLocation : string,
+    searchPlaceholder : object,
+    requiredProperties : Record<string, any>,
+    searchToolbar)
+  defaultSearchMode : string
+  forceAutoSearch : boolean
+  /**
+   * Gets grid object used to display search results.
+   * @returns TreeTable instance used by search.
+   */
+  getGrid() : Aras.Client.Controls.GridContainer
+  /**
+   * Gets menu object containing search control objects.
+   * @returns MainMenu instance used by search.
+   */
+  getMenu() : Aras.Client.Controls.MainMenu
+  getPolyItem()
+  /**
+   * @summary Gets definition for property corresponding to column in the grid with specified index.
+   * @param columnIdx - Index of the column in grid.
+   * @returns XmlNode containing property info.
+   * @description Some SearchModes could use information from grid as source data for search query generation.
+   * And in some cases it will be required to know what property corresponds to the column.
+   */
+  getPropertyDefinitionByColumnIndex(columnIdx : number) : Element
+  /**
+   * @summary Gets XPath to property corresponding to the column in the grid with specified index.
+   * @param columnIdx - Index of the column in grid.
+   * @returns XPath to the property in grid; returns undefined in case when there are no grid or columnIdx not specified.
+   * @description Some SearchModes could use information from grid as source data for search query generation.
+   * For example "Simple" search mode works in such way.
+   * This method allows to get explicitly path to criteria in search criteria dom.
+   */
+  getPropertyXPathByColumnIndex(columnIdx : number) : string
+  /**
+   * Gets requiredProperties object for SearchContainer.
+   * @returns Object representing key/value collection of XPath to properties and values.
+   */
+  getRequiredProperties() : Object
+  /**
+   * Retrieves the value of the specified Style attribute of the SearchContainer.
+   * @param strAttributeName - Name of the attribute.
+   * @returns Variant that returns a String, number, or Boolean value as defined by the attribute.
+   * If the attribute is not present, this method returns null.
+   */
+  getStyleAttribute(strAttributeName)
+  getVisibleXProps(currItemTypeId)
+  /**
+   * Initialize search container.
+   * @param ignoreAutoSavedSearch - Flag for ignoring autoSavedSearch criterias and searchMode.
+   */
+  initSearchContainer(ignoreAutoSavedSearch)
+  isFavoriteSearchChanged()
+  /**
+   * This method have sense in case when you work with more than one SearchContainer.
+   * Method resets Search menu and removes handlers from controls for currently selected SearchContainer instance.
+   */
+  onEndSearchContainer()
+  /**
+   * @summary This method have sense in case when you work with more than one SearchContainer. If you switch between them you may need to reinitilize controls.
+   * Method reinitializes Search menu and forces controls to work with currently selected SearchContainer instance.
+   * @description You don't need to call this method if constructor of the SearchContainer is called.
+   */
+  onStartSearchContainer()
+  /**
+   * Determines if search should be started automatically. And if should starts the search.
+   */
+  runAutoSearch()
+  /**
+   * @summary This method have sense in case when you work with more than one SearchContainer. If you switch between them you may need to reinitilize controls.
+   * Method reinitializes Search menu and forces controls to work with currently selected SearchContainer instance.
+   * @description You don't need to call this method if constructor of the SearchContainer is called.
+   */
+  runSearch()
+  /**
+   * @summary Sets requiredProperties object for SearchContainer.
+   * @param requiredPropertiesObject - Object representing key/value collection of XPath to properties and values.
+   * @description In some cases SearchMode must return query containing immutable properties/values.
+   * This method allows user to specify such immutable criterias.
+   * @example var reqProperties = new Object();
+   * reqProperties["source_id/Item[@type='MySourceItem']/name"] = 'my_item_name';
+   * reqProperties["related_id/Item[@type='MyRelatedItem']/label"] = 'related_item_label';
+   * searchContainer.setRequiredProperties(reqProperties);
+   * // In this case SearchMode.getAml() method will always return query containing next aml:
+   * // ....
+   * // <source_id>
+   * //  <Item type='MySourceItem'>
+   * //    <name>my_item_name</name>
+   * //  </Item>
+   * // </source_id>
+   * // <related_id>
+   * //  <Item type='MyRelatedItem'>
+   * //    <label>related_item_label</label>
+   * //  </Item>
+   * // </related_id>
+   * // ....
+   */
+  setRequiredProperties(requiredPropertiesObject : Record<string, any>)
+  /**
+   * @summary Sets the value of the specified CSS attribute on the DOM element associated with .
+   * @param strAttributeName - Name of the attribute.
+   * @param attributeValue - Variant that specifies the string, number, or Boolean to assign to the attribute.
+   * @description Can be used to set height, visibility, etc. attributes.
+   */
+  setStyleAttribute(strAttributeName : string, attributeValue : any)
+  /**
+   * @summary Shows SearchMode in SearchContainer.
+   * @param searchModeId - Id of search mode to show.
+   * @description Method loads SearchMode into SearchContainer and initialize it with current search criteria.
+   */
+  showSearchMode(searchModeId : string)
+  toggleSearchPlaceholderVisibility(isHidden : boolean)
+}
+
+/**
+ * @summary This class provides interface and some basic functionality to create search modes.
+ * To create your own search mode inherit from SearchMode class and implement required UI.
+ * @description Innovator client sends AML requests to server to get data.
+ * End users may not know about AML. They'd like to use some user friendly UI.
+ *
+ * # Important
+ * The only purpose of any Search Mode is build AML query.
+ * That also provides some UI to do this.
+ * It is important to understand that Search Mode doesn't send the built AML query to server.
+ * @example
+ * function MySearchMode()
+ * {
+ * }
+ * MySearchMode.prototype = new SearchMode();
+ *
+ * //your own onStartSearchMode implementation
+ * MySearchMode.prototype.onStartSearchMode = function MySearchMode_onStartSearchMode(sContainer)
+ * {
+ *   // Call base onStartSearchMode method.
+ *   SearchMode.prototype.onStartSearchMode.call(this, sContainer);
+ *
+ *   if (this.toolbar && this.toolbar.IsButtonVisible("add_criteria"))
+ *     toolbar.HideItem("add_criteria");
+ * }
+ *
+ * //...
+ *
+ * searchMode = new MySearchMode();// this is obligatory line. searchMode is predefined global variable.
+ */
+interface SearchMode {
+  /**
+   * @param searchContainer Instance of Aras.Client.JS.SearchContainer class.
+   * @param aras Aras object
+   */
+  constructor(searchContainer : SearchContainer, aras : arasObj)
+  /**
+   * @summary Removes all criterias from current query item.
+   * @description Removes all items criterias and where attribute. Value for select attribute will be reset to default.Required property values will be applied to query.
+   */
+  clearSearchCriteria()
+  /**
+   * Gets AML generated by search mode.
+   * @returns AML built by Search Mode.
+   */
+  getAml() : string
+  /**
+   * @summary Gets item from cache for current search mode.
+   * @param key - Key for access to cache item.
+   * @returns Value of the cache item.
+   * @description Cache using for storage itemmax and pagemax values.
+   */
+  getCacheItem(key : string) : any
+  /**
+   * Gets maxRecords attribute for current query item.
+   * @returns Current maxRecords set in criteria. -1 will be returned if nothing specified.
+   */
+  getMaxRecords() : number
+  /**
+   * Gets order_by attribute for current query item.
+   * @returns Value of the order_by attribute.
+   */
+  getOrderBy() : string
+  /**
+   * Gets page attribute for current query item.
+   * @returns Current page set in criteria. -1 will be returned if nothing specified.
+   */
+  getPageNumber() : number
+  /**
+   * Gets pagesize attribute for current query item.
+   * @returns Current pagesize set in criteria. -1 will be returned if nothing specified.
+   */
+  getPageSize() : number
+  /**
+   * @summary Gets select attribute for current query item.
+   * @returns Value of the select attribute.
+   * @description Select attribute contains list of item properties to select.
+   */
+  getSelect() : string
+  /** contains true when validation succeeded and false when failed. */
+  isValidAML : boolean
+  /**
+   * @summary Method called on SearchContainer dispose or when SearchContainer hides current search mode and shows another.
+   * @description The purpose of this method is to perform some actions on SearchMode remove/dispose.
+   */
+  onEndSearchMode()
+  /**
+   * @summary Method called when the search mode loaded into SearchContainer.
+   * @description Can be used to perform search mode UI initialization.
+   */
+  onStartSearchMode()
+  /**
+   * Delete item from cache for current search mode.
+   * @param key - Key for access to cache item.
+   */
+  removeCacheItem(key : string)
+  /**
+   * Initializes search mode with AML.
+   * @param searchAML - AML to initialize search mode.
+   */
+  setAml(searchAML : string)
+  /**
+   * Sets item to cache for current search mode.
+   * @param key - Key for access to cache item.
+   * @param value - Value of cache item.
+   */
+  setCacheItem(key : string, value : any)
+  /**
+   * @summary Sets maxRecords attribute for current query item.
+   * @param maxRecords - The maximum number of items to retrieve.
+   * @returns true if maxRecords was successfully set; false otherwise.
+   * @description Value should be a positive integer.
+   */
+  setMaxRecords(maxRecords : number) : boolean
+  /**
+   * @summary Sets order_by attribute for current query item.
+   * @param orderBy - You can sort query results by one or more of the properties in the returned items by using an order_by attribute.
+   * @description Supports the keywords ASC (ascending) and DESC (descending).
+   */
+  setOrderBy(orderBy : string)
+  /**
+   * @summary Sets page attribute for current query item.
+   * @param page - Will have affect only if page size specified.
+   * @returns true if page was successfully set; false otherwise.
+   * @description Value should be a positive integer. In couple with page size allows arbitrary item selections.
+   */
+  setPageNumber(page : number) : boolean
+  /**
+   * @summary Sets pagesize attribute for current query item.
+   * @param pageSize - Number of items per page to select.
+   * @returns true if page size was successfully set; false otherwise.
+   * @description Value should be a positive integer.
+   */
+  setPageSize(pageSize : number) : boolean
+  /**
+   * Sets returnMode attribute for current query item.
+   * @param returnMode - The value is considered to be a hint to the server to identify type of returned data.
+   */
+  setReturnMode(returnMode : string)
+  /**
+   * Sets select attribute for current query item.
+   * @param selectAttr - List of properties names divided by comma.
+   */
+  setSelect(selectAttr : string)
+  /** contains true when search mode supports xClass search */
+  supportXClassSearch : boolean
+  /**
+   * @summary Tests AML for compatibility with current search mode.
+   * @param searchAml - AML to test for compatibility.
+   * @returns true if AML is compatible with current search mode, otherwise false.
+   * @description Compatibility means that AML can be successfully parsed and displayed by search mode.
+   */
+  testAmlForCompatibility(searchAml : string) : boolean
+  xClassSearchCriteriaXPath : string
+}
+
+interface Vault {
+  /**
+   * Add the specified file URL to the fileList.
+   * @returns bool
+   */
+  addFileToList(fileID : string, filename : string)
+  /**
+   * Clear all userdata values.
+   */
+  clearClientData()
+  /**
+   * Clears fileList.
+   */
+  clearFileList()
+  /**
+   * Download file from fileUrl to working directory with specified credentials and post data.
+   * To use this method call .
+   * @param strUrl - Url to download file from.
+   * @returns bool, true if file downloaded successfully, false otherwise.
+   */
+  downloadFile(strUrl : string)
+  /**
+   * Gets userdata (form fields) for uploading.
+   * @returns string
+   */
+  getClientData(name : string)
+  /**
+   * Gets checksum of the current file.
+   * @returns string
+   */
+  getFileChecksum(fileName : string)
+  /**
+   * Gets the size of the current file.
+   */
+  getFileSize(fileName : string)
+  /**
+   * Get the error message from the last operation.
+   * @returns string
+   */
+  getLastError()
+  /**
+   * Returns the Response property, which is set with the server response data from the upload() method call.
+   * @returns string
+   */
+  getResponse()
+  /**
+   * Reads the string of base64 encoding bytes from the offset position to the offset + count of the stream.
+   * @param offset - start position
+   * @param count - count of bytes
+   * @returns string. Specified count of base64 encoded bytes from specified offset
+   */
+  readBase64(path, offset : int, count : int)
+  /**
+   * Reads the stream from the current position to the end of the stream.
+   * @param encoding - Parameter for System.Text.Encoding.GetEncoding method. "UTF-8" is default.
+   * @returns string. The rest of the stream as a string, from the current position to the end.
+   * If the current position is at the end of the stream, returns the empty string("").
+   */
+  readText(path, encoding : string)
+  /**
+   * Displays a file selection dialog box that allows the user to browse the local file system and select a file.
+   * The WorkingDir property for the applet is also set if the user browses to a directory.
+   * The working directory for the dialog box is initialized to the working directory for the applet.
+   * @returns Promise. Returns the Promise object which will be resolved with selected file if user selects file.
+   */
+  selectFile()
+  /**
+   * Send files from clientData to specified url.
+   * @returns bool
+   */
+  sendFiles(serverUrl : string)
+  /**
+   * Send files from clientData to specified url in asynchronous mode
+   * @returns Promise object
+   */
+  sendFilesAsync(serverUrl : string)
+  /**
+   * Set userdata (form fields) for uploading.
+   * Mode: upload.
+   */
+  setClientData(name : string, value_Renamed : string)
+  /**
+   * Sets local file name.
+   */
+  setLocalFileName(filename : string)
+}
+
+type arasGlobalEvent = 'VariableChanged'|'ItemLock'|'ItemSave'|'PreferenceValueChanged'
+
 interface arasObj {
+  Enums : {
+    CheckinManagerFlags: {
+      None: 0
+      UnlockAfterCheckin: 1
+    }
+    CheckoutManagerFlags: {
+      None: 0
+      UseTransactions: 1
+    }
+    SortType: {
+      Ascending: 0
+      Descending: 1
+    }
+    UrlType: {
+      None: 0
+      SecurityToken: 1
+    }
+  }
+  IomInnovator : Aras.IOM.Innovator
+  mainWindowName : string
+  MetadataCache : MetadataCache
+  OAuthClient : {
+    authorizationHeaderName : string
+    unauthorizedStatusCode : number
+
+    getAuthorizationHeader() : Record<string, string>
+    getToken()
+    init(oauthClientId, baseClientUrl, oauthServerConfiguration)
+    isLogged()
+    login(options)
+    logout(options)
+    relogin(options)
+  }
+  utils : Utils
+  windowsByName : Record<string, Window>
+  vault : Vault
+
   /**
    * Method to activate the activity
    * @param activity the activity to be activated
@@ -28,7 +747,8 @@ interface arasObj {
   activateActivity(activity)
   /**
    * Adds id to a list of ids which are being processed in async operation.
-   * Parameters are item id and operation description.
+   * @param id item id 
+   * @param operationDescription operation description.
    */
   addIdBeingProcessed(id : string, operationDescription : string)
   /**
@@ -37,7 +757,7 @@ interface arasObj {
    */
   addItem(itemID : string)
   /**
-   * this function add item to packageDefinition
+   * Adds an item to a package definition
    */
   addItemToPackageDef(strArrOfId, itemTypeName)
   addToCache(item)
@@ -78,8 +798,15 @@ interface arasObj {
    * @param statusMsg message text to show in status bar. If empty then nothing is shown.
    * @param XPath2ReturnedNd xpath to select returned node. Default: aras.XPathResult('/Item')
    */
-  applyItemWithFilesCheck(itemNd, win, statusMsg, XPath2ReturnedNd)
-  applyItemWithFilesCheckAsync(itemNd, win, statusMsg, XPath2ReturnedNd, isGridUpdate)
+  applyItemWithFilesCheck(itemNd : Element, win : Window, statusMsg : string, XPath2ReturnedNd : string)
+  /**
+   * Method to ApplyItem. Checking "do files exist in itemNd" is called before soap send. Returns xml node.
+   * @param itemNd xml node to send in ApplyItem soap action. May contain items with type="File".
+   * @param win item window
+   * @param statusMsg message text to show in status bar. If empty then nothing is shown.
+   * @param XPath2ReturnedNd xpath to select returned node. Default: aras.XPathResult('/Item')
+   */
+  applyItemWithFilesCheckAsync(itemNd : Element, win : Window, statusMsg : string, XPath2ReturnedNd : string, isGridUpdate : boolean) : Promise
   /**
    * Method to invoke an Innovator Method on the server side.
    * @param action the server action to be performed
@@ -110,8 +837,21 @@ interface arasObj {
   calcMD5(s : string) : string
   canInvokeAction(actionId)
   canInvokeActionImpl(methodName, location)
-  checkItem(itemNd, win, exclusion, itemType)
-  checkItemForErrors(itemNd, exclusion, itemType, breakOnFirstError, emptyPropertyWithDefaultValueCallback)
+  /**
+   * @param itemNd item node to check
+   * @param win Not used
+   * @param exclusion property to exclude from the check 
+   * @param itemType item type
+   */
+  checkItem(itemNd : Element, win : any, exclusion : string, itemType : Element) : { message : string }[]
+  /**
+   * @param itemNd item node to check
+   * @param exclusion property to exclude from the check 
+   * @param itemType item type
+   * @param breakOnFirstError stop the check after the first error
+   * @param emptyPropertyWithDefaultValueCallback 
+   */
+  checkItemForErrors(itemNd : Element, exclusion : string, itemType : Element, breakOnFirstError : boolean, emptyPropertyWithDefaultValueCallback : checkItemCallback) : { message : string }[]
   checkItemType(itemNd, win)
   /**
    * Method to clear the server cache
@@ -123,7 +863,7 @@ interface arasObj {
    */
   clearStatus(statID)
   clearStatusMessage(messageID)
-  clientItemValidation(itemTypeName, itemNd, breakOnFirstError, emptyPropertyCb)
+  clientItemValidation(itemTypeName : string, itemNd : Element, breakOnFirstError : boolean, emptyPropertyCb : checkItemCallback) : { message : string }[]
   cloneForm(formID, newFormName)
   CommonPropertyValue(action, propertyName, propertyValue, propertyDescription)
   /**
@@ -154,10 +894,11 @@ interface arasObj {
    */
   convertToNeutral(localValue, dataType, dotNetPattern)
   /**
-   * Method to copy an item
-   * item = item to be cloned
+   * Method to copy/clone an item (perform a "Save As")
+   * @param itemTypeName ItemType name
+   * @param itemID item ID
    */
-  copyItem(itemTypeName, itemID)
+  copyItem(itemTypeName : string, itemID : string)
   /**
    * Method to copy an item
    * @param itemNd item to be cloned
@@ -187,7 +928,7 @@ interface arasObj {
   dirtyItemsHandler()
   doCacheUpdate(prepare, itemNd : Element, tempArray)
   doesClassPath1StartWithClassPath2(class_path1, class_path2)
-  downloadFile(fileNd : Element, preferredName)
+  downloadFile(fileNd : Element, preferredName: string)
   downloadItemFiles(itemNd : Element)
   EscapeSpecialChars(str : string)
   escapeXMLAttribute(strIn : string)
@@ -209,7 +950,7 @@ interface arasObj {
    * @param XMLinput inDom or XML string that is loaded into the _top.inDom
    * @param inArgs arguments for method(can not be changed the object in evalMethod)
    */
-  evalMethod(methodNameOrNd : string|Object, XMLinput : object, inArgs : object)
+  evalMethod(methodNameOrNd : string|Object, XMLinput : string|Element, inArgs? : object)
   /**
    * Method to close the activity
    * activity  = the activity to be closed
@@ -230,7 +971,7 @@ interface arasObj {
    * @param eventName
    * @param params
    */
-  fireEvent(eventName : 'VariableChanged'|'ItemLock'|'ItemSave', params)
+  fireEvent(eventName : arasGlobalEvent, params)
   fireUnitTestsForSelectPropNdsByClassPath()
   fixLiquidContainerHeight(doc, el, obj)
   generateExceptionDetails(err, func)
@@ -257,7 +998,7 @@ interface arasObj {
    */
   getAssignedTasks(inBasketViewMode : string, workflowTasks : number, projectTasks : number, actionTasks : number)
   getAuthenticationType()
-  getBaseURL(additionalPath : string) : string
+  getBaseURL(additionalPath? : string) : string
   getCacheObject()
   /**
    * Method to load the where class is referenced
@@ -329,8 +1070,11 @@ interface arasObj {
    * Returns set of "header name" -> "header value" pairs. The headers are used to send request to server.
    * @returns set of "header name" -> "header value" pairs. The headers are used to send request to server.
    */
-  getHttpHeadersForSoapMessage(soapAction? : string) : object
+  getHttpHeadersForSoapMessage(soapAction? : string) : Record<string, string>
   getI18NXMLResource(resourceFileNm : string, parentUrl4XmlFolder? : string, resourceId? : string) : string
+  /**
+   * @returns A string containing a comma-delimited list of IDs
+   */
   getIdentityList() : string
   getInnovatorUrl() : string
   getIomSessionContext() : Aras.IOM.I18NSessionContext
@@ -497,13 +1241,13 @@ interface arasObj {
   getLoggedUserItem() : boolean|Element
   getLoginName() : string
   getMainArasObject() : arasObj
-  getMainWindow() : Window
+  getMainWindow() : TopWindow
   /**
    * @param xmlDom xml document with soap message
    */
   getMessageNode(xmlDom : object)
   getMorphaeList(itemType)
-  getMostTopWindowWithAras(windowObj : Window) : Window
+  getMostTopWindowWithAras(windowObj? : Window = window) : TopWindow
   /**
    * Method to get the next value from a sequence item
    * @param id the id for the sequence (optional if seqName is used)
@@ -527,7 +1271,7 @@ interface arasObj {
   getNodeElementAttribute(node : Element, element : string, attribute : string) : string
   getNodeTranslationElement(srcNode, mlPropNm, lang, defaultVal, foundNodeCb)
   getNodeTranslationElementAttribute(srcNode, mlPropNm, lang, attribute, defaultVal)
-  getNotifyByContext(wnd : Window) : (message : string, options : {
+  getNotifyByContext(wnd : Window) : (message : string, options? : {
     timeout? : number,
     position? : 'top-right'|'bottom-left'|'bottom-right'|'top-left',
     type? : 'info'|'warning'|'success'|'error'
@@ -554,15 +1298,20 @@ interface arasObj {
   getRelationshipType(id : string) : Aras.IOM.Item
   getRelationshipTypeId(name : string) : string
   getRelationshipTypeName(id : string) : string
-  getResource(solution: string, key : string, ...args : string[])
+  getResource(solution: string, key : string, ...args : string[]) : string
   getResources(solution, keys)
   getSavedSearches(itemTypeName, location, autoSavedOnly, savedSearchId2Return)
-  getScriptsURL(additionalPath : string) : string
-  getSearchMode(searchModeId)
+  getScriptsURL(additionalPath? : string) : string
   /**
+   * Returns a search mode
+   * @param searchModeId SearchMode ID
+   */
+  getSearchMode(searchModeId : string) : Element
+  /**
+   * Returns an array of search modes
    * @returns Array of all SearchMode items or with particular item if {searchModeId} was passed
    */
-  getSearchModes(searchModeId : string) : Array
+  getSearchModes(searchModeId? : string) : Array<Element>
   getSelectCriteria(itemTypeId, isForRelationshipsGrid, xProperties)
   getServerBaseURL() : string
   getServerURL() : string
@@ -685,9 +1434,10 @@ interface arasObj {
   loadProcessInstance(ProcessId, ActivityId)
   /**
    * Method to lock the item
-   * id = the id for the item
+   * @param itemID item ID
+   * @param itemTypeName ItemType name
    */
-  lockItem(itemID, itemTypeName)
+  lockItem(itemID : string, itemTypeName : string)
   lockItemEx(itemNode)
   login()
   /**
@@ -739,7 +1489,8 @@ interface arasObj {
    * @param searchDialog true or false : if search dialog to be displayed
    * @param wnd the window from which the dialog is opened
    */
-  newRelationship(relTypeId : string, srcItem, searchDialog : boolean, wnd : Window, relatedItem, relatedTypeName, bTestRelatedItemArg, bIsDoGetItemArg, descByTypeName)
+  newRelationship(relTypeId : string, srcItem : Element, searchDialog : boolean, wnd : Window, relatedItem
+    , relatedTypeName?, bTestRelatedItemArg?, bIsDoGetItemArg?, descByTypeName?)
   newUIResource(solution)
   /**
    * Method to create a new workflow map
@@ -783,7 +1534,7 @@ interface arasObj {
    * Register Handler for event by win
    * see fireEvent description for details
    */
-  registerEventHandler(eventName, win, handler)
+  registerEventHandler(eventName : arasGlobalEvent, win : Window, handler : (args : object) => void)
   removeFromCache(item)
   RemoveGarbage_PurgeAndDeleteItem(ItemTypeName, ItemId, DeletedItemTypeName, relationship_id)
   /**
@@ -808,7 +1559,18 @@ interface arasObj {
    * @param itemTypeID is ignored
    */
   runClientReport(report, itemTypeID, item)
-  runReport(report, itemTypeID, item)
+  /**
+   * Run a report
+   * @param report Report element
+   * @param itemTypeID ID of the itemtype. Can be an empty string and inferred from the `item` parameter
+   * @param item AML definition of the item
+   * @example
+   * var report = top.aras.getItemByKeyedName("Report", "{Report Name}");
+   * var item; // XML Node representing item. Could be result of 
+   *           // top.aras.getItemById('{ItemType}', '{Item ID}')
+   * top.aras.runReport(report, "", item);
+   */
+  runReport(report : Element, itemTypeID : string, item : Element)
   runServerReport(report, itemTypeID, item)
   /**
    * Method to save an item
@@ -911,7 +1673,7 @@ interface arasObj {
   showColorDialog(oldColor)
   ShowContextHelp(itemTypeName)
   showExceptionDetails(err)
-  showStatusMessage(id, text, imgURL, imgPosition)
+  showStatusMessage(id : string, text : string, imgURL : string, imgPosition?)
   showValidationMsg(ownerWindow : Window)
   /**
    * send xml to InovatorServer and return result.
@@ -1029,7 +1791,7 @@ interface arasObj {
   uiMergeForeignPropertyWithSource(foreignProperty, returnSource)
   uiNewItemEx(itemTypeName)
   uiNewItemExAsync(itemTypeId)
-  uiOpenEmptyWindowEx(itemNd)
+  uiOpenEmptyWindowEx(itemNd : Element)
   uiOpenWindowEx(itemID, params, alertErrorWin)
   uiPopulateFormWithItemEx(form, itemNd, itemTypeNd, isEditMode)
   uiPopulateInfoTableWithItem(sourceItm, doc, sendThumbnailRequestHandler, sendLCStateRequestHandler)
@@ -1055,17 +1817,17 @@ interface arasObj {
   uiShowDialogNearElement(element, dialogUrl, dialogParameters, dialogOptions, dialogSize, rectangleInsideElement, eventObject, isGrid)
   /**
    * @param itemTypeName - may be empty string if item is in client cache
-   * @param itemID - obligatory
-   * @param viewMode - 'tab view' or 'openFile' if not specified aras.getVariable('viewMode') is used
-   * @param isTearOff - true or false, if not specified aras.getVariable('TearOff') is used
+   * @param itemID - ID of the item. Obligatory
+   * @param viewMode - 'tab view' or 'openFile' if not specified `aras.getVariable('viewMode')` is used
+   * @param isTearOff - `true` or `false`, if not specified `aras.getVariable('TearOff')` is used
    */
-  uiShowItem(itemTypeName : string, itemID : string, viewMode? : 'tab view'|'openFile', isUnfocused : boolean)
+  uiShowItem(itemTypeName : string, itemID : string, viewMode? : 'tab view'|'openFile', isUnfocused? : boolean)
   /**
    * @param itemNd item to be shown
    * @param viewMode 'tab view' or 'openFile'
    * @param isOpenInTearOff true or false
    */
-  uiShowItemEx(itemNd, viewMode : 'tab view'|'openFile', isOpenInTearOff : boolean, isUnfocused : boolean)
+  uiShowItemEx(itemNd, viewMode? : 'tab view'|'openFile', isOpenInTearOff? : boolean, isUnfocused? : boolean)
   /**
    * @param frame
    * @param itemNd
@@ -1089,7 +1851,7 @@ interface arasObj {
   /**
    * UnRegister Handler for event by win
    */
-  unregisterEventHandler(eventName : string, win : Window, handler : () => void)
+  unregisterEventHandler(eventName : arasGlobalEvent, win : Window, handler : (args : object) => void)
   updateDomSelectLabel(domSelect)
   UpdateFeatureTreeIfNeed()
   updateFilesInCache(itemNd)
@@ -1099,13 +1861,14 @@ interface arasObj {
    * Method to update an item
    * @param itemID the id for the item
    */
-  updateItem(itemID)
+  updateItem(itemID : string)
   /**
    * checks either the Password or E-Signature for a user
-   * Arguments are:  MD5 encrypted string +  "password" or esignature"
-   * returns      pass   or     fail
+   * @param incoming MD5 encrypted string
+   * @param mode "password" or "esignature"
+   * @returns pass or fail
    */
-  ValidateVote(incoming, mode)
+  ValidateVote(incoming : string, mode : "password"|"esignature") : boolean | Document
   ValidateXml(schemas, xml)
   ValidationMsg(ownerWindow)
   /**
@@ -1113,12 +1876,21 @@ interface arasObj {
    * id = the id for the item
    */
   versionItem(itemTypeName, itemID)
-  XPathResult(str)
-  XPathFault(str)
-  XPathMessage(str)
-
-  MetadataCache : MetadataCache
-  IomInnovator : Aras.IOM.Innovator
+  /**
+   * Return an XPath relative to the Result node
+   * @param str relative XPath
+   */
+  XPathResult(str? : string) : string
+  /**
+   * Return an XPath relative to the Fault node
+   * @param str relative XPath
+   */
+  XPathFault(str? : string) : string
+  /**
+   * Return an XPath relative to the Message node
+   * @param str relative XPath
+   */
+  XPathMessage(str? : string) : string
 }
 
 interface MetadataCache {
@@ -1167,7 +1939,7 @@ interface MetadataCache {
     item_id : string,
     location_name : string,
     item_classification : string   
-  }, isJSON : boolean) : Promise<object>
+  }, isJSON : boolean) : Promise<Record<string, any>>
   GetConfigurableUIControls(context)
   GetPresentationConfiguration(id)
   GetCommandBarSection(id)
@@ -1195,6 +1967,11 @@ interface SOAPResults {
 }
 
 namespace Aras.IOM {
+  enum UrlType {
+    none = 0,
+    securityToken = 1
+  }
+
   interface IServerConnection{
     /**
      * Send a request with the specified action and AML to Innovator server and write the obtained response into the outDOM.
