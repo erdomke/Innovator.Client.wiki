@@ -226,7 +226,7 @@ interface Utils {
 
 interface SoapController {
   isInvalid : boolean
-  callback : () => void
+	callback : () => void
   stop : () => void
   markInvalid() : void
 }
@@ -244,6 +244,203 @@ class SOAP {
   static showExitExcuse(arasableObj : arasObj) : void
   static handleSessionTimeout(options : { message: string}) : Promise<any>
   getDateStamp() : string
+}
+
+/**
+ * @summary "aras.vault" instance of the class can be used in custom JavaScript code.
+ * Vault provides batch file uploading/downloading capabilities together with related
+ * file manipulation routines.
+ * @description It has user friendly interface, displays a progress bar during time consuming upload/download
+ * process and has warning/error messages system to inform the user about any collisions.
+ * User has a possibility to add/remove files to the batch list, rename files and folders,
+ * cancel current job.
+ * User may select files from both local and network-mapped folders, optionally including all
+ * sub-folders.
+ * Additionally, he can enter any valid network path and browse it in the file selection dialog.
+ * 
+ * File transfer works over http, SSL (https) with or without proxy. This is achieved
+ * by using browser's native connection classes.
+ * And the most attractive feature is the possibility to upload huge files (unlimited file size)
+ * with no timeouts or memory leacks (known java bug).
+ * We use all available network traffic, so the transfer will go as fast as your LAN/WAN allows.
+ * You can submit your form data together with the file. It is usually required to send the state
+ * information back to the server.
+ * 
+ * What else can I do with Vault applet that I can't with a usual FILE form input field?
+ * - Well, you can control, filter and preprocess the file list that user has selected.
+ * You can enable or disable to transfer some file types basing on your application logic,
+ * and you can collect additional information related to those files.
+ * And finally, you don't need to reload your page while you transferring the files.
+ *
+ * We use the standard "multipart/form-data" content encoding, so the applet is compatible
+ * with any server-side uploading component.
+ * The quality of the server-side component as well as the hard-drive performance
+ * will also affect the resulting transfer rate.
+ */
+interface Vault {
+  vault : fileSystemAccess,
+  /**
+   * Set userdata (form fields) for uploading.<br/>
+	 * Mode: upload.
+   */
+  setClientData(name : string, value_Renamed : string) : void
+  /**
+   * Gets userdata (form fields) for uploading.
+   */
+  getClientData(name : string) : string
+  /**
+   * Displays a file selection dialog box that allows the user to browse the local file system and select a file.
+	 * The WorkingDir property for the applet is also set if the user browses to a directory.
+	 * The working directory for the dialog box is initialized to the working directory for the applet.
+   * @returns Promise. Returns the Promise object which will be resolved with selected file if user selects file.
+   */
+  selectFile() : Promise<any>
+  /**
+   * Gets checksum of the current file.
+   */
+  getFileChecksum(fileName : string) : string
+  /**
+   * Add the specified file URL to the fileList.
+   */
+  addFileToList(fileID : string, filename : string) : boolean
+  /**
+   * Send files from clientData to specified url.
+   */
+  sendFiles(serverUrl: string) : boolean
+  /**
+   * Send files from clientData to specified url in asynchronous mode
+   */
+  sendFilesAsync(serverUrl: string) : Promise<any>
+  /**
+   * Returns the Response property, which is set with the server response data from the upload() method call.
+   */
+  getResponse() : string
+  /**
+   * Get the error message from the last operation.
+   */
+  getLastError() : string
+  /**
+   * Clear all userdata values.
+   */
+  clearClientData() : void
+  /**
+   * Clears fileList.
+   */
+  clearFileList() : void
+  /**
+   * Sets local file name.
+   * @param filename 
+   */
+  setLocalFileName(filename : string)
+  /**
+   * Download file from fileUrl to working directory with specified credentials and post data. To use this method 
+   * call SetLocalFileName()
+   * @param strUrl Url to download file from.
+   * @returns true if file downloaded successfully, false otherwise.
+   */
+  downloadFile(strUrl : string) : boolean
+  /**
+   * Gets the size of the current file.
+   * @param fileName 
+   */
+  getFileSize(fileName : string) : number
+  /**
+   * Reads the stream from the current position to the end of the stream.
+   * @param encoding Parameter for System.Text.Encoding.GetEncoding method. "UTF-8" is default.
+   * @returns The rest of the stream as a string, from the current position to the end.
+	 * If the current position is at the end of the stream, returns the empty string("").
+   */
+  readText(path : string, encoding : string) : string
+  /**
+   * Reads the string of base64 encoding bytes from the offset position to the offset + count of the stream.
+   * @param offset start position
+   * @param count count of bytes
+   * @returns Specified count of base64 encoded bytes from specified offset
+   */
+  readBase64(path : string, offset : int, count : int) : string
+}
+
+interface fileSystemAccess {
+  /**
+   * Gets checksum of the current file.
+   */
+  getFileChecksum(file : string) : string
+  /**
+   * Gets the size of the current file.
+   */
+  getFileSize(file : string) : number
+  /**
+   * Send files from clientData to specified url.
+   */
+  sendFiles(serverUrl: string) : boolean
+  /**
+   * Send files from clientData to specified url in asynchronous mode
+   */
+  sendFilesAsync(serverUrl: string) : Promise<any>
+  /**
+   * Clear all userdata values.
+   */
+  clearClientData() : void
+  /**
+   * Add the specified file URL to the fileList.
+   */
+  addFileToList(fileID : string, filepath : string) : boolean
+  removeFileFromList(fileId : string) : void
+  /**
+   * Displays a file selection dialog box that allows the user to browse the local file system and select a file.
+	 * The WorkingDir property for the applet is also set if the user browses to a directory.
+	 * The working directory for the dialog box is initialized to the working directory for the applet.
+   * @returns Promise. Returns the Promise object which will be resolved with selected file if user selects file.
+   */
+  selectFile() : Promise<any>
+  /**
+   * Clears fileList.
+   */
+  clearFileList() : void
+  /**
+   * Set userdata (form fields) for uploading.<br/>
+	 * Mode: upload.
+   */
+  setClientData(name : string, valueRenamed : string) : void
+  /**
+   * Gets userdata (form fields) for uploading.
+   */
+  getClientData(name : string) : string
+  /**
+   * Returns the Response property, which is set with the server response data from the upload() method call.
+   */
+  getResponse() : string
+  /**
+   * Sets local file name.
+   */
+  setLocalFileName(filename : string)
+  /**
+   * Download file from fileUrl to working directory with specified credentials and post data. To use this method 
+   * call SetLocalFileName()
+   * @param strUrl Url to download file from.
+   * @returns true if file downloaded successfully, false otherwise.
+   */
+  downloadFile(strUrl : string) : boolean
+  makeFileDownloadUrl(strUrl : string) : string
+  calculateMd5(file : File) : string
+  /**
+   * Get the error message from the last operation.
+   */
+  getLastError() : string
+  /**
+   * Reads the stream from the current position to the end of the stream.
+   * @param encoding Parameter for System.Text.Encoding.GetEncoding method. "UTF-8" is default.
+   * @returns The rest of the stream as a string, from the current position to the end.
+	 * If the current position is at the end of the stream, returns the empty string("").
+   */
+  readText(file : string, encoding : string) : string
+  /**
+   * Reads the string of base64 encoding bytes from the offset position to the offset + count of the stream.
+   * @param offset start position
+   * @param count count of bytes
+   * @returns Specified count of base64 encoded bytes from specified offset
+   */
+  readBase64(file : string, offset : int, count : int) : string
 }
 
 interface arasObj {
@@ -281,6 +478,7 @@ interface arasObj {
     relogin(options)
   }
   utils : Utils
+  vault : Vault
   windowsByName : Record<string, Window>
 
   /**
