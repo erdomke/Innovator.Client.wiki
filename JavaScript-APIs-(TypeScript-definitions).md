@@ -40,7 +40,7 @@ interface Window {
 }
 
 interface TopWindow extends Window {
-  arasTabs : arasTabs
+  arasTabs : headerTabs
   favorites : FavoriteManager
 }
 
@@ -77,34 +77,61 @@ interface Element {
   selectSingleNode(xPath : string) : Node
 }
 
-interface arasTabs {
-  openForm(formId : string, icon : string, label : string)
-  openPage(url : string, itemTypeId : string, icon : string, label : string)
-  openSearch(itemtypeID : string, favoriteSearchId? : string)
-  ejectTab(id : string)
-  selectTab(id : string, preventFocus : boolean) : Promise
-  focusTab(id : string)
-  removeTab(id : string, ignorePageCloseHooks = false)
+interface headerTabs extends tabs {
+  addTab(id : string, options : tabData)
   clickOpenInTearOff(id : string) : Promise
+  closeOtherTabs(excludedTabId : string) : Promise
+  closeTabs(tabs : Array) : Promise
+  ejectTab(id : string)
+  dropdownTabRender()
+  focusTab(id : string)
+  forceCloseAllTabs()
+  getSearchGridTabs(id)
+  open(src, winName, isUnfocused, className)
+  openForm(formId : string, icon : string, label : string)
   openNonItemWindow(win : {
     itemId : string
     itemTypeName : string
     windowType : "whereUsed"|"structureBrowser"
   }, id : string)
+  openPage(url : string, itemTypeId : string, icon : string, label : string)
+  openSearch(itemtypeID : string, favoriteSearchId? : string)
+  removeTab(id : string, ignorePageCloseHooks = false)
+  render()
+  selectTab(id : string, preventFocus : boolean) : Promise
   setTitleTabWithFrame(frameWindow)
+  updateTabInformation(currentID, newID)
   updateTitleTab(id : string, props : {
     label?: string,
     image?: string
   }) : Promise
-  addTab(id, options)
-  open(src, winName, isUnfocused, className)
-  dropdownTabRender()
-  updateTabInformation(currentID, newID)
-  getSearchGridTabs(id)
-  render()
-  forceCloseAllTabs()
-  closeTabs(tabs : Array) : Promise
-  closeOtherTabs(excludedTabId : string) : Promise
+}
+
+interface tabs {
+  /** Tab information by ID */
+  data: Map<string, tabData>
+  /** List of IDs */
+  tabs: string[]
+  draggableTabs: boolean
+  initialized: boolean
+  useTooltip: boolean
+  static readonly booleanAttributes: string[]
+
+  addTab(id : string, props : tabData) : Promise<any>
+  connectKeyboard(): void
+  makeDraggable() : void
+  makeScroll() : void
+  makeSelectable() : void
+  removeTab(id: string) : Promise<any>
+  render() : Promise<any>
+  scrollIntoView(id: string) : void
+  selectTab(id : string) : Promise<boolean>
+  setTabContent(id: string, props: tabData): Promise<any>
+}
+
+interface tabData {
+  hidden?: boolean
+  [key: string] : any
 }
 
 type FavoriteCategory = "Item"|"Search"|"Enterprise Search"|"Graph View"|"ItemType"|"Tree Grid View"
