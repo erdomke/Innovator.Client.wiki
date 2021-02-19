@@ -1959,7 +1959,14 @@ interface arasObj {
    * @param workflowProcess the workflow process that should be stopped
    */
   stopWorkflow(workflowProcess)
-  targetReport(report, report_location, url, results, doReturnWindow)
+  /**
+   * @param report AML definition of the report
+   * @param report_location Is `service` for self-service reports
+   * @param url URL of the report (used for self-service reports)
+   * @param results String contents of the report
+   * @param doReturnWindow Whether to return the newly created window
+   */
+  targetReport(report : Element, report_location : "service"|"", url : string, results : string, doReturnWindow : boolean) : Window | void;
   TransformVaultServerURL(url)
   uiAddConfigLink2Doc4Assembly()
   uiCloseWindowEx(itemID)
