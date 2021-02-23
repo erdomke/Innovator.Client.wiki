@@ -571,13 +571,12 @@ interface SearchMode {
 interface Vault {
   /**
    * Add the specified file URL to the fileList.
-   * @returns bool
    */
-  addFileToList(fileID : string, filename : string)
+  addFileToList(fileID : string, filename : string) : boolean
   /**
    * Clear all userdata values.
    */
-  clearClientData()
+  clearClientData() : void
   /**
    * Clears fileList.
    */
@@ -586,73 +585,67 @@ interface Vault {
    * Download file from fileUrl to working directory with specified credentials and post data.
    * To use this method call .
    * @param strUrl - Url to download file from.
-   * @returns bool, true if file downloaded successfully, false otherwise.
+   * @returns `true` if file downloaded successfully, `false` otherwise.
    */
-  downloadFile(strUrl : string)
+  downloadFile(strUrl : string) : boolean
   /**
    * Gets userdata (form fields) for uploading.
-   * @returns string
    */
-  getClientData(name : string)
+  getClientData(name : string) : string
   /**
    * Gets checksum of the current file.
-   * @returns string
    */
-  getFileChecksum(fileName : string)
+  getFileChecksum(fileName : string | File) : string
   /**
    * Gets the size of the current file.
    */
-  getFileSize(fileName : string)
+  getFileSize(fileName : string | File) : number
   /**
    * Get the error message from the last operation.
-   * @returns string
    */
-  getLastError()
+  getLastError() : string
   /**
    * Returns the Response property, which is set with the server response data from the upload() method call.
-   * @returns string
    */
-  getResponse()
+  getResponse() : string
   /**
    * Reads the string of base64 encoding bytes from the offset position to the offset + count of the stream.
    * @param offset - start position
    * @param count - count of bytes
-   * @returns string. Specified count of base64 encoded bytes from specified offset
+   * @returns Specified count of base64 encoded bytes from specified offset
    */
-  readBase64(path, offset : int, count : int)
+  readBase64(path, offset : int, count : int) : Promise<string>
   /**
    * Reads the stream from the current position to the end of the stream.
    * @param encoding - Parameter for System.Text.Encoding.GetEncoding method. "UTF-8" is default.
-   * @returns string. The rest of the stream as a string, from the current position to the end.
+   * @returns The rest of the stream as a string, from the current position to the end.
    * If the current position is at the end of the stream, returns the empty string("").
    */
-  readText(path, encoding : string)
+  readText(path, encoding : string) : string
   /**
    * Displays a file selection dialog box that allows the user to browse the local file system and select a file.
    * The WorkingDir property for the applet is also set if the user browses to a directory.
    * The working directory for the dialog box is initialized to the working directory for the applet.
-   * @returns Promise. Returns the Promise object which will be resolved with selected file if user selects file.
+   * @returns Returns the Promise object which will be resolved with selected file if user selects file.
    */
-  selectFile()
+  selectFile() : Promise<File>
   /**
    * Send files from clientData to specified url.
-   * @returns bool
    */
-  sendFiles(serverUrl : string)
+  sendFiles(serverUrl : string) : boolean
   /**
    * Send files from clientData to specified url in asynchronous mode
-   * @returns Promise object
    */
-  sendFilesAsync(serverUrl : string)
+  sendFilesAsync(serverUrl : string) : Promise<any>
   /**
    * Set userdata (form fields) for uploading.
    * Mode: upload.
    */
-  setClientData(name : string, value_Renamed : string)
+  setClientData(name : string, value_Renamed : string) : void
   /**
    * Sets local file name.
    */
-  setLocalFileName(filename : string)
+  setLocalFileName(filename : string) : void
 }
 
 type arasGlobalEvent = 'VariableChanged'|'ItemLock'|'ItemSave'|'PreferenceValueChanged'
@@ -1169,7 +1162,7 @@ interface arasObj {
    * @param elName element name to be created
    * @param parent parent element
    */
-  createXmlElement(elName : string, parent : Element) : Element
+  createXmlElement(elName : string, parent? : Element) : Element
   decorateForMultipleGrids(fn)
   deleteItem(itemTypeName : string, itemID : string, silentMode)
   deleteItemEx(itemNd : Element, silentMode)
@@ -1706,7 +1699,7 @@ interface arasObj {
    * Method to create a new item of ItemType File
    * @param fileNameOrObject the name of the file or FileObject
    */
-  newFileItem(fileNameOrObject)
+  newFileItem(fileNameOrObject : string|File) : Element
   newIOMInnovator(contextAras? : arasObj) : Aras.IOM.Innovator
   newIOMItem(itemTypeName? : string, action? : string) : Aras.IOM.Item
   /**
@@ -1742,7 +1735,7 @@ interface arasObj {
    * @param wnd the window from which the dialog is opened
    */
   newRelationship(relTypeId : string, srcItem : Element, searchDialog : boolean, wnd : Window, relatedItem
-    , relatedTypeName?, bTestRelatedItemArg?, bIsDoGetItemArg?, descByTypeName?)
+    , relatedTypeName?, bTestRelatedItemArg?, bIsDoGetItemArg?, descByTypeName?) : Element
   newUIResource(solution)
   /**
    * Method to create a new workflow map
