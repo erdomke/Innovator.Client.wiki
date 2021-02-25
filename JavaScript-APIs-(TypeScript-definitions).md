@@ -48,6 +48,7 @@ interface Window {
 interface TopWindow extends Window {
   arasTabs : headerTabs
   favorites : FavoriteManager
+  main : Window
 }
 
 interface ItemWindow extends Window {
@@ -664,20 +665,66 @@ interface arasModules {
   }) : Promise<Element | string>
 }
 
-interface DialogArgs {
+type DialogType = "DefaultModal"|"DefaultPopup"
+
+interface DialogOptions {
+  dialogWidth?: number | string
+  dialogHeight?: number | string
+  center?: boolean
+  dialogTop?: number
+  top?: number
+  dialogLeft?: number
+  left?: number
+  resizable?: boolean
+  status?: boolean
+  scroll?: boolean
+  help?: boolean
+}
+
+interface DialogArgs extends DialogOptions {
   title?: string
   classList?: string
   content?: string
-  dialogWidth?: number
-  dialogHeight?: number
+  type?: DialogType
   [key: string] : any
 }
 
+interface ConfirmDialogArgs {
+  additionalButton?: {
+    actionName?: string,
+    /** CSS class for the button */
+    buttonModifier?: string,
+    text?: string
+  }[],
+  /** CSS class for the button */
+  cancelButtonModifier?: string,
+  /** CSS class for the button */
+  okButtonModifier?: string,
+  /** Text for the button */
+  okButtonText?: string,
+  /** Title for the dialog */
+  title?: string
+}
+
+interface AlertDialogArgs {
+  customization? : {
+    data? : Aras.IOM.Item | SOAPResults
+    technicalMessage?: string
+    stackTrace?: string
+    title?: string
+    img?: string
+  }
+  type?: "warning"|"error"|"success"|"soap"|"stack"|"iom"
+}
+
 interface Dialog {
+  static alert(message = '', options: AlertDialogArgs = {}) : Promise<string>
+  static confirm(message = '', options: ConfirmDialogArgs = {}) : Promise<string>
   static show(type : "iframe", args? : DialogArgs) : Dialog
   promise : Promise<any>
   dialogNode : Element
   contentNode : Element
+  result : any
   returnValue : any
   type : string
 
@@ -692,6 +739,18 @@ interface Dialog {
   setTitle(title : string) : void
   resizeContent(width : number, height: number) : void
   resize(width : number, height: number) : void
+}
+
+interface ModalDialogHelper {
+  show(type : DialogType
+    , aWindow : Window
+    , params : DialogArgs
+    , options : DialogOptions
+    , file : string
+    , callbacks : {
+      oncancel?: (dialog : Dialog) => void
+      onload?: (dialog : Dialog) => void
+    }) : void
 }
 
 interface Utils {
@@ -747,6 +806,12 @@ class SOAP {
   static showExitExcuse(arasableObj : arasObj) : void
   static handleSessionTimeout(options : { message: string}) : Promise<any>
   getDateStamp() : string
+}
+
+interface CacheResponse {
+  success : boolean
+  message : string
+  item : Element
 }
 
 /**
@@ -968,6 +1033,7 @@ interface arasObj {
   IomInnovator : Aras.IOM.Innovator
   mainWindowName : string
   MetadataCache : MetadataCache
+  modalDialogHelper : ModalDialogHelper
   OAuthClient : {
     authorizationHeaderName : string
     unauthorizedStatusCode : number
@@ -1430,15 +1496,15 @@ interface arasObj {
    * @param criteriaName Name of criteria for search. Can be 'id' or 'name'. 'name' by default.
    */
   getItemTypeForClient(criteriaValue : string, criteriaName : 'id'|'name' = "name") : Aras.IOM.Item
-  getItemTypeForClientFromCache(criteriaValue, criteriaName)
-  getItemTypeId(name)
-  getItemTypeName(id)
-  getItemTypeNodeForClient(criteriaValue, criteriaName)
+  getItemTypeForClientFromCache(criteriaValue : string, criteriaName : 'id'|'name' = "name") : Aras.IOM.Item
+  getItemTypeId(name : string) : string
+  getItemTypeName(id : string) : string
+  getItemTypeNodeForClient(criteriaValue : string, criteriaName : 'id'|'name' = "name") : Element
   /**
    * Method to get the properties for the ItemType
    * @param itemType the itemType
    */
-  getItemTypeProperties(itemType)
+  getItemTypeProperties(itemType : Element) : Element[]
   /**
    * Method to load an item by id
    * @param typeName the ItemType name
@@ -1622,9 +1688,9 @@ interface arasObj {
   isClassPathRoot(class_path)
   isClItemCompatibleWithIT(clipboardItem, itemTypeID)
   isClItemCompatibleWithRT(clipboardItem, targetRelatedTN)
-  isDirtyEx(itemNd)
+  isDirtyEx(itemNd : Element) : boolean
   isDirtyItems()
-  isEditStateEx(itemNd)
+  isEditStateEx(itemNd : Element) : boolean
   /**
    * Checks if id is being processed in async operation.
    * @param id
@@ -1780,7 +1846,7 @@ interface arasObj {
    * see fireEvent description for details
    */
   registerEventHandler(eventName : arasGlobalEvent, win : Window, handler : (args : object) => void)
-  removeFromCache(item)
+  removeFromCache(item : Element | string) : CacheResponse
   RemoveGarbage_PurgeAndDeleteItem(ItemTypeName, ItemId, DeletedItemTypeName, relationship_id)
   /**
    * Removes id from a list of ids which are being processed in async operation.
@@ -2180,9 +2246,9 @@ interface MetadataCache {
   DeleteContentTypeByDocumentItemTypeDatesFromCache()
   DeleteSearchModeDatesFromCache()
   GetItem(key : string)
-  RemoveById(id)
-  SetItem(key, item)
-  GetItemsById(key)
+  RemoveById(id : string)
+  SetItem(key : string, item)
+  GetItemsById(key : string)
   ClearCache()
   CreateCacheKey(...arguments: string[]) : string
   RemoveItemById(id)
@@ -2607,7 +2673,7 @@ namespace Aras.IOM {
     /**
      * A reference to the instance of ArasXmlDocument that holds the data for the Item in the AML format. ArasXmlDocument is an alias that represents System.Xml.XmlDocument when IOM namespace is used from .NET (C#, VBScript) and MSXML2.IXMLDOMDocument when it used from COM (JavaScript).
      */
-    dom : Element
+    dom : Document
     /**
      * Send e-mail to the specified identity. In order to do so, the method sends a special request to the Innovator server.
      * @param emailItem - Item of type "EMail Message"
