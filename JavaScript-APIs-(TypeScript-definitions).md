@@ -51,6 +51,13 @@ interface TopWindow extends Window {
   main : Window
 }
 
+type ItemCommands = "edit"|"unlock"|"save"|"done"|"refresh";
+
+enum ExecuteUserCommandHandlerOptions {
+  Default = 0,
+  EvalWinHandler = 1
+}
+
 interface ItemWindow extends Window {
   item : Element
   onRefresh() : void
@@ -58,16 +65,13 @@ interface ItemWindow extends Window {
    * Show the revisions window
    */
   onRevisionsCommand() : void
-}
-
-interface ItemFormWindow extends Window {
-  document : ItemFormDocument
-  handleItemChange(propNm : string, propVal : string | Element, dataType? : string, datePattern? : string) : void
-}
-
-interface ItemFormDocument extends Document {
-  item : Element
-  thisItem : Aras.IOM.Item
+  registerCommandEventHandler(handlerOwnerWindow : window
+    , handlerF : () => string | void
+    , BeforeOrAfter : "before"|"after"
+    , commandName : ItemCommands
+    , options? : ExecuteUserCommandHandlerOptions) : string | void
+  unregisterCommandEventHandler(key: string) : void
+  executeUserCommandHandler(hId : string) : string
 }
 
 interface RelationshipWindow extends Window {
@@ -174,6 +178,95 @@ interface tabData {
   hidden?: boolean
   [key: string] : any
 }
+
+/************** ARAS FORM *****************/
+interface ItemFormWindow extends Window {
+  document : ItemFormDocument
+  handleItemChange(propNm : string, propVal : string | Element, dataType? : string, datePattern? : string) : void
+  getFieldComponentByName(name : string) : Field
+  getFieldComponentById(id : string) : Field
+}
+
+interface Field {
+  component : ArasFormComponent
+  dom: Element
+  on(event : string, callback)
+  setValue(value : string) : void
+  getValue() : string
+  setDisabled(bool : boolean) : void
+  setReadOnly(bool : boolean) : void
+}
+
+interface ItemFormDocument extends Document {
+  item : Element
+  thisItem : Aras.IOM.Item
+}
+
+interface ItemProperty extends FilterList {
+  state : ItemPropertyState
+  setState(next : ItemPropertyState) : void
+  request() : Promise<Element | string>
+}
+
+interface ItemPropertyState extends BaseTypeaheadState {
+  /** The name of the item type */
+  itemType? : string
+  /** The maximum number of items to search the database for */
+  maxItemsCount?: number
+}
+
+/** 
+ * @description Located in the file `Modules\components\filterList.js`
+ * More information on [the blog](https://community.aras.com/b/english/posts/tech-tip-dynamically-change-type-ahead-english?CommentId=e6b66db6-81bb-4dbc-97e8-9c12c434554b)
+ */
+interface FilterList extends BaseTypeahead {
+  validate() : boolean
+  inputValidate() : boolean
+}
+
+interface BaseTypeahead {
+  state : BaseTypeaheadState
+  setState(next : BaseTypeaheadState) : void
+  getTemplate() : Template
+  component() : any
+  setFocus() : void
+  render() : Promise<any>
+}
+
+interface BaseTypeaheadState {
+  /** The list of values to search */
+  list?: {
+    label : string,
+    value: string
+  }[]
+  /** The text that was typed in */
+  label?: string
+  /** Whether the TypeAdead is visible */
+  shown?: boolean
+  width?: "auto" | number
+  validation?: boolean
+}
+
+interface ArasFormComponent {
+  state : ArasFormComponentState
+  setState(next : ArasFormComponentState) : void
+}
+
+interface ArasFormComponentState {
+  value?: string
+  disabled?: boolean
+  readonly?: boolean
+}
+
+interface Template {
+  tag : string,
+  attrs?: Record<string, string>
+  className?: string,
+  children?: Template[],
+  style?: Record<string, any>
+}
+
+/************** END ARAS FORM *****************/
 
 type FavoriteCategory = "Item"|"Search"|"Enterprise Search"|"Graph View"|"ItemType"|"Tree Grid View"
 
@@ -659,6 +752,7 @@ interface arasModules {
     async? : boolean
     method? : string
     headers? : Record<string, string>
+    url?: string
     soapConfig? : object
     SOAPAction? : string
     [key : string] : any
@@ -1230,8 +1324,8 @@ interface arasObj {
    */
   createXmlElement(elName : string, parent? : Element) : Element
   decorateForMultipleGrids(fn)
-  deleteItem(itemTypeName : string, itemID : string, silentMode)
-  deleteItemEx(itemNd : Element, silentMode)
+  deleteItem(itemTypeName : string, itemID : string, silentMode : boolean) : boolean
+  deleteItemEx(itemNd : Element, silentMode : boolean) : boolean
   deletePreferences(preferenceIDs)
   deletePropertyFromObject(obj, key)
   deleteSavedSearchesByPreferenceIDs(preferenceIDs)
@@ -1828,10 +1922,8 @@ interface arasObj {
   promoteEx(itemNd : Element, stateName : string, comments : string, soapController)
   promoteItem_implementation(promoteParams, soapController)
   prompt(msg, defValue, argwin)
-  PurgeAndDeleteItem_CommonPart(ItemTypeName, ItemId, silentMode, purgeORdelete)
-  PurgeAndDeleteItem_CommonPartEx(itemNd, silentMode, purgeORdelete)
-  purgeItem(itemTypeName, itemID, silentMode)
-  purgeItemEx(itemNd, silentMode)
+  purgeItem(itemTypeName : string, itemID : string, silentMode : boolean) : boolean
+  purgeItemEx(itemNd : Element, silentMode : boolean) : boolean
   /**
    * ReAssigns an Activity to a new Identity
    * Activity ID and the Identity ID must be passed as arguments
@@ -2139,13 +2231,13 @@ interface arasObj {
    * @param viewMode - 'tab view' or 'openFile' if not specified `aras.getVariable('viewMode')` is used
    * @param isTearOff - `true` or `false`, if not specified `aras.getVariable('TearOff')` is used
    */
-  uiShowItem(itemTypeName : string, itemID : string, viewMode? : 'tab view'|'openFile', isUnfocused? : boolean)
+  uiShowItem(itemTypeName : string, itemID : string, viewMode? : 'tab view'|'openFile'|'new', isUnfocused? : boolean) : boolean|Promise<Window>
   /**
    * @param itemNd item to be shown
    * @param viewMode 'tab view' or 'openFile'
    * @param isOpenInTearOff true or false
    */
-  uiShowItemEx(itemNd, viewMode? : 'tab view'|'openFile', isOpenInTearOff? : boolean, isUnfocused? : boolean)
+  uiShowItemEx(itemNd, viewMode? : 'tab view'|'openFile', isOpenInTearOff? : boolean, isUnfocused? : boolean) : boolean|Promise<Window>
   /**
    * @param frame
    * @param itemNd
