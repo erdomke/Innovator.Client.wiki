@@ -2671,37 +2671,19 @@ namespace Aras.IOM {
      */
     appendItem(item : Aras.IOM.Item)
     /**
-     * Sets action attribute on the item and applies the AML, which is the XML of this.dom.
-     * @param action - Action name. Overwrites current action set on the item. Note, that action can also be set when item is created or by Item.setAction(...) method. 
-     * @returns Returns an Item where the dom property is the XML returned from the server. The dom may contain an Item, a forest of Items (i.e. a disjoint union of AML trees), or an error.
-     */
-    apply(action : string) : Aras.IOM.Item
-    /**
-     * Sets specified properties and applies the AML, which is the XML of this.dom.
+     * Applies the AML, which is the XML of 'this.dom'.
+     * @param action - The action argument is optional and if passed is assigned to the action attribute. The action can be assigned when the Item was created or by the setAction() method.
      * @param argsObject - A collection of name-value pairs where 'name' is interpreted as 'property name' and 'value' as the property value. Specified in the collection properties are set on the item prior to applying its AML. 
-     * @returns Returns an Item where the dom property is the XML returned from the server. The dom may contain an Item, a forest of Items (i.e. a disjoint union of AML trees), or an error.
+     * @returns Returns an Item where the dom property is the XML returned from the server. The dom may contain an Item, a forest of Items (i.e. a disjoint union of AML trees), or an Error.
      */
-    apply(argsObject : object) : Aras.IOM.Item
-    /**
-     * Applies the AML, which is the XML of this.dom.
-     * @returns Returns an Item where the dom property is the XML returned from the server. The dom may contain an Item, a forest of Items (i.e. a disjoint union of AML trees), or an error.
-     */
-    apply() : Aras.IOM.Item
-    /**
-     * Sets action attribute on the item; sets specified properties and applies the AML, which is the XML of this.dom.
-     * @param action - Action name. Overwrites current action set on the item. Note, that action can also be set when item is created or by Item.setAction(...) method. 
-     * @param argsObject - A collection of name-value pairs where 'name' is interpreted as 'property name' and 'value' as the property value. Specified in the collection properties are set on the item prior to applying its AML. 
-     * @returns Returns an Item where the dom property is the XML returned from the server. The dom may contain an Item, a forest of Items (i.e. a disjoint union of AML trees), or an error.
-     */
-    apply(action : string, argsObject : object) : Aras.IOM.Item
+    apply(action? : string, argsObject? : object) : Aras.IOM.Item
     /**
      * Applies the AML, which is the XML of 'this.dom'.
      * @param action - The action argument is optional and if passed is assigned to the action attribute. The action can be assigned when the Item was created or by the setAction() method.
      * @param argsObject - A collection of name-value pairs where 'name' is interpreted as 'property name' and 'value' as the property value. Specified in the collection properties are set on the item prior to applying its AML. 
-     * @param location - The location argument value is either client or server and is only meaningful on the client side. The location is optional and defaults to server. If location is client the Method specified by the action attribute value is loaded into the client and is evaluated as an anonymous function for the Item object so the code is evaluated with the context object.
      * @returns Returns an Item where the dom property is the XML returned from the server. The dom may contain an Item, a forest of Items (i.e. a disjoint union of AML trees), or an Error.
      */
-    apply(action : string, argsObject : object, location : string) : Aras.IOM.Item
+    applyAsync(action? : string, argsObject? : object) : Promise<Aras.IOM.Item>
     /**
      * Performs XSL transformation of the item's DOM and returns the result of the transformation. IMPORTANT: Be very carefull when using slylesheets from untrusted urls, there's a possibility to use scripts in the stylesheets with the code that can cause damage. Make sure that the stylesheet doesn't contain intrader's script code before using.
      * @param xslStylesheet - If type='text' then it's XML text for the stylesheet; if type='url' then it's URL of a stylesheet file.
@@ -2915,39 +2897,11 @@ namespace Aras.IOM {
     /**
      * Gets value of the property with the specified name.
      * @param propertyName - Property name.
-     * @returns If the property is an item-property, ID of the item-property is returned. If the property doesn't exist or it's an item-property without ID, null is returned ( in JavaScript undefined is return) ; otherwise the method returns value of the specified property.
-     */
-    getProperty(propertyName : string) : string
-    /**
-     * Gets value of the property with the specified name.
-     * @param propertyName - Property name.
-     * @param defaultValue - Default value of the property.
-     * @returns If the property is an item-property, ID of the item-property is returned. If the property doesn't exist or it's an item-property without ID, the default value is returned; otherwise the method returns value of the specified property. Note, that if the property has attribute is_null set to 1 and the property value is empty string (e.g. <p1 is_null='1'/> or <p1 is_null='1'></p1>) then the property value is interpreted as null.
-     */
-    getProperty(propertyName : string, defaultValue : string) : string
-    /**
-     * Gets value of the property with the specified name.
-     * @param propertyName - Property name.
      * @param defaultValue - Default value of the property.
      * @param lang - Language for which the property value has to be returned. If null value is passed, the language of the current session is assumed.
      * @returns If the property is an item-property, ID of the item-property is returned. If the property doesn't exist or it's an item-property without ID, the default value is returned; otherwise the method returns value of the specified property name for the specified language.
      */
-    getProperty(propertyName : string, defaultValue : string, lang : string) : string
-    /**
-     * Gets the specified attribute of the property with the specified name. Aras.IOM.Item.getPropertyCondition(System.String)
-     * @param propertyName - Property name.
-     * @param attributeName - Attribute name
-     * @returns If either property with the specified name or the specified attribute on the property doesn't exist, returns null ( in JavaScript, returns undefined.)
-     */
-    getPropertyAttribute(propertyName : string, attributeName : string) : string
-    /**
-     * Gets the specified attribute of the property with the specified name. Aras.IOM.Item.getPropertyCondition(System.String)
-     * @param propertyName - Property name.
-     * @param attributeName - Attribute name
-     * @param defaultValue - Attribute default value
-     * @returns If either property with the specified name or the specified attribute on the property doesn't exist, returns the default value.
-     */
-    getPropertyAttribute(propertyName : string, attributeName : string, defaultValue : string) : string
+    getProperty(propertyName : string, defaultValue? : string, lang? : string) : string
     /**
      * Gets the specified attribute of the property with the specified name and language. Aras.IOM.Item.getPropertyCondition(System.String)
      * @param propertyName - Property name.
@@ -2956,20 +2910,14 @@ namespace Aras.IOM {
      * @param lang - Language for which the property attribute has to be returned. If null value is passed, the language of the current session is assumed.
      * @returns If either property with the specified name or the specified attribute on the property doesn't exist, returns the default value; otherwise returns value of the property attribute for the specified language.
      */
-    getPropertyAttribute(propertyName : string, attributeName : string, defaultValue : string, lang : string) : string
-    /**
-     * Gets the 'condition' attribute of the property with the specified name. Aras.IOM.Item.getPropertyAttribute(System.String,System.String)
-     * @param propertyName - Property name.
-     * @returns If either property with the specified name or attribute 'condition' on the property doesn't exist, returns null ( in JavaScript, returns undefined.)
-     */
-    getPropertyCondition(propertyName : string) : string
+    getPropertyAttribute(propertyName : string, attributeName : string, defaultValue? : string, lang? : string) : string
     /**
      * Gets the 'condition' attribute of the property with the specified name and language. Aras.IOM.Item.getPropertyAttribute(System.String,System.String)
      * @param propertyName - Property name.
      * @param lang - Language for which the property condition has to be returned. If null value is passed, the language of the current session is assumed.
      * @returns If either property with the specified name or attribute 'condition' on the property doesn't exist, returns null.
      */
-    getPropertyCondition(propertyName : string, lang : string) : string
+    getPropertyCondition(propertyName : string, lang? : string) : string
     /**
      * Gets item-property by name.
      * @param propertyName - Property name.
@@ -3284,6 +3232,7 @@ namespace Aras.IOM {
      * @param ritem - Related item
      */
     setRelatedItem(ritem : Aras.IOM.Item)
+    setThisMethodImplementation(thisMethodImplemenation)
     /**
      * Set the 'type' attribute on the Item node.
      * @param itemTypeName - Name of the item type
@@ -3293,6 +3242,7 @@ namespace Aras.IOM {
      * Starts the workflow process. Item's type must be "Workflow Process".
      */
     startWorkflow()
+    thisMethod(inDom : Element, inArgs : object) : any
     /**
      * Returns AML string that represents the current Aras.IOM.Item.
      */
