@@ -775,12 +775,23 @@ interface DialogOptions {
   help?: boolean
 }
 
-interface DialogArgs extends DialogOptions {
+interface DialogArgs {
   title?: string
   classList?: string
   content?: string
-  type?: DialogType
+  dialogWidth?: number
+  dialogHeight?: number
+  type?: "WhereUsed"|"SearchDialog"|"ImageBrowser"|"Date"|"HTMLEditorDialog"|"RevisionsDialog"|"ManageFileProperty"|"Text"|"Color"
   [key: string] : any
+}
+
+interface SearchDialogArgs extends DialogArgs {
+  itemtypeName?: string
+  itemtypeID?: string
+  handler: (res : { itemID?: string }) => boolean
+  sourceItemTypeName?: string
+  sourcePropertyName?: string
+  multiselect?: boolean
 }
 
 interface ConfirmDialogArgs {
