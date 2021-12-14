@@ -79,7 +79,9 @@ interface RelationshipWindow extends Window {
   RelType_Lbl : string
   RelType_Nd : Element
   RelType_Nm : string
-  newRelationship(showSearchDialog : boolean, relatedNode : Element, relationshipCallback : (relationshipNode : Element) => void, relatedOption : "pick"|"create"|"norelated") : void
+  newRelationship(showSearchDialog : boolean, relatedNode : Element
+    , relationshipCallback : (relationshipNode : Element) => void
+    , relatedOption : "pick"|"create"|"norelated") : void
   /**
    * Preload items
    * @param type The item type name
@@ -182,7 +184,8 @@ interface tabData {
 /************** ARAS FORM *****************/
 interface ItemFormWindow extends Window {
   document : ItemFormDocument
-  handleItemChange(propNm : string, propVal : string | Element, dataType? : string, datePattern? : string) : void
+  handleItemChange(propNm : string, propVal : string | Element
+    , dataType? : string, datePattern? : string) : void
   getFieldComponentByName(name : string) : Field
   getFieldComponentById(id : string) : Field
 }
@@ -268,7 +271,8 @@ interface Template {
 
 /************** END ARAS FORM *****************/
 
-type FavoriteCategory = "Item"|"Search"|"Enterprise Search"|"Graph View"|"ItemType"|"Tree Grid View"
+type FavoriteCategory = "Item"|"Search"|"Enterprise Search"|"Graph View"
+  |"ItemType"|"Tree Grid View"
 
 interface Favorite {
   additional_data : FavoriteAdditionalData
@@ -291,7 +295,8 @@ interface FavoriteManager {
   delete(favoriteId : string) : Promise<boolean>
   removeFromQuickAccess(favoriteId : string) : Promise<Favorite>
   get(favoriteId : string) : Favorite
-  getDataMap(favoriteCategory : FavoriteCategory, filterCriteria : (favorite : Favorite) => boolean = null) : Map<string, Favorite>
+  getDataMap(favoriteCategory : FavoriteCategory
+    , filterCriteria : (favorite : Favorite) => boolean = null) : Map<string, Favorite>
 }
 
 type FavoriteAdditionalData = ItemFavoriteData | SearchFavoriteData
@@ -324,8 +329,9 @@ interface checkItemCallback {
 }
 
 /**
- * Mission of the SearchContainer class is to simplify adding search mechanism to any page in the Innovator.
- * To use search at the page, a new instance of the class must be created.
+ * Mission of the SearchContainer class is to simplify adding search mechanism 
+ * to any page in the Innovator. To use search at the page, a new instance of 
+ * the class must be created.
  * Class operates by Aras.Client.JS.SearchMode objects.
  * @example <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
  * <html>
@@ -377,17 +383,23 @@ interface SearchContainer
   /**
    * 
    * @param itemTypeName Name of the ItemType which items you want to search for.
-   * @param gridInfo Grid to display search results. Also can be used by search mode for generating query (like "Simple" search mode do).
-	 * Instance of the Aras.Client.Controls.GridContainer. Must be loaded before passing into SearchContainer.
+   * @param gridInfo Grid to display search results. Also can be used by search 
+   * mode for generating query (like "Simple" search mode do). Instance of the 
+   * Aras.Client.Controls.GridContainer. Must be loaded before passing into 
+   * SearchContainer.
    * @param menuInfo Menu to operate by search.
-	 * Instance of the Aras.Client.Controls.MainMenu. Must be loaded before passing into SearchContainer.
+	 * Instance of the Aras.Client.Controls.MainMenu. Must be loaded before passing 
+   * into SearchContainer.
    * @param searchLocation Name of the place where search will be used.
-	 * This parameter has sence because search behaviour can be different in different search locations.
-	 * See "SearchLocations" list for all possible search location values.
+	 * This parameter has sence because search behaviour can be different in 
+   * different search locations. See "SearchLocations" list for all possible 
+   * search location values.
    * @param searchPlaceholder Object at the page which will contain search modes.
-   * @param requiredProperties Name:Value collection of properties that must be applied to every quiery.
+   * @param requiredProperties Name:Value collection of properties that must be 
+   * applied to every quiery.
    * @param searchToolbar Toolbar that will be used to operate by search.
-	 * Instance of the Aras.Client.Controls.Toolbar. Must be loaded before passing into SearchContainer.
+	 * Instance of the Aras.Client.Controls.Toolbar. Must be loaded before passing
+   * into SearchContainer.
    */
   constructor(itemTypeName : string,
     gridInfo,
@@ -410,72 +422,93 @@ interface SearchContainer
   getMenu() : Aras.Client.Controls.MainMenu
   getPolyItem()
   /**
-   * @summary Gets definition for property corresponding to column in the grid with specified index.
+   * @summary Gets definition for property corresponding to column in the grid
+   * with specified index.
    * @param columnIdx - Index of the column in grid.
    * @returns XmlNode containing property info.
-   * @description Some SearchModes could use information from grid as source data for search query generation.
-   * And in some cases it will be required to know what property corresponds to the column.
+   * @description Some SearchModes could use information from grid as source
+   * data for search query generation.
+   * And in some cases it will be required to know what property corresponds to
+   * the column.
    */
   getPropertyDefinitionByColumnIndex(columnIdx : number) : Element
   /**
-   * @summary Gets XPath to property corresponding to the column in the grid with specified index.
+   * @summary Gets XPath to property corresponding to the column in the grid
+   * with specified index.
    * @param columnIdx - Index of the column in grid.
-   * @returns XPath to the property in grid; returns undefined in case when there are no grid or columnIdx not specified.
-   * @description Some SearchModes could use information from grid as source data for search query generation.
+   * @returns XPath to the property in grid; returns undefined in case when
+   * there are no grid or columnIdx not specified.
+   * @description Some SearchModes could use information from grid as source
+   * data for search query generation.
    * For example "Simple" search mode works in such way.
-   * This method allows to get explicitly path to criteria in search criteria dom.
+   * This method allows to get explicitly path to criteria in search criteria
+   * dom.
    */
   getPropertyXPathByColumnIndex(columnIdx : number) : string
   /**
    * Gets requiredProperties object for SearchContainer.
-   * @returns Object representing key/value collection of XPath to properties and values.
+   * @returns Object representing key/value collection of XPath to properties
+   * and values.
    */
   getRequiredProperties() : Object
   /**
    * Retrieves the value of the specified Style attribute of the SearchContainer.
    * @param strAttributeName - Name of the attribute.
-   * @returns Variant that returns a String, number, or Boolean value as defined by the attribute.
+   * @returns Variant that returns a String, number, or Boolean value as defined
+   * by the attribute.
    * If the attribute is not present, this method returns null.
    */
   getStyleAttribute(strAttributeName)
   getVisibleXProps(currItemTypeId)
   /**
    * Initialize search container.
-   * @param ignoreAutoSavedSearch - Flag for ignoring autoSavedSearch criterias and searchMode.
+   * @param ignoreAutoSavedSearch - Flag for ignoring autoSavedSearch criterias
+   * and searchMode.
    */
   initSearchContainer(ignoreAutoSavedSearch)
   isFavoriteSearchChanged()
   /**
-   * This method have sense in case when you work with more than one SearchContainer.
-   * Method resets Search menu and removes handlers from controls for currently selected SearchContainer instance.
+   * This method have sense in case when you work with more than one
+   * SearchContainer. Method resets Search menu and removes handlers from
+   * controls for currently selected SearchContainer instance.
    */
   onEndSearchContainer()
   /**
-   * @summary This method have sense in case when you work with more than one SearchContainer. If you switch between them you may need to reinitilize controls.
-   * Method reinitializes Search menu and forces controls to work with currently selected SearchContainer instance.
-   * @description You don't need to call this method if constructor of the SearchContainer is called.
+   * @summary This method have sense in case when you work with more than one
+   * SearchContainer. If you switch between them you may need to reinitilize
+   * controls. Method reinitializes Search menu and forces controls to work with
+   * currently selected SearchContainer instance.
+   * @description You don't need to call this method if constructor of the
+   * SearchContainer is called.
    */
   onStartSearchContainer()
   /**
-   * Determines if search should be started automatically. And if should starts the search.
+   * Determines if search should be started automatically. And if should starts
+   * the search.
    */
   runAutoSearch()
   /**
-   * @summary This method have sense in case when you work with more than one SearchContainer. If you switch between them you may need to reinitilize controls.
-   * Method reinitializes Search menu and forces controls to work with currently selected SearchContainer instance.
-   * @description You don't need to call this method if constructor of the SearchContainer is called.
+   * @summary This method have sense in case when you work with more than one
+   * SearchContainer. If you switch between them you may need to reinitilize
+   * controls. Method reinitializes Search menu and forces controls to work with
+   * currently selected SearchContainer instance.
+   * @description You don't need to call this method if constructor of the
+   * SearchContainer is called.
    */
   runSearch()
   /**
    * @summary Sets requiredProperties object for SearchContainer.
-   * @param requiredPropertiesObject - Object representing key/value collection of XPath to properties and values.
-   * @description In some cases SearchMode must return query containing immutable properties/values.
+   * @param requiredPropertiesObject - Object representing key/value collection
+   * of XPath to properties and values.
+   * @description In some cases SearchMode must return query containing
+   * immutable properties/values.
    * This method allows user to specify such immutable criterias.
    * @example var reqProperties = new Object();
    * reqProperties["source_id/Item[@type='MySourceItem']/name"] = 'my_item_name';
    * reqProperties["related_id/Item[@type='MyRelatedItem']/label"] = 'related_item_label';
    * searchContainer.setRequiredProperties(reqProperties);
-   * // In this case SearchMode.getAml() method will always return query containing next aml:
+   * // In this case SearchMode.getAml() method will always return query
+   * // containing next aml:
    * // ....
    * // <source_id>
    * //  <Item type='MySourceItem'>
@@ -491,31 +524,37 @@ interface SearchContainer
    */
   setRequiredProperties(requiredPropertiesObject : Record<string, any>)
   /**
-   * @summary Sets the value of the specified CSS attribute on the DOM element associated with .
+   * @summary Sets the value of the specified CSS attribute on the DOM element
+   * associated with .
    * @param strAttributeName - Name of the attribute.
-   * @param attributeValue - Variant that specifies the string, number, or Boolean to assign to the attribute.
+   * @param attributeValue - Variant that specifies the string, number, or 
+   * Boolean to assign to the attribute.
    * @description Can be used to set height, visibility, etc. attributes.
    */
   setStyleAttribute(strAttributeName : string, attributeValue : any)
   /**
    * @summary Shows SearchMode in SearchContainer.
    * @param searchModeId - Id of search mode to show.
-   * @description Method loads SearchMode into SearchContainer and initialize it with current search criteria.
+   * @description Method loads SearchMode into SearchContainer and initialize it
+   * with current search criteria.
    */
   showSearchMode(searchModeId : string)
   toggleSearchPlaceholderVisibility(isHidden : boolean)
 }
 
 /**
- * @summary This class provides interface and some basic functionality to create search modes.
- * To create your own search mode inherit from SearchMode class and implement required UI.
+ * @summary This class provides interface and some basic functionality to create
+ * search modes.
+ * To create your own search mode inherit from SearchMode class and implement
+ * required UI.
  * @description Innovator client sends AML requests to server to get data.
  * End users may not know about AML. They'd like to use some user friendly UI.
  *
  * # Important
  * The only purpose of any Search Mode is build AML query.
  * That also provides some UI to do this.
- * It is important to understand that Search Mode doesn't send the built AML query to server.
+ * It is important to understand that Search Mode doesn't send the built AML
+ * query to server.
  * @example
  * function MySearchMode()
  * {
@@ -534,7 +573,8 @@ interface SearchContainer
  *
  * //...
  *
- * searchMode = new MySearchMode();// this is obligatory line. searchMode is predefined global variable.
+ * searchMode = new MySearchMode();// this is obligatory line. searchMode is
+ * predefined global variable.
  */
 interface SearchMode {
   /**
@@ -544,7 +584,9 @@ interface SearchMode {
   constructor(searchContainer : SearchContainer, aras : arasObj)
   /**
    * @summary Removes all criterias from current query item.
-   * @description Removes all items criterias and where attribute. Value for select attribute will be reset to default.Required property values will be applied to query.
+   * @description Removes all items criterias and where attribute. Value for
+   * select attribute will be reset to default.Required property values will be
+   * applied to query.
    */
   clearSearchCriteria()
   /**
@@ -561,7 +603,8 @@ interface SearchMode {
   getCacheItem(key : string) : any
   /**
    * Gets maxRecords attribute for current query item.
-   * @returns Current maxRecords set in criteria. -1 will be returned if nothing specified.
+   * @returns Current maxRecords set in criteria. -1 will be returned if nothing
+   * specified.
    */
   getMaxRecords() : number
   /**
@@ -571,12 +614,14 @@ interface SearchMode {
   getOrderBy() : string
   /**
    * Gets page attribute for current query item.
-   * @returns Current page set in criteria. -1 will be returned if nothing specified.
+   * @returns Current page set in criteria. -1 will be returned if nothing
+   * specified.
    */
   getPageNumber() : number
   /**
    * Gets pagesize attribute for current query item.
-   * @returns Current pagesize set in criteria. -1 will be returned if nothing specified.
+   * @returns Current pagesize set in criteria. -1 will be returned if nothing
+   * specified.
    */
   getPageSize() : number
   /**
@@ -588,8 +633,10 @@ interface SearchMode {
   /** contains true when validation succeeded and false when failed. */
   isValidAML : boolean
   /**
-   * @summary Method called on SearchContainer dispose or when SearchContainer hides current search mode and shows another.
-   * @description The purpose of this method is to perform some actions on SearchMode remove/dispose.
+   * @summary Method called on SearchContainer dispose or when SearchContainer
+   * hides current search mode and shows another.
+   * @description The purpose of this method is to perform some actions on
+   * SearchMode remove/dispose.
    */
   onEndSearchMode()
   /**
@@ -622,7 +669,8 @@ interface SearchMode {
   setMaxRecords(maxRecords : number) : boolean
   /**
    * @summary Sets order_by attribute for current query item.
-   * @param orderBy - You can sort query results by one or more of the properties in the returned items by using an order_by attribute.
+   * @param orderBy - You can sort query results by one or more of the properties
+   * in the returned items by using an order_by attribute.
    * @description Supports the keywords ASC (ascending) and DESC (descending).
    */
   setOrderBy(orderBy : string)
@@ -630,7 +678,8 @@ interface SearchMode {
    * @summary Sets page attribute for current query item.
    * @param page - Will have affect only if page size specified.
    * @returns true if page was successfully set; false otherwise.
-   * @description Value should be a positive integer. In couple with page size allows arbitrary item selections.
+   * @description Value should be a positive integer. In couple with page size
+   * allows arbitrary item selections.
    */
   setPageNumber(page : number) : boolean
   /**
@@ -642,7 +691,8 @@ interface SearchMode {
   setPageSize(pageSize : number) : boolean
   /**
    * Sets returnMode attribute for current query item.
-   * @param returnMode - The value is considered to be a hint to the server to identify type of returned data.
+   * @param returnMode - The value is considered to be a hint to the server to
+   * identify type of returned data.
    */
   setReturnMode(returnMode : string)
   /**
@@ -655,8 +705,10 @@ interface SearchMode {
   /**
    * @summary Tests AML for compatibility with current search mode.
    * @param searchAml - AML to test for compatibility.
-   * @returns true if AML is compatible with current search mode, otherwise false.
-   * @description Compatibility means that AML can be successfully parsed and displayed by search mode.
+   * @returns true if AML is compatible with current search mode, otherwise
+   * false.
+   * @description Compatibility means that AML can be successfully parsed and
+   * displayed by search mode.
    */
   testAmlForCompatibility(searchAml : string) : boolean
   xClassSearchCriteriaXPath : string
@@ -676,7 +728,8 @@ interface Vault {
    */
   clearFileList()
   /**
-   * Download file from fileUrl to working directory with specified credentials and post data.
+   * Download file from fileUrl to working directory with specified credentials
+   * and post data.
    * To use this method call .
    * @param strUrl - Url to download file from.
    * @returns `true` if file downloaded successfully, `false` otherwise.
@@ -1684,7 +1737,8 @@ interface arasObj {
    * @param element the property to get
    * @param attribute the name of the attribute
    */
-  getNodeElementAttribute(node : Element, element : string, attribute : string) : string
+  getNodeElementAttribute(node : Element, element : string, attribute : string)
+    : string
   getNodeTranslationElement(srcNode, mlPropNm, lang, defaultVal, foundNodeCb)
   getNodeTranslationElementAttribute(srcNode, mlPropNm, lang, attribute, defaultVal)
   getNotifyByContext(wnd : Window) : (message : string, options? : {
@@ -1694,7 +1748,8 @@ interface arasObj {
   }) => void
   getOpenedWindowsCount(closeAllDuringLooping)
   GetOperationName_PurgeAndDeleteItem(purgeORdelete)
-  getPermissions(access_type : string, itemID : string, typeID : string, typeName : string)
+  getPermissions(access_type : 'can_add'|'can_update'|'can_get'|'can_delete'
+    , itemID : string, typeID? : string, typeName? : string) : boolean
   getPolymorphicsWhereUsedAsPolySource(itemTypeId)
   getPreferenceItem(prefITName, specificITorRTId)
   getPreferenceItemProperty(prefITName, specificITorRTId, propNm, defaultVal)
@@ -1976,7 +2031,8 @@ interface arasObj {
   /**
    * Run a report
    * @param report Report element
-   * @param itemTypeID ID of the itemtype. Can be an empty string and inferred from the `item` parameter
+   * @param itemTypeID ID of the itemtype. Can be an empty string and inferred
+   * from the `item` parameter
    * @param item AML definition of the item
    * @example
    * var report = top.aras.getItemByKeyedName("Report", "{Report Name}");
@@ -1998,7 +2054,8 @@ interface arasObj {
   saveString2File(contentCallback, extension, fileName)
   saveUICommandHistoryIfNeed(itemTypeValue, itemNd, uiCmd, formName)
   SelectFileFromPackage(methodName, isMultiselect)
-  selectPropNdsByClassPath(class_path, itemTypeNd, excludePropsWithThisClassPath, ignoreProps2Delete)
+  selectPropNdsByClassPath(class_path, itemTypeNd, excludePropsWithThisClassPath
+    , ignoreProps2Delete)
   sendFilesWithVaultApplet(itemNd, statusMsg, XPath2ReturnedNd)
   sendFilesWithVaultAppletAsync(itemNd, statusMsg, XPath2ReturnedNd)
   SendSoap_PurgeAndDeleteItem(ItemTypeName, ItemId, purgeORdelete)
@@ -2015,11 +2072,13 @@ interface arasObj {
    * @param srcNode the item object
    * @param propertyName the property to set
    * @param value the value for the property
-   * @param applyTheChangeToAllFound flag to signal if the change must be common or local
+   * @param applyTheChangeToAllFound flag to signal if the change must be common
+   * or local
    * @param itemTypeNd node representing itemType of srcNode
    * @return always true.
    */
-  setItemProperty(srcNode : Element, propertyName : string, value : *, applyTheChangeToAllFound = true, itemTypeNd : * = undefined) : boolean
+  setItemProperty(srcNode : Element, propertyName : string, value : any
+    , applyTheChangeToAllFound = true, itemTypeNd : any = undefined) : boolean
   /**
    * Method to set the value of an attribute on an element on the node.
    * The item is the node and the property is the element.
@@ -2043,7 +2102,8 @@ interface arasObj {
    * @param itemTypeNd node representing itemType of srcNode
    * @return always true.
    */
-  setNodeElement(srcNode : Element, propertyName : string, value : *, applyTheChangeToAllFound = true, itemTypeNd : * = undefined) : boolean
+  setNodeElement(srcNode : Element, propertyName : string, value : any
+    , applyTheChangeToAllFound = true, itemTypeNd : any = undefined) : boolean
   /**
    * Method to set the value of an attribute on an element on the node.
    * The item is the node and the property is the element.
@@ -2091,18 +2151,21 @@ interface arasObj {
   showValidationMsg(ownerWindow : Window)
   /**
    * send xml to InovatorServer and return result.
-   * @param methodName - string with Innovator Server method name (ApplyItem, GetItem, ...)
+   * @param methodName - string with Innovator Server method name (ApplyItem, 
+   * GetItem, ...)
    * @param xmlBody - xml string to send
-   * @param url - url of Innovator Server (by default url is built from this.parent.baseURL)
+   * @param url - url of Innovator Server (by default url is built from
+   * this.parent.baseURL)
    * @param saveChanges 
    * @param soapController  - an instance of SoapController
    */
-  soapSend(methodName : string, xmlBody : string, url? : string, saveChanges? : any, soapController? : SoapController) : SOAPResults
+  soapSend(methodName : string, xmlBody : string, url? : string
+    , saveChanges? : any, soapController? : SoapController) : SOAPResults
   sortProperties(ndsCollection)
   SsrEditorWindowId(window)
   SsrEditorWindowId(window)
   /**
-   * Finds the Default Workflow Map for the passed itemType and instance,   and
+   * Finds the Default Workflow Map for the passed itemType and instance, and
    * creates an instance of that Workflow and starts it.
    */
   StartDefaultWorkflow(ItemId, ItemType, ItemTypeId)
@@ -2128,7 +2191,8 @@ interface arasObj {
    * @param results String contents of the report
    * @param doReturnWindow Whether to return the newly created window
    */
-  targetReport(report : Element, report_location : "service"|"", url : string, results : string, doReturnWindow : boolean) : Window | void;
+  targetReport(report : Element, report_location : "service"|"", url : string
+  , results : string, doReturnWindow : boolean) : Window | void;
   TransformVaultServerURL(url)
   uiAddConfigLink2Doc4Assembly()
   uiCloseWindowEx(itemID)
@@ -2137,7 +2201,9 @@ interface arasObj {
    * @param formNd
    * @param mode - (add, edit, view, print, view_form, edit_form, search)
    */
-  uiDrawFormEx(formNd : Element, mode : 'add'|'edit'|'view'|'print'|'view_form'|'edit_form'|'search', itemTypeNd, listItems)
+  uiDrawFormEx(formNd : Element
+    , mode : 'add'|'edit'|'view'|'print'|'view_form'|'edit_form'|'search'
+    , itemTypeNd, listItems)
   uiDrawItemInfoTable(itemTypeNd, propsHelper, propertiesArray)
   uiDrawItemInfoTable4ItemsGrid(itemTypeNd, propertiesHelper)
   uiDrawItemInfoTableImpl(itemTypeNd, propertiesHelper)
@@ -2149,7 +2215,8 @@ interface arasObj {
   uiGenerateGridXSLT(DescByProps_Arr, RelatedProps_Arr, params, typeID)
   uiGenerateItemsGridXML(inDom, props, itemtypeID, params)
   uiGenerateParametersGrid(itemTypeName, classification)
-  uiGenerateRelationshipsGridXML(inDom, Dprops, Rprops, itemTypeId, params, getCached)
+  uiGenerateRelationshipsGridXML(inDom, Dprops, Rprops, itemTypeId, params
+    , getCached)
   uiGenerateRelationshipsTabbar(itemTypeName, itemID)
   uiGenerateRelationshipsTable(itemTypeName, itemID, relationshiptypeID)
   uiGetElementCoordinates(oNode)
@@ -2175,7 +2242,8 @@ interface arasObj {
   uiGetFormID4ItemEx(itemNd : Element, formType : 'add'|'view'|'edit'|'print')
   /**
    * Case insensitive check whether exists such keyed_name in the ItemType.
-   * Checks if there is an instance of the specified type with a specified keyed name in the DB.
+   * Checks if there is an instance of the specified type with a specified keyed
+   * name in the DB.
    * The check is case insensitive if the DB was setup properly.
    * If instance cannot be defined uniquely - the first matched is used.
    * If instance doesn't exists in DB then boolean false is returned.
