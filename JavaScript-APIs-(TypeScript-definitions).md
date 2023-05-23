@@ -1216,9 +1216,9 @@ interface arasObj {
    */
   addItem(itemID : string)
   /**
-   * Adds an item to a package definition
+   * Adds item(s) to a package definition
    */
-  addItemToPackageDef(strArrOfId, itemTypeName)
+  addItemToPackageDef(strArrOfId : string[], itemTypeName : string): void
   addToCache(item)
   AlertAbout()
   AlertAboutSession()
