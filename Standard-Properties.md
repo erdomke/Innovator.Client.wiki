@@ -69,8 +69,7 @@ guidance on how to set these fields for non-versionable item types
   revision
 - **new_version** (`char(1), null`, *don't leave null*): When an automatically-versioning item is
   first saved, this value is set to `1` to tell Aras not to create additional versions on subsequent
-  saves until the item is unlocked.  For all non-versionable items or records not in the middle of 
-  this process, set this field to `0`.
+  saves until the item is unlocked. For manual-versioning items this always has a value of `1`. For all non-versionable items or records not in the middle of this process, set this field to `0`.
 
 The following properties are added to versioned item types:
 
